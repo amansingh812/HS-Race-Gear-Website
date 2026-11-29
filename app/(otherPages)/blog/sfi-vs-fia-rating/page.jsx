@@ -17,15 +17,15 @@ import React from "react";
 export const metadata = {
   alternates: { canonical: "https://www.hsracegear.com/blog/sfi-vs-fia-rating" },
   // Title test 2026-11-17 (client plan). Previous: "SFI vs FIA: Which Rating Do You Need? Custom Suits From $329"
-  title: "SFI vs FIA Racing Suits: Ratings & Differences",
+  title: "SFI vs FIA Racing Suits: Key Differences Explained",
   description:
-    "Need SFI or FIA certification? Learn which rating passes your series tech inspection, and get custom-tailored SFI racing suits from $329. Made in USA.",
+    "SFI or FIA? How the two racing suit certifications differ, which series accept each, and when you need both. Custom SFI suits from $329.",
   keywords:
     "FIA 8856-2018 vs SFI 5, sfi vs fia, sfi vs fia rating, fia 8856-2018 vs sfi, fia vs sfi racing suit, sfi or fia certification, fia 8856-2018, sfi 3.2a/5, racing suit certification, scca fire suit certification, which sfi rating do i need",
   openGraph: {
-    title: "SFI vs FIA Racing Suits: Ratings & Differences",
+    title: "SFI vs FIA Racing Suits: Key Differences Explained",
     description:
-      "Need SFI or FIA certification? Learn which rating passes your series tech inspection, and get custom-tailored SFI racing suits from $329. Made in USA.",
+      "SFI or FIA? How the two racing suit certifications differ, which series accept each, and when you need both. Custom SFI suits from $329.",
     url: "https://www.hsracegear.com/blog/sfi-vs-fia-rating",
     siteName: "HS Race Gear",
     type: "article",

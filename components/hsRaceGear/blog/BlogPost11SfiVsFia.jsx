@@ -184,7 +184,7 @@ export default function BlogPost11SfiVsFia() {
                   <li><Link href="/blog/sfi-rated-racing-suit-by-class">SFI Rated Racing Suit by Class — discipline-by-discipline requirements</Link></li>
                   <li><Link href="/blog/tpp-rating-explained">TPP Rating Explained — what the number behind the slash means</Link></li>
                   <li><Link href="/blog/endurance-racing-suit-guide">Endurance Racing Suits — where FIA standards matter most</Link></li>
-                  <li><Link href="/certifications">HS Race Gear certifications overview</Link></li>
+                  <li><Link href="/certifications">SFI rating chart — every 3.2A level explained</Link></li>
                 </ul>
               </div>
             </div>

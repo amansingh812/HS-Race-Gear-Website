@@ -100,7 +100,7 @@ const ALL_POSTS = [
     slug: "understanding-sfi-certifications",
     tag: "Safety",
     image: "/images/blog/understanding-sfi-certifications.webp",
-    title: "SFI Ratings Explained — Which Certification Does Your Race Suit Need?",
+    title: "What Is SFI Certified? What SFI Approved Means on a Race Suit",
     excerpt:
       "SFI 3.2A/1, 3.2A/5, 3.2A/15 demystified. What SFI ratings actually mean and which suit rating you need.",
     readTime: "6 min read",

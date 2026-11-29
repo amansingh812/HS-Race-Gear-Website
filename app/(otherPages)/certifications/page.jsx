@@ -19,15 +19,15 @@ import React from "react";
 // signal + 3.2A/15 to capture drag racing queries.
 export const metadata = {
   alternates: { canonical: "https://www.hsracegear.com/certifications" },
-  title: "What SFI Rating Do You Need? Certified Race Suits From $329",
+  title: "SFI Suit Ratings Chart: 3.2A/1 to 3.2A/20 Explained",
   description:
-    "Unsure which SFI rating your series requires? Decode 3.2A/1, 3.2A/5 & 3.2A/15 standards to pass tech inspection with custom Nomex fire suits starting from $329.",
+    "SFI rating chart for racing suits: what 3.2A/1, 3.2A/5, 3.2A/15 and 3.2A/20 mean, the TPP seconds behind each, and which rating your class needs to pass tech.",
   keywords: "SFI ratings, SFI rating, SFI suit ratings, SFI rating chart, sfi rated racing suit, SFI 3.2A/5, SFI 3.2A/1, SFI 3.2A/15, SFI 3.2A/20, SFI 3.3/5, SFI 3.4/5, SFI 3.4/5 NASCAR rated uniform, SFI level 5 fire suit, sfi 5 racing suits, sfi 3.2a 5 racing suit, SFI 15, drag racing safety gear SFI 15, SFI rated, racing suit ratings, fire suit ratings",
   openGraph: {
     type: "article",
-    title: "What SFI Rating Do You Need? Certified Race Suits From $329",
+    title: "SFI Suit Ratings Chart: 3.2A/1 to 3.2A/20 Explained",
     description:
-      "Unsure which SFI rating your series requires? Decode 3.2A/1, 3.2A/5 & 3.2A/15 standards to pass tech inspection with custom Nomex fire suits starting from $329.",
+      "SFI rating chart for racing suits: what 3.2A/1, 3.2A/5, 3.2A/15 and 3.2A/20 mean, the TPP seconds behind each, and which rating your class needs to pass tech.",
     url: "https://www.hsracegear.com/certifications",
     images: ["https://www.hsracegear.com/images/og-image.jpg"],
   },
@@ -48,7 +48,7 @@ const breadcrumbSchema = {
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "TechArticle",
-  "headline": "SFI Ratings Explained: 3.2A/1 vs 3.2A/5 vs 3.2A/15",
+  "headline": "SFI Suit Ratings Chart: 3.2A/1 to 3.2A/20 Explained",
   "description": "The complete guide to SFI ratings — 3.2A/1, 3.2A/5, 3.2A/15, 3.2A/20, 3.3/5, and 3.4/5 decoded, with a full comparison chart.",
   "image": "https://www.hsracegear.com/images/og-image.jpg",
   "datePublished": "2026-04-01",

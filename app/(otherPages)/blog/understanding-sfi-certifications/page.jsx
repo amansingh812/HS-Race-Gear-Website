@@ -24,7 +24,7 @@ export const metadata = {
   // "sfi certification racing" 16 imp @ pos 16, "what is sfi approved" 10 @ 13.7,
   // "sfi approved" 23 @ 12.4, "what is sfi" 5 @ 20, "sfi certified" 21 @ 55.7.
   // Deliberately does NOT use the word "ratings" in the title.
-  title: "What Does SFI Certified Mean? Racing Suit Certification Guide",
+  title: "What Is SFI? What SFI Certified Means on a Racing Suit",
   description:
     "SFI certification explained — what SFI stands for, what \"SFI approved\" actually means on a race suit tag, who the SFI Foundation is, how suits are tested and re-certified, and how to check a tag is genuine before tech inspection.",
   keywords:
@@ -35,7 +35,7 @@ export const metadata = {
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "What Does SFI Certified Mean? Racing Suit Certification Guide",
+  "headline": "What Is SFI? What SFI Certified Means on a Racing Suit",
   "description":
     "SFI 3.2A/1, 3.2A/5, 3.2A/15 demystified. What SFI ratings mean, what TPP measures, and which SFI suit rating you need for drag, sprint car, dirt, karting, and road racing.",
   "image": "https://www.hsracegear.com/images/blog/understanding-sfi-certifications.webp",
@@ -68,7 +68,7 @@ const breadcrumbSchema = {
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.hsracegear.com" },
     { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.hsracegear.com/blog" },
-    { "@type": "ListItem", "position": 3, "name": "SFI Ratings Explained", "item": "https://www.hsracegear.com/blog/understanding-sfi-certifications" }
+    { "@type": "ListItem", "position": 3, "name": "What Is SFI Certified", "item": "https://www.hsracegear.com/blog/understanding-sfi-certifications" }
   ]
 };
 

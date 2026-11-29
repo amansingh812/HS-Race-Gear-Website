@@ -40,7 +40,7 @@ export default function BlogPost5SFIByClass() {
             </div>
 
             <div className="blog-post-title-block">
-              <h2 className="blog-post-main-title">SFI Racing Suit Ratings by Class — Which Rating You Actually Need</h2>
+              <h2 className="blog-post-main-title">Which SFI Suit Your Race Class Needs — NHRA, SCCA, Dirt & Circle Track</h2>
               <p className="blog-post-subtitle">A practical, discipline-by-discipline guide to picking the right SFI 3.2A rating for the car you actually race.</p>
             </div>
 
@@ -53,7 +53,7 @@ export default function BlogPost5SFIByClass() {
                 <p className="blog-body-text">
                   This guide answers that question for every discipline HS Race Gear builds for — sprint car, drag, dirt late model, road racing, karting, and powerboat. No fluff. If you want the background theory on what SFI ratings actually measure, read{" "}
                   <Link href="/blog/understanding-sfi-certifications" style={{ color: "#e21b1b", textDecoration: "underline" }}>
-                    SFI Ratings Explained
+                    what SFI certification means
                   </Link>{" "}
                   next. If you want to know what to order today, keep reading.
                 </p>
@@ -62,7 +62,7 @@ export default function BlogPost5SFIByClass() {
 
             {/* QUICK REFERENCE */}
             <div className="blog-body-block">
-              <h2 className="blog-body-heading">Quick Reference — SFI Rating by Discipline</h2>
+              <h2 className="blog-body-heading">Quick Reference — Required Suit by Discipline</h2>
               <div className="blog-body-card">
                 <p className="blog-body-text">
                   This is the answer most racers actually need. Every line below assumes you're competing in a sanctioned event. Always confirm against your specific series' current rulebook — sanctioning bodies revise their tech requirements, sometimes mid-season.
@@ -272,7 +272,7 @@ export default function BlogPost5SFIByClass() {
                 Design Your Suit
               </Link>
               <Link href="/certifications" className="tf-btn animate-btn" style={{ border: "1px solid rgba(226,27,27,0.5)", color: "#fff" }}>
-                View Our SFI Certifications
+                See the SFI Rating Chart
               </Link>
             </div>
           </div>

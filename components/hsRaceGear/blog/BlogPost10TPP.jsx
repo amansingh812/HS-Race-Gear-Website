@@ -52,9 +52,9 @@ export default function BlogPost10TPP() {
                   Every racing suit has an SFI rating. SFI 3.2A/1. SFI 3.2A/5. SFI 3.2A/15. Most racers know what these mean: higher number, more protection. What most racers don't know — including some sanctioning body tech inspectors — is that the SFI number isn't actually the measurement. It's a classification tier based on another number called <strong>TPP, or Thermal Protective Performance</strong>. TPP is what's really being tested. SFI is just the label.
                 </p>
                 <p className="blog-body-text">
-                  This matters because two suits with the same SFI rating can have meaningfully different TPP scores — and therefore meaningfully different real-world protection. This guide explains exactly what TPP measures, how it's calculated, why it varies within an SFI tier, and what to look for when comparing racing suits at the spec-sheet level. If you've already read our{" "}
+                  This matters because two suits with the same SFI rating can have meaningfully different TPP scores — and therefore meaningfully different real-world protection. This guide explains exactly what TPP measures, how it's calculated, why it varies within an SFI tier, and what to look for when comparing racing suits at the spec-sheet level. If you’ve already read{" "}
                   <Link href="/blog/understanding-sfi-certifications" style={{ color: "#e21b1b", textDecoration: "underline" }}>
-                    SFI Ratings Explained guide
+                    our guide to what SFI certified means
                   </Link>
                   , this is the next layer down — what's inside that label.
                 </p>

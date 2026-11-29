@@ -140,7 +140,7 @@ const BLOG_POSTS = [
     tag: "Safety",
     icon: "⚡",
     image: "/images/blog/understanding-sfi-certifications.webp",
-    title: "SFI Ratings Explained — Which Certification Does Your Race Suit Need?",
+    title: "What Is SFI Certified? What SFI Approved Means on a Race Suit",
     excerpt:
       "SFI 3.2A/1, 3.2A/5, 3.2A/15 demystified. What SFI ratings actually mean, what TPP measures, and which SFI suit rating you need for drag, sprint car, dirt, karting, and road racing.",
     date: "March 2026",

@@ -123,7 +123,7 @@ export default function BlogPost3SFI() {
                 <p className="blog-body-text">
                   We keep the full tier-by-tier breakdown in one place rather than repeating it here.{" "}
                   <Link href="/certifications" style={{ color: "#e21b1b", textDecoration: "underline" }}>
-                    See the complete SFI ratings guide
+                    See the full SFI rating chart
                   </Link>{" "}
                   for what each number means and which one your class requires.
                 </p>
