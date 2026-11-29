@@ -126,8 +126,8 @@ const nextConfig = {
     // Vercel's optimizer — the Hobby plan's 5K transformations/month ran out
     // and production images went blank. With a custom loader Vercel performs
     // no image transformations at all.
-    loader: "custom",
-    loaderFile: "./lib/cloudinaryLoader.js",
+    formats: ["image/webp"], // AVIF disabled: too memory-heavy for this server
+    minimumCacheTTL: 2678400,
     // Fewer breakpoints = fewer unique derived images per source file.
     // (imageSizes must stay below the smallest deviceSize.)
     deviceSizes: [640, 828, 1200, 1920],
