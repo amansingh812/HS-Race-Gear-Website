@@ -78,7 +78,9 @@ export async function GET(request) {
     }
 
     return NextResponse.json({
-      orderNumber: null, // webhook hasn't created the order yet
+      // Pay-now custom orders already exist before payment; the webhook
+      // may just not have marked them paid yet. Shop orders return null.
+      orderNumber: session.metadata?.orderNumber || null,
       customerEmail: session.customer_email || "",
       total: (session.amount_total || 0) / 100,
       paymentBrand,

@@ -10,6 +10,9 @@ import {
   normaliseAddress,
   getTransporter,
 } from "@/lib/orderEmail";
+import stripe from "@/lib/stripe";
+import { getSiteUrl } from "@/lib/siteUrl";
+import { CUSTOM_PACKAGE_PRICES, SHIPPING_COUNTRIES } from "@/lib/customPackagePrices";
 
 /**
  * Custom order API — LEAD CAPTURE (no payment).
@@ -21,6 +24,17 @@ import {
  *
  * Payment is collected later after mockup approval — this is a lead/quote,
  * not a transaction.
+ *
+ * PAY-NOW MODE (added 2026-11-26, used by /custom-race-suit/order):
+ * when the body has `checkout: "stripe"` the form has also collected a full
+ * shipping address. The order is saved exactly as above, with the address and
+ * payment.method "stripe", and a Stripe Checkout session is created for it.
+ * The response then carries `checkoutUrl` and the browser goes to Stripe.
+ * No email is sent at this point: it isn't an order until it's paid.
+ * The Stripe webhook (orderType "custom" + metadata.orderNumber) marks THIS
+ * order paid and sends the receipt emails. The price charged always comes
+ * from lib/customPackagePrices.js, never from the browser. If the customer
+ * abandons the payment, the order stays as a pending lead the team can chase.
  */
 
 /**
@@ -78,6 +92,25 @@ export async function POST(request) {
       return NextResponse.json({ error: "Missing suit design selection" }, { status: 400 });
     }
 
+    // ---- Pay-now mode: server price + full shipping address required ----
+    const wantsStripe = orderData.checkout === "stripe";
+    let serverPrice = null;
+    if (wantsStripe) {
+      serverPrice = CUSTOM_PACKAGE_PRICES[pkg.id];
+      if (serverPrice === undefined) {
+        return NextResponse.json({ error: `Unknown package: ${pkg.id}` }, { status: 400 });
+      }
+      const missing = ["addressLine1", "city", "state", "postalCode", "country"].filter(
+        (k) => !String(customer?.[k] || "").trim()
+      );
+      if (missing.length) {
+        return NextResponse.json({ error: "Please complete your shipping address", missing }, { status: 400 });
+      }
+      if (!SHIPPING_COUNTRIES.some(([code]) => code === customer.country)) {
+        return NextResponse.json({ error: "We can't ship to that country online yet. Please contact us." }, { status: 400 });
+      }
+    }
+
     // ---- Idempotency ----
     //
     // Added 2026-09-29 after two identical leads were created a minute apart:
@@ -93,9 +126,19 @@ export async function POST(request) {
     const submissionId = typeof orderData.submissionId === "string" ? orderData.submissionId.slice(0, 100) : "";
 
     if (submissionId) {
-      const existing = await Order.findOne({ submissionId }).select("orderNumber total").lean();
+      const existing = await Order.findOne({ submissionId }).select("orderNumber total payment items").lean();
       if (existing) {
         console.log(`[/api/custom-order] replay of ${submissionId} → returning ${existing.orderNumber}`);
+        // Pay-now replay of an unpaid order: give the customer a fresh
+        // Checkout session for the SAME order instead of a second order.
+        if (wantsStripe && existing.payment?.status !== "captured") {
+          const checkoutUrl = await createOrderCheckout({
+            request, orderNumber: existing.orderNumber, customer, productType,
+            productLabel, packageName: pkg.name, packageId: pkg.id, serverPrice,
+            quantity: existing.items?.[0]?.quantity || 1,
+          });
+          return NextResponse.json({ success: true, orderId: existing.orderNumber, checkoutUrl, duplicate: true });
+        }
         return NextResponse.json({
           success: true,
           orderId: existing.orderNumber,
@@ -109,7 +152,11 @@ export async function POST(request) {
     const orderId = generateOrderId();
 
     // ---- Pricing ----
-    const pricing = computePricing({ pkg, quantity: orderData.quantity });
+    // In pay-now mode the server price replaces whatever the browser sent.
+    const pricing = computePricing({
+      pkg: wantsStripe ? { ...pkg, price: serverPrice } : pkg,
+      quantity: orderData.quantity,
+    });
 
     // ---- Shipping address ----
     const address = normaliseAddress(customer);
@@ -156,11 +203,21 @@ export async function POST(request) {
       total: totalCents,
       currency: "USD",
       payment: {
-        method: "other",
+        method: wantsStripe ? "stripe" : "other",
         status: "pending",
       },
       status: "pending",
-      statusHistory: [{ status: "pending", note: "Custom order lead received — awaiting mockup approval and payment" }],
+      statusHistory: [{
+        status: "pending",
+        note: wantsStripe
+          ? "Custom order placed — sent to Stripe Checkout, awaiting payment"
+          : "Custom order lead received — awaiting mockup approval and payment",
+      }],
+      ...(wantsStripe && {
+        shippingAddress: toOrderAddress(customer),
+        billingAddress: toOrderAddress(customer),
+        sameAsBilling: true,
+      }),
       hasCustomFit: true,
       customLogoUrl: customLogoUrl || "",
       customLogoUrls,
@@ -261,6 +318,9 @@ export async function POST(request) {
     let notificationError = null;
 
     try {
+      // Pay-now: no email yet. The team is told when Stripe confirms payment
+      // (the webhook's PAID email); an unpaid checkout is not an order.
+      if (wantsStripe) throw Object.assign(new Error("deferred until payment"), { deferred: true });
       const mail = await getTransporter();
       if (!mail.ok) throw new Error(mail.error);
 
@@ -272,7 +332,9 @@ export async function POST(request) {
         from: `"HS Race Gear Orders" <${smtpUser}>`,
         to: businessEmail,
         replyTo: customer.email, // replies go straight to the customer
-        subject: `[${orderId}] New ${productLabel} — ${customer.name} — ${pricing.totalText}`,
+        subject: wantsStripe
+          ? `[${orderId}] AWAITING PAYMENT — ${productLabel} — ${customer.name} — ${pricing.totalText}`
+          : `[${orderId}] New ${productLabel} — ${customer.name} — ${pricing.totalText}`,
         text: internalEmailText,
         html: internalEmailHtml,
       });
@@ -280,6 +342,9 @@ export async function POST(request) {
       notificationSent = true;
       console.log(`[/api/custom-order] ${orderId} — ${productLabel} — ${customer.email} — ${money(pricing.total)}`);
     } catch (mailErr) {
+      if (mailErr?.deferred) {
+        notificationError = null;
+      } else {
       notificationError = mailErr?.message || String(mailErr);
       // Loud and structured — this is the line that tells the team a real
       // lead came in that nobody was emailed about. Everything needed to
@@ -296,6 +361,7 @@ export async function POST(request) {
         total: pricing.totalText,
         reason: notificationError,
       });
+      }
     }
 
     // Record delivery state on the order itself so undelivered leads are
@@ -306,13 +372,37 @@ export async function POST(request) {
         { _id: dbOrder._id },
         {
           $set: {
-            notificationStatus: notificationSent ? "sent" : "failed",
+            notificationStatus: notificationSent ? "sent" : (wantsStripe ? "unknown" : "failed"),
             notificationError: notificationSent ? null : notificationError,
           },
         }
       );
     } catch (flagErr) {
       console.error("[/api/custom-order] could not record notification status", flagErr?.message);
+    }
+
+    // ---- Pay-now: hand the browser a Stripe Checkout URL ----
+    if (wantsStripe) {
+      try {
+        const checkoutUrl = await createOrderCheckout({
+          request, orderNumber: orderId, customer, productType, productLabel,
+          packageName: pkg.name, packageId: pkg.id, serverPrice, quantity: pricing.quantity,
+        });
+        return NextResponse.json({ success: true, orderId, checkoutUrl, notificationSent });
+      } catch (stripeErr) {
+        // The order is saved; only the payment page failed to open. Tell the
+        // customer that plainly so they don't resubmit, and log for the team.
+        console.error("[/api/custom-order] ORDER SAVED BUT STRIPE CHECKOUT FAILED", {
+          orderId, email: customer.email, reason: stripeErr?.message,
+        });
+        return NextResponse.json(
+          {
+            error: `We saved your order (${orderId}) but couldn't open the payment page. Please try again, or contact us at info@hsracegear.com and we'll send you a payment link.`,
+            orderId,
+          },
+          { status: 502 }
+        );
+      }
     }
 
     // The order exists, so this is a success regardless of the email.
@@ -907,3 +997,98 @@ function renderColorRows(colors) {
 
 // Minimal HTML escape to prevent injection in the rendered email
 
+
+
+/* ────────────────────────────────────────────────────────────────
+ * Pay-now helpers
+ * ──────────────────────────────────────────────────────────────── */
+
+/** Order-schema address from the form's customer fields (all required there). */
+function toOrderAddress(customer) {
+  const parts = String(customer.name || "").trim().split(/\s+/);
+  const firstName = parts[0] || "Customer";
+  const lastName = parts.slice(1).join(" ") || firstName;
+  return {
+    firstName,
+    lastName,
+    address1: String(customer.addressLine1 || "").trim(),
+    address2: String(customer.addressLine2 || "").trim(),
+    city: String(customer.city || "").trim(),
+    state: String(customer.state || "").trim(),
+    zipCode: String(customer.postalCode || "").trim(),
+    country: String(customer.country || "US").trim(),
+    phone: String(customer.phone || "").trim(),
+    email: String(customer.email || "").trim(),
+  };
+}
+
+/**
+ * Create a Stripe Checkout session for an order that is already saved.
+ * The webhook finds the order again through metadata.orderNumber.
+ */
+async function createOrderCheckout({
+  request, orderNumber, customer, productType, productLabel,
+  packageName, packageId, serverPrice, quantity,
+}) {
+  const origin = getSiteUrl(request);
+  const qty = Math.max(1, parseInt(quantity, 10) || 1);
+  const cancelPath = productType === "custom-race-suit" || !productType
+    ? "/custom-race-suit/order"
+    : `/${productType}/order`;
+
+  const session = await stripe.checkout.sessions.create({
+    mode: "payment",
+    payment_method_types: ["card"],
+    customer_email: customer.email,
+    client_reference_id: orderNumber,
+    line_items: [
+      {
+        price_data: {
+          currency: "usd",
+          product_data: {
+            name: packageName || productLabel,
+            description: `${productLabel} — order ${orderNumber}. Free mockup before production, free shipping.`,
+          },
+          unit_amount: Math.round(serverPrice * 100),
+        },
+        quantity: qty,
+      },
+    ],
+    // Address was collected on our form; shown on the receipt via metadata.
+    metadata: {
+      orderType: "custom",
+      orderNumber,
+      productType: productType || "custom-race-suit",
+      productLabel,
+      packageId,
+      packageName: packageName || "",
+      packagePrice: String(serverPrice),
+      quantity: String(qty),
+      customerName: customer.name || "",
+      customerEmail: customer.email || "",
+      customerPhone: customer.phone || "",
+    },
+    payment_intent_data: {
+      description: `HS Race Gear ${orderNumber} — ${productLabel}`,
+      metadata: { orderNumber },
+    },
+    success_url: `${origin}/order-confirmation?session_id={CHECKOUT_SESSION_ID}&type=custom`,
+    cancel_url: `${origin}${cancelPath}?payment=cancelled&order=${encodeURIComponent(orderNumber)}`,
+  });
+
+  // Close the previous unpaid session for this order (if any) so a customer
+  // can never pay twice from two open payment pages, then remember this one.
+  try {
+    const prev = await Order.findOne({ orderNumber }).select("payment.pendingCheckoutSessionId").lean();
+    const prevId = prev?.payment?.pendingCheckoutSessionId;
+    if (prevId && prevId !== session.id) {
+      const old = await stripe.checkout.sessions.retrieve(prevId);
+      if (old.status === "open") await stripe.checkout.sessions.expire(prevId);
+    }
+    await Order.updateOne({ orderNumber }, { $set: { "payment.pendingCheckoutSessionId": session.id } });
+  } catch (e) {
+    console.error(`[/api/custom-order] could not close previous checkout for ${orderNumber}:`, e?.message);
+  }
+
+  return session.url;
+}

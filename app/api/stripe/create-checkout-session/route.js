@@ -6,6 +6,8 @@ import Product from "@/models/Product";
 import Category from "@/models/Category";
 import { verifyToken } from "@/lib/auth";
 import { calculateShipping } from "@/lib/shipping";
+import { CUSTOM_PACKAGE_PRICES } from "@/lib/customPackagePrices";
+import { getSiteUrl } from "@/lib/siteUrl";
 
 /**
  * POST /api/stripe/create-checkout-session
@@ -21,29 +23,7 @@ import { calculateShipping } from "@/lib/shipping";
  * the Stripe line items — this prevents price tampering.
  */
 
-// ── Known custom package prices (server-side source of truth) ──────────
-// These MUST match the PACKAGES arrays in the order page components.
-// If a package ID isn't in this map the checkout is rejected.
-const CUSTOM_PACKAGE_PRICES = {
-  // Race suits (CustomOrderPage.jsx + PowerboatOrderPage.jsx)
-  "single-suit": 549,
-  "double-suit": 649,
-  "triple-suit": 749,
-  "single-suit-gloves": 649,
-  "double-suit-gloves": 749,
-  "triple-suit-gloves": 849,
-  "single-suit-gloves-shoes": 729,
-  "double-suit-gloves-shoes": 829,
-  "triple-suit-gloves-shoes": 929,
-  // Karting suits (KartingOrderPage.jsx)
-  "karting-suit": 289,
-  "karting-suit-gloves": 315,
-  "karting-suit-gloves-shoes": 415,
-  // Standalone gloves (GlovesOrderPage.jsx)
-  "custom-gloves": 115,
-  // Standalone shoes (ShoesOrderPage.jsx)
-  "custom-shoes": 285,
-};
+// Custom package prices live in lib/customPackagePrices.js (shared with /api/custom-order).
 
 export async function POST(request) {
   try {
@@ -217,8 +197,8 @@ async function handleShopCheckout(request, body) {
       customerPhone: customer.phone || "",
       cartItems: JSON.stringify(cartItemIds).slice(0, 500),
     },
-    success_url: `${getSiteUrl()}/order-confirmation?session_id={CHECKOUT_SESSION_ID}`,
-    cancel_url: `${getSiteUrl()}/checkout`,
+    success_url: `${getSiteUrl(request)}/order-confirmation?session_id={CHECKOUT_SESSION_ID}`,
+    cancel_url: `${getSiteUrl(request)}/checkout`,
   });
 
   return NextResponse.json({ url: session.url });
@@ -322,8 +302,8 @@ async function handleCustomCheckout(request, body) {
       customLogoUrl: customLogoUrl || "",
       customLogoNotes: customLogoNotes || "",
     },
-    success_url: `${getSiteUrl()}/order-confirmation?session_id={CHECKOUT_SESSION_ID}&type=custom`,
-    cancel_url: `${getSiteUrl()}${getCustomCancelUrl(productType)}`,
+    success_url: `${getSiteUrl(request)}/order-confirmation?session_id={CHECKOUT_SESSION_ID}&type=custom`,
+    cancel_url: `${getSiteUrl(request)}${getCustomCancelUrl(productType)}`,
   });
 
   return NextResponse.json({ url: session.url });
@@ -344,12 +324,3 @@ function getCustomCancelUrl(productType) {
   return cancelPaths[productType] || "/custom-race-suit/order";
 }
 
-function getSiteUrl() {
-  if (process.env.NEXT_PUBLIC_SITE_URL) {
-    return process.env.NEXT_PUBLIC_SITE_URL;
-  }
-  if (process.env.VERCEL_URL) {
-    return `https://${process.env.VERCEL_URL}`;
-  }
-  return "http://localhost:3000";
-}

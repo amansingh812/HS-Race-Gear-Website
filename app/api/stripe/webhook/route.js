@@ -317,6 +317,15 @@ async function processShopOrder(session) {
  * CUSTOM ORDER
  * ──────────────────────────────────────────────────────────────── */
 async function processCustomOrder(session) {
+  // Pay-now orders from /api/custom-order are saved BEFORE payment and carry
+  // their order number; mark that order paid instead of creating a new one.
+  if (session.metadata?.orderNumber) {
+    const done = await finalizeSavedCustomOrder(session);
+    if (done) return;
+    // Order not found (deleted or wrong DB): fall through and create one
+    // from the session so a real payment is never left without an order.
+  }
+
   const {
     productType,
     productLabel,
@@ -453,6 +462,84 @@ async function processCustomOrder(session) {
   console.log(
     `[stripe/webhook] Custom order ${orderId} created — ${productLabel} — ${customerEmail} — ${money(total / 100)}`
   );
+}
+
+/* ────────────────────────────────────────────────────────────────
+ * PAY-NOW CUSTOM ORDER (saved before payment by /api/custom-order)
+ *
+ * Returns true when the saved order was found (paid now or already paid),
+ * false when it doesn't exist so the caller can fall back.
+ * ──────────────────────────────────────────────────────────────── */
+async function finalizeSavedCustomOrder(session) {
+  const { orderNumber } = session.metadata;
+  const order = await Order.findOne({ orderNumber });
+  if (!order) {
+    console.error(`[stripe/webhook] Pay-now order ${orderNumber} not found for session ${session.id}`);
+    return false;
+  }
+  if (order.payment?.status === "captured") {
+    console.log(`[stripe/webhook] ${orderNumber} already paid — ignoring session ${session.id}`);
+    return true;
+  }
+  if (session.payment_status !== "paid") {
+    console.warn(`[stripe/webhook] ${orderNumber}: session ${session.id} completed but payment_status=${session.payment_status}`);
+    return true;
+  }
+
+  let paymentIntent = null;
+  if (session.payment_intent) {
+    paymentIntent = await stripe.paymentIntents.retrieve(session.payment_intent);
+  }
+  const cardDetails = await getCardDetails(paymentIntent);
+
+  order.payment.method = "stripe";
+  order.payment.status = "captured";
+  order.payment.transactionId = session.payment_intent || "";
+  order.payment.stripeSessionId = session.id;
+  order.payment.last4 = cardDetails.last4;
+  order.payment.brand = cardDetails.brand;
+  order.payment.paidAt = new Date();
+  order.total = session.amount_total || order.total; // cents, what Stripe actually charged
+  order.status = "confirmed"; // the Order pre-save hook records this in statusHistory
+  // Fallback only: the form collects the address, but keep Stripe's if ours is missing.
+  if (!order.shippingAddress?.address1) {
+    const stripeShipping = session.shipping_details || session.collected_information?.shipping_details || session.customer_details;
+    if (stripeShipping?.address) {
+      order.shippingAddress = buildShippingAddress(stripeShipping, {
+        name: order.customer?.name, email: order.customer?.email, phone: order.customer?.phone,
+      });
+    }
+  }
+  await order.save();
+
+  // Rebuild the email details from what /api/custom-order saved.
+  let notes = {};
+  try { notes = JSON.parse(order.customerNotes || "{}"); } catch { notes = {}; }
+  const item = order.items?.[0] || {};
+  const named = (name) => (name ? { name } : null);
+  const qty = item.quantity || 1;
+  try {
+    await sendCustomConfirmationEmails(order, {
+      productType: notes.productType || session.metadata.productType,
+      productLabel: session.metadata.productLabel || "Custom Race Suit",
+      packageName: session.metadata.packageName || item.productSnapshot?.name || "",
+      unitPrice: Math.round((order.total || 0) / qty),
+      qty,
+      suitMockup: named(notes.suitMockup),
+      glovesMockup: named(notes.glovesMockup),
+      shoesMockup: named(notes.shoesMockup),
+      shoeSize: notes.shoeSize ? { label: notes.shoeSize } : null,
+      colors: notes.colors || {},
+      customLogoUrl: order.customLogoUrl,
+      customLogoNotes: order.customLogoNotes,
+    });
+  } catch (mailErr) {
+    // Payment is recorded; a mail failure must not make Stripe retry.
+    console.error(`[stripe/webhook] ${orderNumber} PAID but receipt emails failed:`, mailErr?.message);
+  }
+
+  console.log(`[stripe/webhook] Pay-now order ${orderNumber} marked PAID — ${money((order.total || 0) / 100)}`);
+  return true;
 }
 
 /* ────────────────────────────────────────────────────────────────

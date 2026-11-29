@@ -142,6 +142,7 @@ const orderSchema = new mongoose.Schema({
     },
     transactionId: String,        // Stripe PaymentIntent ID (pi_...)
     stripeSessionId: String,      // Stripe Checkout Session ID (cs_...)
+    pendingCheckoutSessionId: String, // latest unpaid Checkout session for pay-now custom orders (closed when a new one opens)
     last4: String,
     brand: String,
     paidAt: Date

@@ -58,6 +58,8 @@ export default function OrderConfirmation() {
   useEffect(() => {
     if (!orderData || purchaseFired.current) return;
     purchaseFired.current = true;
+    // Paid: the saved race-suit order form draft is no longer needed.
+    try { window.sessionStorage.removeItem("hs_race_suit_order_draft"); } catch { /* ignore */ }
     gtag.purchase({
       transactionId: orderData.orderNumber || sessionId,
       items: [],

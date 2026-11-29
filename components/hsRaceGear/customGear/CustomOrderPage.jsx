@@ -7,6 +7,11 @@ import LogoUpload from "@/components/hsRaceGear/customGear/LogoUpload";
 import { getAttribution } from "@/lib/attribution";
 import { makeSubmissionId } from "@/lib/submissionId";
 import * as gtag from "@/lib/gtag";
+import { SHIPPING_COUNTRIES } from "@/lib/customPackagePrices";
+
+// Form state saved just before the browser leaves for Stripe, so a customer
+// who presses "back" on the payment page returns to a filled-in form.
+const DRAFT_KEY = "hs_race_suit_order_draft";
 import "@/public/css/custom-order.css";
 import "@/public/css/mockup-lightbox.css";
 
@@ -266,8 +271,8 @@ function CustomerInfoForm({ info, onChange, errors, onSubmit, isSubmitting, curr
     <div className="step-content">
       <div className="step-header">
         <div className="step-badge">Step {currentStep} of {totalSteps}</div>
-        <h2 className="step-title">Your Information</h2>
-        <p className="step-subtitle">Enter your contact details. A dedicated designer will reach out within 24 hours with your custom mockup.</p>
+        <h2 className="step-title">Your Details &amp; Shipping</h2>
+        <p className="step-subtitle">Enter your contact details and shipping address, then pay securely with Stripe. A dedicated designer will email your custom mockup within 24 hours, and production starts only after you approve it.</p>
       </div>
       <div className="customer-form">
         <div className="form-group">
@@ -304,6 +309,30 @@ function CustomerInfoForm({ info, onChange, errors, onSubmit, isSubmitting, curr
             onChange={(e) => onChange("phone", e.target.value)}
           />
           {errors.phone && <div className="form-error">{errors.phone}</div>}
+        </div>
+
+        {/* Shipping address (added 2026-11-26 for pay-now checkout) */}
+        <div className="order-summary-title" style={{ marginTop: 8 }}>Shipping Address</div>
+        <AddressField label="Street Address" field="addressLine1" placeholder="House number and street" info={info} onChange={onChange} errors={errors} autoComplete="address-line1" />
+        <AddressField label="Apartment, suite, etc. (optional)" field="addressLine2" placeholder="Apartment, suite, unit" info={info} onChange={onChange} errors={errors} autoComplete="address-line2" />
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "0 16px" }}>
+          <AddressField label="City" field="city" placeholder="City" info={info} onChange={onChange} errors={errors} autoComplete="address-level2" />
+          <AddressField label="State / Province" field="state" placeholder="e.g. MA" info={info} onChange={onChange} errors={errors} autoComplete="address-level1" />
+          <AddressField label="ZIP / Postal Code" field="postalCode" placeholder="ZIP code" info={info} onChange={onChange} errors={errors} autoComplete="postal-code" />
+          <div className="form-group">
+            <label className="form-label">Country</label>
+            <select
+              className={`form-input ${errors.country ? "error" : ""}`}
+              value={info.country}
+              onChange={(e) => onChange("country", e.target.value)}
+              autoComplete="country"
+            >
+              {SHIPPING_COUNTRIES.map(([code, name]) => (
+                <option key={code} value={code} style={{ color: "#000" }}>{name}</option>
+              ))}
+            </select>
+            {errors.country && <div className="form-error">{errors.country}</div>}
+          </div>
         </div>
 
         <LogoUpload
@@ -361,12 +390,36 @@ function CustomerInfoForm({ info, onChange, errors, onSubmit, isSubmitting, curr
               )}
             </span>
           </div>
+          <div className="order-summary-item">
+            <span className="order-summary-label">Shipping</span>
+            <span className="order-summary-value">Free</span>
+          </div>
           <div className="order-summary-total">
             <span className="order-summary-total-label">Total</span>
             <span className="order-summary-total-price">${orderData.package?.price || 0} USD</span>
           </div>
+          <p style={{ margin: "12px 0 0", fontSize: "0.8rem", color: "rgba(255,255,255,0.55)", lineHeight: 1.5 }}>
+            🔒 You&apos;ll pay on Stripe&apos;s secure checkout page. Card details never touch our site.
+          </p>
         </div>
       </div>
+    </div>
+  );
+}
+
+function AddressField({ label, field, placeholder, info, onChange, errors, autoComplete }) {
+  return (
+    <div className="form-group">
+      <label className="form-label">{label}</label>
+      <input
+        type="text"
+        className={`form-input ${errors[field] ? "error" : ""}`}
+        placeholder={placeholder}
+        value={info[field] || ""}
+        autoComplete={autoComplete}
+        onChange={(e) => onChange(field, e.target.value)}
+      />
+      {errors[field] && <div className="form-error">{errors[field]}</div>}
     </div>
   );
 }
@@ -417,7 +470,12 @@ export default function CustomOrderPage() {
   const [colors, setColors] = useState({ primary: [] });
   const [customLogoUrls, setCustomLogoUrls] = useState([]);
   const [customLogoNotes, setCustomLogoNotes] = useState("");
-  const [customerInfo, setCustomerInfo] = useState({ name: "", email: "", phone: "" });
+  const [customerInfo, setCustomerInfo] = useState({
+    name: "", email: "", phone: "",
+    addressLine1: "", addressLine2: "", city: "", state: "", postalCode: "", country: "US",
+  });
+  // Set when the customer comes back from Stripe without paying.
+  const [paymentNotice, setPaymentNotice] = useState(null);
   const [formErrors, setFormErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -439,6 +497,32 @@ export default function CustomOrderPage() {
     }
   }, [searchParams]);
 
+  // Back from Stripe without paying (?payment=cancelled): restore the form
+  // and the same submissionId, so paying again reuses the saved order.
+  useEffect(() => {
+    if (searchParams.get("payment") !== "cancelled") return;
+    let draft = null;
+    try { draft = JSON.parse(window.sessionStorage.getItem(DRAFT_KEY) || "null"); } catch { draft = null; }
+    const orderRef = searchParams.get("order");
+    if (draft) {
+      setSelectedPackage(draft.selectedPackage || null);
+      setSuitMockup(draft.suitMockup || null);
+      setGlovesMockup(draft.glovesMockup || null);
+      setShoesMockup(draft.shoesMockup || null);
+      setColors(draft.colors || { primary: [] });
+      setCustomLogoUrls(draft.customLogoUrls || []);
+      setCustomLogoNotes(draft.customLogoNotes || "");
+      if (draft.customerInfo) setCustomerInfo((prev) => ({ ...prev, ...draft.customerInfo }));
+      submissionIdRef.current = draft.submissionId || null;
+      // Jump to the last step once the steps list reflects the package.
+      setTimeout(() => setCurrentStep(99), 0);
+    }
+    setPaymentNotice(
+      `Payment wasn't completed${orderRef ? ` for order ${orderRef}` : ""}. Nothing was charged. ` +
+      (draft ? "Your details are saved below — press Pay Securely to try again." : "Please fill in the form again, or contact us for help.")
+    );
+  }, [searchParams]);
+
   // Determine which steps are needed based on the selected package
   const steps = useMemo(() => {
     const s = [
@@ -457,6 +541,9 @@ export default function CustomOrderPage() {
   }, [selectedPackage]);
 
   const totalSteps = steps.length;
+  useEffect(() => {
+    if (currentStep > totalSteps - 1) setCurrentStep(totalSteps - 1);
+  }, [currentStep, totalSteps]);
   const currentStepId = steps[currentStep]?.id;
 
   const handleColorChange = useCallback((area, color) => {
@@ -483,6 +570,11 @@ export default function CustomOrderPage() {
     if (!customerInfo.email.trim()) errors.email = "Please enter your email";
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerInfo.email)) errors.email = "Please enter a valid email";
     if (!customerInfo.phone.trim()) errors.phone = "Please enter your phone number";
+    if (!customerInfo.addressLine1.trim()) errors.addressLine1 = "Please enter your street address";
+    if (!customerInfo.city.trim()) errors.city = "Please enter your city";
+    if (!customerInfo.state.trim()) errors.state = "Please enter your state or province";
+    if (!customerInfo.postalCode.trim()) errors.postalCode = "Please enter your ZIP / postal code";
+    if (!customerInfo.country) errors.country = "Please choose your country";
     setFormErrors(errors);
     return Object.keys(errors).length === 0;
   };
@@ -531,6 +623,7 @@ export default function CustomOrderPage() {
           includes: selectedPackage.includes,
         },
         productType: "custom-race-suit",
+        checkout: "stripe", // save the order, then pay on Stripe Checkout
         attribution: getAttribution(),
         submissionId: submissionIdRef.current,
         suitMockup,
@@ -550,7 +643,11 @@ export default function CustomOrderPage() {
       });
 
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Failed to submit order");
+      if (!res.ok) {
+        const e = new Error(data.error || "Failed to submit order");
+        e.userMessage = data.error; // server messages are written for customers
+        throw e;
+      }
 
       // GA4: generate_lead + quote_submitted (+ Google Ads lead conversion)
       gtag.quoteSubmitted({
@@ -560,12 +657,31 @@ export default function CustomOrderPage() {
         referenceId: data.orderId || data.orderNumber || "",
       });
 
-      submissionIdRef.current = null;
+      if (data.checkoutUrl) {
+        // Keep the form (and the same submissionId) in case they come back
+        // from Stripe without paying, then leave for the payment page.
+        try {
+          window.sessionStorage.setItem(DRAFT_KEY, JSON.stringify({
+            selectedPackage, suitMockup, glovesMockup, shoesMockup, colors,
+            customLogoUrls, customLogoNotes, customerInfo,
+            submissionId: submissionIdRef.current,
+          }));
+        } catch { /* storage full or blocked: the redirect still works */ }
+        gtag.event("checkout_started", {
+          currency: "USD",
+          value: Number(payload.package?.price) || 0,
+          checkout_type: "custom_order",
+          transaction_id: data.orderId || "",
+        });
+        window.location.assign(data.checkoutUrl);
+        return; // keep the spinner until the browser leaves
+      }
 
+      submissionIdRef.current = null;
       setIsSuccess(true);
     } catch (err) {
       console.error("Order submission error:", err);
-      alert("There was an error submitting your order. Please try again.");
+      alert(err.userMessage || "There was an error submitting your order. Please try again.");
       setIsSubmitting(false);
     }
   };
@@ -596,6 +712,11 @@ export default function CustomOrderPage() {
 
   return (
     <div className="custom-order-page">
+      {paymentNotice && (
+        <div role="status" style={{ maxWidth: 900, margin: "16px auto 0", padding: "12px 16px", borderRadius: 8, background: "rgba(234,179,8,0.12)", border: "1px solid rgba(234,179,8,0.5)", color: "#fde68a", fontSize: "0.95rem" }}>
+          {paymentNotice}
+        </div>
+      )}
       {/* Progress Bar */}
       <div className="order-progress-bar">
         <div className="progress-steps">
@@ -724,11 +845,11 @@ export default function CustomOrderPage() {
           >
             {isSubmitting ? (
               <>
-                <div className="spinner" /> Submitting...
+                <div className="spinner" /> Opening secure payment...
               </>
             ) : currentStepId === "info" ? (
               <>
-                Submit Order <ArrowRight />
+                Pay Securely — ${selectedPackage?.price || 0} <ArrowRight />
               </>
             ) : (
               <>
