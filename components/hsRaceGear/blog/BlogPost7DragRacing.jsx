@@ -59,7 +59,7 @@ export default function BlogPost7DragRacing() {
                 </p>
               </div>
               <div className="blog-highlight-box">
-                <p><strong>Quick Answer:</strong> Most NHRA bracket racers running 11.99 or quicker need at minimum an <strong>SFI 3.2A/1</strong> single-layer suit. Cars running 9.99 or quicker require an <strong>SFI 3.2A/5</strong> multi-layer suit. Top Fuel, Funny Car, and Pro Mod require <strong>SFI 3.2A/15 or higher</strong>.</p>
+                <p><strong>Quick Answer:</strong> Most NHRA bracket racers running 11.99 or quicker need at minimum an <strong>SFI 3.2A/1</strong> single-layer suit. Cars running 9.99 or quicker require an <strong>SFI 3.2A/5</strong> multi-layer suit. Quicker pro classes such as Pro Mod need <strong>SFI 3.2A/15</strong>, and Top Fuel and Funny Car require <strong>SFI 3.2A/20</strong>.</p>
               </div>
             </div>
 
@@ -132,9 +132,16 @@ export default function BlogPost7DragRacing() {
                     <tr>
                       <td><strong>SFI 3.2A/15</strong></td>
                       <td>Multi-layer</td>
-                      <td>19+</td>
-                      <td>~14+ seconds</td>
-                      <td>Top Fuel, Funny Car, NHRA Pro classes</td>
+                      <td>60</td>
+                      <td>~30 seconds</td>
+                      <td>Pro Stock, Pro Mod, sub-7.50 ET classes</td>
+                    </tr>
+                    <tr>
+                      <td><strong>SFI 3.2A/20</strong></td>
+                      <td>Multi-layer</td>
+                      <td>80</td>
+                      <td>~40 seconds</td>
+                      <td>Top Fuel, Funny Car, nitro classes</td>
                     </tr>
                   </tbody>
                 </table>
@@ -197,7 +204,7 @@ export default function BlogPost7DragRacing() {
                     </tr>
                     <tr>
                       <td>Top Fuel &amp; Funny Car</td>
-                      <td><strong>SFI 3.2A/15</strong></td>
+                      <td><strong>SFI 3.2A/20</strong></td>
                       <td>Full NHRA Pro driver safety package required</td>
                     </tr>
                   </tbody>
@@ -343,6 +350,25 @@ export default function BlogPost7DragRacing() {
               >
                 Design Your Custom Drag Racing Suit →
               </Link>
+            </div>
+
+            {/* SECTION 5b — Fire jackets (added 2026-12-01 for "nhra fire jacket" / "nhra approved racing jackets" queries) */}
+            <div className="blog-body-block">
+              <h2 className="blog-section-title">NHRA-Approved Fire Jackets: When a Jacket Is Enough</h2>
+              <div className="blog-body-card">
+                <p className="blog-body-text">
+                  Many sportsman drag racers do not need a full suit. In the 10.00&ndash;13.99 ET range, the NHRA rulebook generally accepts an <strong>SFI 3.2A/1 fire jacket</strong> for naturally aspirated cars with an OEM or .024-inch steel firewall.
+                </p>
+                <p className="blog-body-text">
+                  Supercharged, turbocharged or nitrous cars in the same ET range without a full OEM or .024-inch steel firewall step up to an <strong>SFI 3.2A/5 jacket</strong> plus SFI 3.3/1 gloves. Quicker cars need jacket and pants, or a full suit, at the rating shown in the table above.
+                </p>
+                <p className="blog-body-text">
+                  Rules change by year, class and firewall, so check the current NHRA General Regulations for your car before you buy. If you need a jacket, pants or a full suit made to your measurements, see our{" "}
+                  <Link href="/custom-drag-racing-suit" style={{ color: "#e21b1b", textDecoration: "underline" }}>
+                    custom drag racing suits and fire jackets
+                  </Link>.
+                </p>
+              </div>
             </div>
 
             {/* SECTION 6 — Gloves and Shoes */}

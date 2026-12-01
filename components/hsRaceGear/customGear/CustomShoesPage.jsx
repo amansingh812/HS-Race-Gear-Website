@@ -437,7 +437,7 @@ export default function CustomShoesPage() {
                                 color: "#fff",
                                 marginBottom: "24px"
                             }}>
-                                SFI 3.3/5 Nomex® Racing Shoes
+                                SFI 3.3/5 Nomex® Racing Shoes & Boots
                             </h2>
                             <p style={{
                                 color: "#9ca3af",
@@ -445,7 +445,7 @@ export default function CustomShoesPage() {
                                 marginBottom: "20px",
                                 lineHeight: "1.8"
                             }}>
-                                Professional fire-resistant footwear engineered for motorsports where heat exposure, pedal precision, and endurance comfort are critical. The SFI 3.3/5 rating certifies approximately 10 seconds of direct flame protection.
+                                Professional fire-resistant footwear engineered for motorsports where heat exposure, pedal precision, and endurance comfort are critical. The SFI 3.3/5 rating certifies approximately 10 seconds of direct flame protection. Many drivers call them Nomex boots; whatever you call them, every pair of our custom racing shoes is built to your foot measurements.
                             </p>
                             <p style={{
                                 color: "#9ca3af",

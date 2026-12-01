@@ -11,7 +11,7 @@ export const metadata = {
   alternates: { canonical: "https://www.hsracegear.com/blog/racing-suit-hs-code" },
   // Targets: "racing suit hs code" (pos 1.9, 14 imp, 0 clicks) — already nearly #1,
   // needs a dedicated page with the right title to earn the click.
-  title: "What Is the HS Code for a Racing Suit? (Import & Customs Guide)",
+  title: "Racing Suit HS Code: 6210.40 (Import & Customs Guide)",
   description:
     "The HS code for racing suits (fire-resistant Nomex suits) is 6210.40. Learn exactly how to classify race suits, gloves, and shoes for customs, plus import duty rates by country.",
   keywords:
@@ -21,7 +21,7 @@ export const metadata = {
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "What Is the HS Code for a Racing Suit? (Import & Customs Guide)",
+  "headline": "Racing Suit HS Code: 6210.40 (Import & Customs Guide)",
   "description":
     "The HS code for fire-resistant racing suits is 6210.40. Covers race suits, gloves, and shoes — with import duty notes for the US, UK, EU, Canada, and Australia.",
   "image": "https://www.hsracegear.com/images/blog/racing-suit-hs-code.webp",

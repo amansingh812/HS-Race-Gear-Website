@@ -564,7 +564,7 @@ export default function CustomRaceSuitPage() {
                             </p>
                             <ul style={{ listStyle: "none", padding: 0 }}>
                                 {[
-                                    "Top Fuel & Alcohol drag racing",
+                                    "Alcohol drag racing classes",
                                     "Pro Mod & specialized forced-induction classes",
                                     "Blown nitro & methanol fuel applications",
                                     "High-risk, high-velocity drag racing environments"

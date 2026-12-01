@@ -64,7 +64,7 @@ const faqSchema = {
       "name": "What sizes are available for a custom karting suit?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Every suit is made to your exact measurements rather than pulled from a size chart. We build for junior and youth drivers (ages 8-15), senior classes, and shifter kart classes."
+        "text": "Every suit is made to your exact measurements rather than pulled from a size chart. We build for junior and youth drivers (ages 8-15), senior classes, and shifter kart classes, so whether you need a custom kart suit for a cadet or a senior driver, it is cut for that driver."
       }
     },
     {
@@ -81,6 +81,14 @@ const faqSchema = {
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Yes. Full sublimation printing supports unlimited colors, sponsor-style logos, driver name, and race number infused directly into the fabric at no extra design cost."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are your custom kart suits CIK-FIA Level 2 homologated?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Our custom kart suits are made to measure but are not CIK-FIA homologated, so they suit club racing, practice days and series that do not require homologation. If your series requires a CIK-FIA Level 2 suit, see our CIK-FIA Level 2 guide before you order."
       }
     },
     {

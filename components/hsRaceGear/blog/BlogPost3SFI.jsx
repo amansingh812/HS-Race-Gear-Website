@@ -46,6 +46,15 @@ export default function BlogPost3SFI() {
               <p className="blog-post-subtitle">What the SFI Foundation certifies, how to read the tag, and how to spot gear that won&rsquo;t pass tech</p>
             </div>
 
+            {/* QUICK ANSWER — added 2026-12-01 for "what is sfi" / "what is sfi certified" queries */}
+            <div className="blog-body-block">
+              <div className="blog-highlight-box">
+                <p><strong>Quick answer:</strong> SFI is the SFI Foundation, a US non-profit that sets safety standards for racing equipment. &ldquo;SFI certified&rdquo; means the manufacturer has had that product tested to an SFI spec (for suits, SFI 3.2A) and sewn on a dated SFI label that tech inspectors check. The number after the slash, such as 3.2A/5, is the protection level; see the{" "}
+                  <Link href="/certifications" style={{ color: "#e21b1b", textDecoration: "underline" }}>SFI rating chart</Link>.
+                </p>
+              </div>
+            </div>
+
             {/* INTRO */}
             <div className="blog-body-block">
               <div className="blog-body-card">

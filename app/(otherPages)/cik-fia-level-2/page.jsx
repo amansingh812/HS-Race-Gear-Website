@@ -25,14 +25,14 @@ import React from "react";
 // the purchase decision for karting parents.
 export const metadata = {
   alternates: { canonical: "https://www.hsracegear.com/cik-fia-level-2" },
-  title: "CIK-FIA Level 2 Explained: Karting Suit Certification Guide",
+  title: "CIK-FIA Level 2 Kart Suits: What It Means & Who Needs It",
   description:
     "CIK-FIA Level 2 decoded — what the karting suit standard tests, how FIA 8877-2022 replaces it and what the 2029 deadline means for a suit you buy today, why an SFI car suit won't pass karting tech, and which US series (WKA, SKUSA, Rotax, IAME) require what.",
   keywords:
     "cik fia level 2, cik level 2, cik fia level 2 suit, cik fia level 2 approved, cik fia level 2 fireproof, cik level 2 kart suit, cik kart suit, fia 8877-2022, fia 8877 2022 karting, fia 8877 kart suit, cik level 2 vs fia 8877, karting suit certification, CIK homologation, kart suit homologation, CIK vs SFI, WKA suit requirements, SKUSA suit requirements",
   openGraph: {
     type: "article",
-    title: "CIK-FIA Level 2 Explained: Karting Suit Certification Guide",
+    title: "CIK-FIA Level 2 Kart Suits: What It Means & Who Needs It",
     description:
       "What CIK-FIA Level 2 actually tests, why an SFI car suit won't pass karting tech, and how to read a homologation tag before it expires.",
     url: "https://www.hsracegear.com/cik-fia-level-2",
@@ -53,7 +53,7 @@ const breadcrumbSchema = {
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "CIK-FIA Level 2 Explained: Karting Suit Certification Guide",
+  "headline": "CIK-FIA Level 2 Kart Suits: What It Means & Who Needs It",
   "description":
     "What CIK-FIA Level 2 tests, how it differs from Level 1 and from SFI, how to read a homologation tag, and which US karting series require it.",
   "image": "https://www.hsracegear.com/images/og-image.jpg",

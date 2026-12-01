@@ -78,7 +78,7 @@ export default function CustomRaceSuitSeoContent() {
 
         {/* Answer-first block — quoted by Google snippets and AI assistants */}
         <div className="blog-body-block">
-          <h2 className="blog-body-heading">What Is a Custom Race Suit?</h2>
+          <h2 className="blog-body-heading">What Is a Custom Race Suit? (Custom SFI Fire Suits for Racing)</h2>
           <p className="blog-body-text">
             A custom race suit is an SFI-certified fire suit cut to your own body measurements instead of a
             standard size, in your colors with your sponsor logos. HS Race Gear custom racing suits are made

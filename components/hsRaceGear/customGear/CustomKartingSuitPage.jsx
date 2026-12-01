@@ -879,7 +879,7 @@ export default function CustomKartingSuitPage() {
                         {[
                             {
                                 q: "What sizes are available for a custom karting suit?",
-                                a: "Every suit is made to your exact measurements rather than pulled from a size chart. We build for junior and youth drivers (ages 8–15), senior classes, and shifter kart classes."
+                                a: "Every suit is made to your exact measurements rather than pulled from a size chart. We build for junior and youth drivers (ages 8–15), senior classes, and shifter kart classes, so whether you need a custom kart suit for a cadet or a senior driver, it is cut for that driver."
                             },
                             {
                                 q: "How long does a custom karting suit take to make?",
@@ -888,6 +888,11 @@ export default function CustomKartingSuitPage() {
                             {
                                 q: "Can I add sponsor logos and my driver name to a karting suit?",
                                 a: "Yes. Full sublimation printing supports unlimited colors, sponsor-style logos, driver name, and race number infused directly into the fabric at no extra design cost."
+                            },
+                            {
+                                q: "Are your custom kart suits CIK-FIA Level 2 homologated?",
+                                a: "No. Our custom kart suits are made to measure but are not CIK-FIA homologated, so they suit club racing, practice days and series that do not require homologation. If your series requires a CIK-FIA Level 2 suit, see our CIK-FIA Level 2 guide before you order.",
+                                link: { href: "/cik-fia-level-2", label: "Read the CIK-FIA Level 2 kart suit guide" }
                             },
                             {
                                 q: "Do you ship karting suits internationally?",
@@ -912,6 +917,14 @@ export default function CustomKartingSuitPage() {
                                 <div className="faq-answer">
                                     <p style={{ color: "#9ca3af", fontSize: "0.95rem", lineHeight: "1.7", margin: 0 }}>
                                         {item.a}
+                                        {item.link && (
+                                            <>
+                                                {" "}
+                                                <Link href={item.link.href} style={{ color: "#dc2626", textDecoration: "underline" }}>
+                                                    {item.link.label}
+                                                </Link>
+                                            </>
+                                        )}
                                     </p>
                                 </div>
                             </div>

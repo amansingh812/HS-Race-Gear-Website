@@ -459,7 +459,7 @@ export default function CustomGlovesPage() {
                                 marginBottom: "20px",
                                 lineHeight: "1.8"
                             }}>
-                                Professional-grade fire-resistant gloves designed for high-risk motorsport environments where heat, flames, and control precision are critical. The SFI 3.3/5 rating certifies approximately 10 seconds of direct flame protection.
+                                Professional-grade fire-resistant gloves designed for high-risk motorsport environments where heat, flames, and control precision are critical. The SFI 3.3/5 rating certifies approximately 10 seconds of direct flame protection. Our custom Nomex racing gloves are built to your hand measurements, so the fingertips and palm fit without bunching on the wheel.
                             </p>
                             <p style={{
                                 color: "#9ca3af",

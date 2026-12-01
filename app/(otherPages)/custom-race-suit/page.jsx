@@ -32,9 +32,9 @@ export const metadata = {
   // "$659.95"). Lead with the top GSC query ("custom racing suit", 99 imp)
   // and our price, which undercuts K1's $1,599.95 SFI-5 suit. Description
   // trimmed to ~155 chars so it isn't truncated.
-  title: "Custom Racing Suits From $549 — SFI 3.2A/5 Nomex, Made in USA",
+  title: "Custom Nomex Racing Suits — SFI Fire Suits From $549",
   description:
-    "Custom made race suits cut to your measurements. SFI 3.2A/1 from $549, SFI 3.2A/5 double layer $649. Unlimited logos & colors, free mockup, free shipping.",
+    "Custom made race suits and fire suits cut to your measurements. SFI 3.2A/1 from $549, SFI 3.2A/5 double layer $649. Unlimited logos & colors, free mockup, free shipping.",
   // Keyword clusters assigned 2026-08-22 from the client keyword list.
   // Coverage audit found 46 of 71 terms had no page at all. Four clusters
   // belong here because they describe this product, not a separate one:
@@ -59,7 +59,7 @@ export const metadata = {
     "SFI certified racing suit, sfi 3.2a/5 racing suit, Nomex racing suit, fire-resistant race suit, made in USA racing suit, racewear USA, custom auto racing suits, aftermarket auto racing suits, oval track stock car suits",
   openGraph: {
     type: "website",
-    title: "Custom Racing Suits From $549 — SFI 3.2A/5 Nomex, Made in USA",
+    title: "Custom Nomex Racing Suits — SFI Fire Suits From $549",
     description:
       "Custom made SFI race suits cut to your measurements. Single layer $549, double layer SFI 3.2A/5 $649. Unlimited logos and colors, free mockup, free shipping.",
     url: "https://www.hsracegear.com/custom-race-suit",

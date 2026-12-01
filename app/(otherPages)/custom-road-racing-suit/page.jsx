@@ -18,12 +18,12 @@ export const metadata = {
   // Also added "fire suit" phrasing — "scca fire suits" is a live query
   // (5 imp @ pos 19.8) and the page only said "racing suit".
   // Brand suffix dropped; old title was 61 chars and truncating.
-  title: "SCCA & NASA Road Racing Suits — Custom SFI From $329",
+  title: "SCCA Fire Suits & NASA Road Racing Suits — Custom SFI",
   description: "Custom road racing suits and fire suits for SCCA, NASA, Trans Am and vintage. SFI 3.2A/5 multi-layer Nomex, stretch panels for road-course range of motion, moisture-wicking liner, cool-shirt compatible. Built to your measurements in the USA.",
   keywords: "scca fire suits, scca racing suit, scca fire suit, nasa road racing suit, custom road racing suit, road racing fire suit, club racing suit, Trans Am racing suit, IMSA fire suit, vintage racing suit, road course racing suit",
   openGraph: {
     type: "website",
-    title: "SCCA & NASA Road Racing Suits — Custom SFI From $329",
+    title: "SCCA Fire Suits & NASA Road Racing Suits — Custom SFI",
     description: "SFI 3.2A/5 multi-layer Nomex. Stretch panels, moisture-wicking liner, cool-shirt compatible. From $329.",
     url: "https://www.hsracegear.com/custom-road-racing-suit",
     images: ["https://www.hsracegear.com/images/og-image.jpg"],

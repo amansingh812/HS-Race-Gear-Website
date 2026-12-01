@@ -15,15 +15,15 @@ import React from "react";
 // and lead the description with a question that matches search intent.
 export const metadata = {
   alternates: { canonical: "/compare/vs-rush" },
-  title: "Comparing Rush Race Gear? Custom SFI Race Suits From $329",
+  title: "Rush Race Gear vs HS Race Gear: Price, SFI & Custom Fit",
   description:
-    "Looking for a Rush Race Gear alternative? Get custom-measured SFI 3.2A/5 fire suits made in the USA with 2–3 week turnaround and free logos from $329. Compare now.",
+    "Rush Race Gear vs HS Race Gear compared: price, SFI 3.2A/1 and 3.2A/5 ratings, custom fit and lead time. Custom-measured suits with free logos and a free design mockup.",
   keywords:
     "rush race gear, rush race suits, rush racing suits, rush racegear, HS Racegear vs RUSH Racegear, RUSH Racegear alternative, custom SFI race suits, stock car racing suit, dirt track suit, sprint car suit",
   openGraph: {
-    title: "Comparing Rush Race Gear? Custom SFI Race Suits From $329",
+    title: "Rush Race Gear vs HS Race Gear: Price, SFI & Custom Fit",
     description:
-      "Looking for a Rush Race Gear alternative? Get custom-measured SFI 3.2A/5 fire suits made in the USA with 2–3 week turnaround and free logos from $329. Compare now.",
+      "Rush Race Gear vs HS Race Gear compared: price, SFI 3.2A/1 and 3.2A/5 ratings, custom fit and lead time. Custom-measured suits with free logos and a free design mockup.",
     url: "https://www.hsracegear.com/compare/vs-rush",
     siteName: "HS Race Gear",
     type: "website",
