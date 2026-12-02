@@ -86,7 +86,7 @@ const faqSchema = {
       "name": "What SFI rating do I need for NHRA drag racing?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It depends on your elapsed time: SFI 3.2A/1 or 3.2A/5 for cars running 10.00 ET or slower, SFI 3.2A/15 for 9.99 to 7.50 ET, and SFI 3.2A/20 for Top Fuel, Funny Car, and other nitro classes. NHRA tech officials check your timing slip — buy for the car you intend to build, not the one in the trailer today."
+        "text": "It depends on your elapsed time: SFI 3.2A/1 for most cars running 10.00 ET or slower (3.2A/5 for some supercharged or nitrous cars), SFI 3.2A/5 jacket and pants for 9.99 to 7.50 ET, SFI 3.2A/15 quicker than 7.50 ET, and SFI 3.2A/20 for Top Fuel, Funny Car, and other nitro classes. NHRA tech officials check your timing slip — buy for the car you intend to build, not the one in the trailer today."
       }
     },
     {

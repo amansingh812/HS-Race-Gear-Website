@@ -73,7 +73,7 @@ export default function BlogPost5SFIByClass() {
                   <li><strong style={{ color: "#e21b1b" }}>Dirt late model:</strong> SFI 3.2A/5 minimum, often 3.2A/10 for upper-tier touring series.</li>
                   <li><strong style={{ color: "#e21b1b" }}>Stock car / circle track (asphalt):</strong> SFI 3.2A/5 for amateur/regional, 3.2A/10 or higher for NASCAR-tier classes.</li>
                   <li><strong style={{ color: "#e21b1b" }}>Drag racing (sportsman, 10.00+ ET):</strong> SFI 3.2A/1 or 3.2A/5 depending on class.</li>
-                  <li><strong style={{ color: "#e21b1b" }}>Drag racing (faster than 9.99 ET):</strong> SFI 3.2A/15 or higher, jacket + pants required, head sock and gloves to match.</li>
+                  <li><strong style={{ color: "#e21b1b" }}>Drag racing (7.50–9.99 ET):</strong> SFI 3.2A/5 jacket and pants; quicker than 7.50 ET, SFI 3.2A/15. Head sock and gloves to match.</li>
                   <li><strong style={{ color: "#e21b1b" }}>Top Fuel / Funny Car / fuel altereds:</strong> SFI 3.2A/20 with full layered head, neck, and hand protection.</li>
                   <li><strong style={{ color: "#e21b1b" }}>Road racing (SCCA / NASA amateur):</strong> SFI 3.2A/5 typically — some classes accept FIA 8856 equivalents.</li>
                   <li><strong style={{ color: "#e21b1b" }}>Karting (junior, cadet, senior):</strong> SFI 3.2A/1 in CIK-rated suits is almost always enough.</li>
