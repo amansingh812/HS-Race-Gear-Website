@@ -39,7 +39,7 @@ export default function BlogPost7DragRacing() {
             {/* META */}
             <div className="blog-post-meta">
               <span className="blog-post-tag">Discipline Guide</span>
-              <span className="blog-post-date">May 2026 · 8 min read</span>
+              <span className="blog-post-date">Published May 2026 · Updated December 2026 · 8 min read</span>
             </div>
 
             {/* TITLE BLOCK */}

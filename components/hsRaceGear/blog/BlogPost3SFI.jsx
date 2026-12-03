@@ -37,7 +37,7 @@ export default function BlogPost3SFI() {
             {/* META */}
             <div className="blog-post-meta">
               <span className="blog-post-tag">Safety</span>
-              <span className="blog-post-date">March 2026 · 6 min read</span>
+              <span className="blog-post-date">Published March 2026 · Updated December 2026 · 6 min read</span>
             </div>
 
             {/* TITLE BLOCK */}

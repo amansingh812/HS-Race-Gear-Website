@@ -39,7 +39,7 @@ const articleSchema = {
     }
   },
   "datePublished": "2026-05-17",
-  "dateModified": "2026-05-17",
+  "dateModified": "2026-12-03",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://www.hsracegear.com/blog/sfi-rated-racing-suit-by-class"

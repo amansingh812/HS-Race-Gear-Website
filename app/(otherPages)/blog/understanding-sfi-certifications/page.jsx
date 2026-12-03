@@ -49,7 +49,7 @@ const articleSchema = {
     }
   },
   "datePublished": "2026-01-22",
-  "dateModified": "2026-05-16",
+  "dateModified": "2026-12-01",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://www.hsracegear.com/blog/understanding-sfi-certifications"

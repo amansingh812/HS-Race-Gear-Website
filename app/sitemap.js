@@ -61,15 +61,15 @@ export default async function sitemap() {
     { url: `${baseUrl}/blog`,                         lastModified: STATIC_LASTMOD, changeFrequency: "weekly",  priority: 0.8 },
     { url: `${baseUrl}/blog/perfect-custom-fit-racing-suit`,   lastModified: STATIC_LASTMOD, changeFrequency: "monthly", priority: 0.7 },
     { url: `${baseUrl}/blog/choose-right-racing-suit`,         lastModified: STATIC_LASTMOD, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${baseUrl}/blog/understanding-sfi-certifications`, lastModified: STATIC_LASTMOD, changeFrequency: "monthly", priority: 0.7 },
+    { url: `${baseUrl}/blog/understanding-sfi-certifications`, lastModified: "2026-12-01T00:00:00.000Z", changeFrequency: "monthly", priority: 0.7 },
     { url: `${baseUrl}/blog/aftermarket-racing-suits`,         lastModified: STATIC_LASTMOD, changeFrequency: "monthly", priority: 0.7 },
-    { url: `${baseUrl}/blog/sfi-rated-racing-suit-by-class`,   lastModified: STATIC_LASTMOD, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${baseUrl}/blog/sfi-rated-racing-suit-by-class`,   lastModified: "2026-12-03T00:00:00.000Z", changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/blog/endurance-racing-suit-guide`,      lastModified: STATIC_LASTMOD, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/blog/best-sprint-car-racing-suit`,      lastModified: STATIC_LASTMOD, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/blog/karting-suit-sizing-guide`,        lastModified: STATIC_LASTMOD, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/blog/tpp-rating-explained`,             lastModified: STATIC_LASTMOD, changeFrequency: "monthly", priority: 0.8 },
     { url: `${baseUrl}/blog/sfi-vs-fia-rating`,                lastModified: STATIC_LASTMOD, changeFrequency: "monthly", priority: 0.8 },
-    { url: `${baseUrl}/blog/drag-racing-suit-requirements`,    lastModified: STATIC_LASTMOD, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${baseUrl}/blog/drag-racing-suit-requirements`,    lastModified: "2026-12-01T00:00:00.000Z", changeFrequency: "monthly", priority: 0.8 },
     // Dirt oval pillar — added 2026-09-27. Priority 0.9: the drag equivalent is
     // the site's highest-impression page and was already surfacing for dirt
     // queries it doesn't serve, so this one targets a confirmed live demand.

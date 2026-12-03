@@ -34,7 +34,7 @@ const articleSchema = {
     }
   },
   "datePublished": "2026-05-29",
-  "dateModified": "2026-05-29",
+  "dateModified": "2026-12-01",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": "https://www.hsracegear.com/blog/drag-racing-suit-requirements"
