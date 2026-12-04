@@ -119,6 +119,10 @@ const nextConfig = {
       // ─────────────────────────────────────────────────────────────────
       { source: "/blanket-template", destination: "/blank-template", permanent: true },
       { source: "/compare/vs-velocity", destination: "/compare/vs-velocita", permanent: true },
+      // /pricing → /StandardPricing (Dec 2026 SEO audit): two pricing pages
+      //   competed for the same searches and /pricing had no internal links.
+      //   /StandardPricing is the one linked from the footer and nav.
+      { source: "/pricing", destination: "/StandardPricing", permanent: true },
     ];
   },
   images: {

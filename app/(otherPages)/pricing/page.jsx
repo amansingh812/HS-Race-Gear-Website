@@ -21,7 +21,7 @@ import React from "react";
 
 export const metadata = {
   alternates: { canonical: "/pricing" },
-    title: "Racing Gear Pricing – SFI Certified Suits, Gloves & Safety Gear | HS Race Gear",
+    title: "Racing Gear Pricing – SFI Certified Suits, Gloves & Safety Gear",
     description:
         "Explore competitive pricing for professional SFI-certified racing suits, gloves, shoes, and safety gear. Custom-fit racing suits starting at $329 with free shipping on orders over $300.",
     keywords:

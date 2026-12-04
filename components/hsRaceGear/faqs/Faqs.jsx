@@ -31,6 +31,11 @@ export default function Faqs() {
             </div>
           </div>
           <div className="col-lg-8">
+            {/* H1 added Dec 2026 — the SEO audit flagged /faq as missing one. */}
+            <h1 className="h3" style={{ marginBottom: 12 }}>Custom Racing Suit FAQs</h1>
+            <p style={{ marginBottom: 24 }}>
+              Quick answers about SFI ratings, sizing and measurements, lead times, shipping and returns for HS Race Gear custom suits, gloves and shoes.
+            </p>
             <ul className="faq-list">
 
               {/* ======== GENERAL ======== */}

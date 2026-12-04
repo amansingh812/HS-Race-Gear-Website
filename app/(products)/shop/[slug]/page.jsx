@@ -23,7 +23,10 @@ export async function generateMetadata({ params }) {
       return { title: 'Product Not Found' };
     }
 
-    const description = product.shortDescription || product.description?.substring(0, 160);
+    // Many products share the same shortDescription (one per product type),
+    // which gave ~70 pages duplicate meta descriptions in the SEO audit
+    // (Dec 2026). Leading with the product's own name makes each one unique.
+    const description = buildMetaDescription(product);
     const rawImageUrl = product.images?.[0]?.url || '/images/og-image.jpg';
     const imageUrl = rawImageUrl.startsWith('http')
       ? rawImageUrl
@@ -222,4 +225,22 @@ export default async function ProductDetailPage({ params }) {
     console.error('Error fetching product:', error);
     notFound();
   }
+}
+
+/** Unique, <=158-char meta description: "<Name> — <short description>". */
+function buildMetaDescription(product) {
+  const name = String(product.name || "").trim();
+  const base = String(product.shortDescription || product.description || "")
+    .replace(/\s+/g, " ")
+    .trim();
+  let text = !name
+    ? base
+    : base.toLowerCase().startsWith(name.toLowerCase())
+      ? base
+      : `${name} — ${base || "Custom-fit racing gear from HS Race Gear."}`;
+  if (text.length > 158) {
+    text = text.slice(0, 157);
+    text = text.slice(0, text.lastIndexOf(" ")).replace(/[,;:—-]+$/, "") + "…";
+  }
+  return text;
 }

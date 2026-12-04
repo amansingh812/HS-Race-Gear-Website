@@ -3,7 +3,7 @@ import PaymentLink from "@/models/PaymentLink";
 import Link from "next/link";
 
 export const metadata = {
-  title: "Payment Successful | HS Race Gear",
+  title: "Payment Successful",
   robots: { index: false, follow: false },
 };
 

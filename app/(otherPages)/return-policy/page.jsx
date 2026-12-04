@@ -8,7 +8,7 @@ import React from "react";
 
 export const metadata = {
   alternates: { canonical: "/return-policy" },
-  title: "Return & Refund Policy | HS Race Gear",
+  title: "Return & Refund Policy",
   description:
     "Read the HS Race Gear Return and Refund Policy. Learn about our 24-hour return window, how to request a refund, and how to contact us.",
 };

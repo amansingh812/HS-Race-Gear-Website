@@ -9,7 +9,7 @@ import React from "react";
 // it rendered a light peach gradient that clashed with the dark site theme,
 // and the rebuilt Account component carries its own heading.
 export const metadata = {
-  title: "My Account | HS Race Gear",
+  title: "My Account",
   description: "Manage your HS Race Gear account details.",
   robots: { index: false, follow: false }, // Private page — do not index in Google
 };

@@ -6,7 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 export const metadata = {
-  title: "Page Not Found | HS Race Gear",
+  title: "Page Not Found",
   description:
     "The page you're looking for doesn't exist. Return to the HS Race Gear homepage to explore custom racing suits, gear, and accessories.",
 };

@@ -8,7 +8,7 @@ import React from "react";
 
 export const metadata = {
     alternates: { canonical: "/blank-template" },
-    title: "blank template | HS Race Gear - Download Design Template",
+    title: "blank template — Download Design Template",
     description:
         "Download the HS Race Gear blank design template. Use our blank template to create and visualize your custom racing suit design.",
 };

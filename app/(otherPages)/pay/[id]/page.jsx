@@ -4,7 +4,7 @@ import PaymentPage from "@/components/hsRaceGear/payment/PaymentPage";
 import { notFound } from "next/navigation";
 
 export const metadata = {
-  title: "Complete Payment | HS Race Gear",
+  title: "Complete Payment",
   robots: { index: false, follow: false },
 };
 

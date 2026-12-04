@@ -10,7 +10,7 @@ import React from "react";
 
 export const metadata = {
   alternates: { canonical: "/compare" },
-  title: "Compare HS Race Gear vs K1, Rush, Velocita, Pyrotect, Simpson | HS Race Gear",
+  title: "Compare HS Race Gear vs K1, Rush, Velocita, Pyrotect, Simpson",
   description:
     "Side-by-side comparisons of HS Race Gear against the 5 biggest custom racing suit brands. See where we win on price, customization, and lead time — and where we don't.",
   keywords:

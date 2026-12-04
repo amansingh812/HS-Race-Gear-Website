@@ -8,7 +8,7 @@ import React from "react";
 
 export const metadata = {
   alternates: { canonical: "/payment-methods" },
-  title: "Ordering & Payment | HS Race Gear",
+  title: "Ordering & Payment",
   description:
     "How ordering works at HS Race Gear: place your order online with no card details, get an emailed confirmation, then our team contacts you to confirm sizing and arrange payment by card, PayPal or bank transfer.",
 };

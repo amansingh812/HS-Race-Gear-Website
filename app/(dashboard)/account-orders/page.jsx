@@ -12,7 +12,7 @@ import React, { Suspense } from "react";
 //    markup. Order items now expand inline, so the modal was dead markup on
 //    every render. It was referenced from this page and nowhere else.
 export const metadata = {
-  title: "My Orders | HS Race Gear",
+  title: "My Orders",
   description: "View and track your HS Race Gear orders.",
   robots: { index: false, follow: false }, // Private page — do not index in Google
 };

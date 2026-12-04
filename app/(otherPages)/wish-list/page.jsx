@@ -7,7 +7,7 @@ import React from "react";
 import "@/public/css/cart-checkout.css";
 export const metadata = {
   alternates: { canonical: "/wish-list" },
-  title: "My Wishlist | HS Race Gear",
+  title: "My Wishlist",
   description: "Your saved racing gear wishlist. Keep track of your favorite SFI certified racing equipment.",
 };
 export default function page() {

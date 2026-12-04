@@ -12,7 +12,7 @@ export const metadata = {
   // Title updated 2026-07-16 — GSC "custom racing suit" 25 imp/28d 0 clicks.
   // Reordered to lead with the money phrase "Custom Racing Suit" at word
   // position 1 for CTR boost at same ranking.
-  title: "Custom Racing Suit Fit — 5 Essential Measurement Tips (2026) | HS Race Gear",
+  title: "Custom Racing Suit Fit — 5 Essential Measurement Tips (2026)",
   description:
     "Custom racing suit fit guide — 5 essential body measurement tips for a perfect SFI-certified custom fit. Accurate chest, waist, hip, sleeve, and driving-posture measurements.",
   keywords:

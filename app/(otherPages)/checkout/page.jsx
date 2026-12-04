@@ -7,7 +7,7 @@ import "@/public/css/cart-checkout.css";
 
 export const metadata = {
   alternates: { canonical: "/checkout" },
-  title: "Checkout | HS Race Gear - Secure Checkout",
+  title: "Checkout — Secure Checkout",
   description: "Confirm your HS Race Gear order — no card details needed. We'll email your confirmation and our team will contact you to arrange payment.",
 };
 

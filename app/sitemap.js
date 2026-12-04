@@ -55,7 +55,6 @@ export default async function sitemap() {
     { url: `${baseUrl}/store-location`,               lastModified: STATIC_LASTMOD, changeFrequency: "monthly", priority: 0.6 },
     { url: `${baseUrl}/suit-maintenance`,             lastModified: STATIC_LASTMOD, changeFrequency: "monthly", priority: 0.6 },
     { url: `${baseUrl}/StandardPricing`,              lastModified: STATIC_LASTMOD, changeFrequency: "weekly",  priority: 0.8 },
-    { url: `${baseUrl}/pricing`,                      lastModified: STATIC_LASTMOD, changeFrequency: "weekly",  priority: 0.8 },
     { url: `${baseUrl}/RacegearDeals`,                lastModified: STATIC_LASTMOD, changeFrequency: "daily",   priority: 0.8 },
     { url: `${baseUrl}/shop`,                         lastModified: STATIC_LASTMOD, changeFrequency: "daily",   priority: 0.9 },
     { url: `${baseUrl}/blog`,                         lastModified: STATIC_LASTMOD, changeFrequency: "weekly",  priority: 0.8 },

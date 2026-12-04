@@ -18,7 +18,8 @@ export default function ProductHeading({ product }) {
       {product.category?.name && (
         <span className="brand-product">{product.category.name}</span>
       )}
-      <h5 className="product-name fw-medium">{product.name || 'Product'}</h5>
+      {/* h1 (was h5): every product page needs one H1 for SEO; same class keeps the look */}
+      <h1 className="product-name fw-medium h5">{product.name || 'Product'}</h1>
       {/*       
       {inStock ? (
         <div className="product-price">

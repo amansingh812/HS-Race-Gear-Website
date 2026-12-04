@@ -9,7 +9,7 @@ import Breadcumb from "@/components/common/Breadcumb";
 import "@/public/css/cart-checkout.css";
 export const metadata = {
   alternates: { canonical: "/view-cart" },
-  title: "Shopping Cart | HS Race Gear",
+  title: "Shopping Cart",
   description: "Review your racing gear cart before checkout. Premium SFI certified racing equipment.",
 };
 export default function page() {

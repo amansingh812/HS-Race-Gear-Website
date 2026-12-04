@@ -6,7 +6,7 @@ import ShopClient from '@/components/shop/ShopClient';
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'Shop SFI-Certified Racing Gear — Off-the-Rack Suits, Gloves & Shoes',
+  title: 'Shop SFI Racing Suits, Gloves & Shoes',
   description: 'Browse 33+ off-the-rack SFI-certified racing suits from $329 (regularly $599 — 45% off), plus crew shirts and sublimated hoodies. Genuine Nomex® construction. Made in USA. Free shipping on custom suits.',
   keywords: 'racing suits, off the rack racing suits, SFI racing suits, Nomex racing suit, custom race suit, crew shirts, sublimated hoodies, racing accessories, made in USA racing gear',
   alternates: {

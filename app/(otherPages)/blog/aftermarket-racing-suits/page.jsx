@@ -12,7 +12,7 @@ export const metadata = {
   // Targeting confirmed GSC query "aftermarket auto racing suits" — added
   // 2026 year and USA angle 2026-07-16 to align with US buyer traffic (72%
   // of total impressions).
-  title: "Aftermarket Racing Suits (2026): When to Upgrade From Stock Gear | Made in USA",
+  title: "Aftermarket Racing Suits: When to Upgrade (2026)",
   description:
     "2026 aftermarket racing suit buyer's guide. When to upgrade, what SFI rating you need, Nomex® vs generic FR, custom vs off-the-rack, 5 signs your current suit is done. Made in USA options.",
   keywords:

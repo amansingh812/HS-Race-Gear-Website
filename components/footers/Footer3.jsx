@@ -22,6 +22,7 @@ const FOOTER_GROUPS = [
     links: [
       ["/about-us", "About Us"],
       ["/contact-us", "Contact"],
+      ["/store-location", "Store Location"],
       ["/blog", "Blog"],
       ["/faq", "FAQ"],
       ["/shipping-policy", "Shipping Policy"],

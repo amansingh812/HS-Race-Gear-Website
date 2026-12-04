@@ -7,7 +7,7 @@ import React from "react";
 
 export const metadata = {
   alternates: { canonical: "/faq" },
-  title: "FAQs | HS Race Gear — Custom Racing Suits & Gear",
+  title: "FAQs — Custom Racing Suits & Gear",
   description:
     "Answers to your most common questions about custom racing suits, sizing, SFI certifications, lead times, shipping, and returns. Get the info you need before ordering.",
 };

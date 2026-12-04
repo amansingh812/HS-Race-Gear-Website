@@ -6,7 +6,7 @@ import React, { Suspense } from "react";
 import "@/public/css/cart-checkout.css";
 
 export const metadata = {
-  title: "Order Confirmed | HS Race Gear",
+  title: "Order Confirmed",
   description:
     "Your payment has been received. Thank you for your order with HS Race Gear.",
   robots: { index: false, follow: false },

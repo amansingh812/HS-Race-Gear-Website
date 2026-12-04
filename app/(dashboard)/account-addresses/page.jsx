@@ -9,7 +9,7 @@ import React from "react";
 // it rendered a light peach gradient that clashed with the dark site theme,
 // and the rebuilt Address component carries its own heading.
 export const metadata = {
-  title: "My Addresses | HS Race Gear",
+  title: "My Addresses",
   description: "Manage your saved shipping addresses.",
   robots: { index: false, follow: false }, // Private page — do not index in Google
 };

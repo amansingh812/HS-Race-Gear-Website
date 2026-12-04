@@ -8,7 +8,7 @@ import React from "react";
 
 export const metadata = {
   alternates: { canonical: "/term-and-condition" },
-  title: "Terms & Conditions | HS Race Gear",
+  title: "Terms & Conditions",
   description:
     "Read the Terms and Conditions for HS RaceGear. Covers online store terms, billing, product policies, liability, and more.",
 };
