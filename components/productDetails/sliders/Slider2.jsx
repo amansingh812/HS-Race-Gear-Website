@@ -107,7 +107,12 @@ export default function Slider2({ product, activeColor = "Black", setActiveColor
     });
 
     lightbox.addFilter("domItemData", (itemData, element, linkEl) => {
-      const img = linkEl?.querySelector("img");
+      // Slides are <div data-pswp-src> (not <a href>) so crawlers don't see image
+      // files as page links; PhotoSwipe only reads src from <a>, so set it here.
+      if (!itemData.src && element?.dataset?.pswpSrc) {
+        itemData.src = element.dataset.pswpSrc;
+      }
+      const img = (linkEl || element)?.querySelector("img");
       if (img && img.naturalWidth > 0 && img.naturalHeight > 0) {
         itemData.w = img.naturalWidth;
         itemData.h = img.naturalHeight;
@@ -190,7 +195,7 @@ export default function Slider2({ product, activeColor = "Black", setActiveColor
           >
             {items.map((elm, i) => (
               <SwiperSlide key={i}>
-                <a href={elm.imgSrc} target="_blank" className="item hs-mobile-slide">
+                <div className="item hs-mobile-slide" data-pswp-src={elm.imgSrc} role="button" tabIndex={0} aria-label={`Enlarge ${elm.alt || "product image"}`} style={{ cursor: "zoom-in" }}>
                   <Image
                     className="tf-image-zoom lazyload hs-mobile-img"
                     data-zoom={elm.imgSrc}
@@ -201,7 +206,7 @@ export default function Slider2({ product, activeColor = "Black", setActiveColor
                     height={1000}
                     priority={i === 0}
                   />
-                </a>
+                </div>
               </SwiperSlide>
             ))}
           </Swiper>
@@ -263,7 +268,7 @@ export default function Slider2({ product, activeColor = "Black", setActiveColor
                   data-color="black"
                   data-size="small"
                 >
-                  <a href={elm.imgSrc} target="_blank" className="item">
+                  <div className="item" data-pswp-src={elm.imgSrc} role="button" tabIndex={0} aria-label={`Enlarge ${elm.alt || "product image"}`} style={{ cursor: "zoom-in" }}>
                     <Image
                       className="tf-image-zoom lazyload"
                       data-zoom={elm.imgSrc}
@@ -273,7 +278,7 @@ export default function Slider2({ product, activeColor = "Black", setActiveColor
                       width={828}
                       height={1241}
                     />
-                  </a>
+                  </div>
                 </SwiperSlide>
               ))}
             </Swiper>

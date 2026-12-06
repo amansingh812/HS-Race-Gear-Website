@@ -211,7 +211,7 @@ function ColorSelection({ selections, onChange, currentStep, totalSteps }) {
                         Want a color not listed here? Contact us at{" "}
                         <a href="mailto:info@hsracegear.com" style={{ color: "#dc2626", textDecoration: "none", fontWeight: 600 }}>info@hsracegear.com</a>
                         {" "}or{" "}
-                        <a href="https://wa.me/16173196993" target="_blank" rel="noopener noreferrer" style={{ color: "#25D366", textDecoration: "none", fontWeight: 600 }}>WhatsApp</a>
+                        <a href="https://wa.me/16173196993" target="_blank" rel="nofollow noopener noreferrer" style={{ color: "#25D366", textDecoration: "none", fontWeight: 600 }}>WhatsApp</a>
                         {" "}and we'll match any color you need.
                     </p>
                 </div>

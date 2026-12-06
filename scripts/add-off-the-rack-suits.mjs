@@ -98,7 +98,7 @@ const SLUGS_AND_THEMES = [
   ['ignite',    'drag',     'Built for the burnout box. SFI 3.2A/1 entry-level fire protection in a lightweight, breathable cut for sportsman and bracket drag classes.'],
   ['matrix',    'tech',     'A modern, sharp-lined suit. The Matrix series delivers full SFI certification with a contemporary panel design.'],
   ['midget',    'oval',     'Cut specifically for midget car cockpits — tight, restrictive seating positions where range-of-motion at the wheel matters most.'],
-  ['nitro',     'drag',     'For drag racers running nitro-class methanol classes. SFI 3.2A/1 entry-level baseline; pair with our Pro 1 or higher for NHRA classes faster than 9.99 ET.'],
+  ['nitro',     'drag',     'Named for its high-energy graphics. Single-layer SFI 3.2A/1: NOT for nitro, Top Fuel, Funny Car or classes requiring SFI 3.2A/5 or higher.'],
   ['omega',     'premium',  'The Omega rounds out our premium off-the-rack tier. Refined silhouette, professional-grade construction, ready for the podium.'],
   ['one',       'classic',  'The HS One — our entry-level off-the-rack racing suit. SFI 3.2A/1 certified Nomex® fire protection at the most accessible price point in the line.'],
   ['phantom',   'aggressive','Stealthy, blacked-out aesthetic. The Phantom delivers full SFI certification in an aggressive, race-ready look.'],
@@ -140,7 +140,7 @@ function buildProduct(slug, theme, themedDescription) {
     name: fullName,
     slug: productSlug,
     description: themedDescription + COMMON_DESCRIPTION_TAIL,
-    shortDescription: `Off-the-rack SFI 3.2A/1 Nomex® racing suit. Made in USA. $329 (regularly $599 — 45% off).`,
+    shortDescription: `Off-the-rack SFI 3.2A/1 Nomex® racing suit. $329 (regularly $599 — 45% off).`, // per-suit copy: scripts/update-race-suit-copy.mjs
     // Prices in CENTS to match the seed.mjs convention
     price: 32900,
     compareAtPrice: 59900,

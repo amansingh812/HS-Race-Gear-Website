@@ -5,7 +5,7 @@ export default function WhatsAppFloat() {
     <a
       href="https://wa.me/16173196993"
       target="_blank"
-      rel="noopener noreferrer"
+      rel="nofollow noopener noreferrer"
       aria-label="Chat on WhatsApp"
       className="hs-whatsapp-float show"
     >
