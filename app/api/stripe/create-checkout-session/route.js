@@ -8,6 +8,7 @@ import { verifyToken } from "@/lib/auth";
 import { calculateShipping } from "@/lib/shipping";
 import { CUSTOM_PACKAGE_PRICES } from "@/lib/customPackagePrices";
 import { getSiteUrl } from "@/lib/siteUrl";
+import { customShippingCents } from "@/lib/customShipping";
 
 /**
  * POST /api/stripe/create-checkout-session
@@ -163,7 +164,7 @@ async function handleShopCheckout(request, body) {
         currency: "usd",
         product_data: {
           name: "Shipping",
-          description: "Standard shipping (7–10 business days)",
+          description: "$45 per race suit, $35 per hoodie or shirt",
         },
         unit_amount: shippingCents,
       },
@@ -274,6 +275,17 @@ async function handleCustomCheckout(request, body) {
         },
         quantity: qty,
       },
+      // Shipping (free on suit + gloves deals) — lib/customShipping.js
+      ...(customShippingCents(packageData.id) > 0
+        ? [{
+            price_data: {
+              currency: "usd",
+              product_data: { name: "Shipping", description: "Tracked shipping. Free on suit + gloves deals." },
+              unit_amount: customShippingCents(packageData.id) * qty,
+            },
+            quantity: 1,
+          }]
+        : []),
     ],
     customer_email: customer.email,
     shipping_address_collection: {
@@ -290,6 +302,7 @@ async function handleCustomCheckout(request, body) {
       packageName: packageData.name || "",
       packagePrice: String(serverPrice),
       quantity: String(qty),
+      shippingCents: String(customShippingCents(packageData.id) * qty),
       customerName: customer.name,
       customerEmail: customer.email,
       customerPhone: customer.phone,

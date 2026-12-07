@@ -11,13 +11,13 @@ export const metadata = {
   alternates: { canonical: "https://www.hsracegear.com/blog" },
   title: "Need Racing Suit & SFI Advice? Custom Race Suits From $329",
   description:
-    "How do you choose the right racing suit and pass tech? Read expert SFI guides, sizing tips, and order custom-fit SFI fire suits from $329 with free shipping.",
+    "How do you choose the right racing suit and pass tech? Read expert SFI guides, sizing tips, and order custom-fit SFI fire suits from $329 (free shipping on suit + gloves deals).",
   keywords:
     "racing suit guide, SFI ratings, SFI suit ratings, SFI ratings by class, how to measure for a racing suit, custom race suit tips, sprint car racing suit, drag racing suit, dirt late model suit, karting suit, endurance racing suit, aftermarket racing suits, motorsports safety gear",
   openGraph: {
     title: "Need Racing Suit & SFI Advice? Custom Race Suits From $329",
     description:
-      "How do you choose the right racing suit and pass tech? Read expert SFI guides, sizing tips, and order custom-fit SFI fire suits from $329 with free shipping.",
+      "How do you choose the right racing suit and pass tech? Read expert SFI guides, sizing tips, and order custom-fit SFI fire suits from $329 (free shipping on suit + gloves deals).",
     url: "https://www.hsracegear.com/blog",
     siteName: "HS Race Gear",
     type: "website",

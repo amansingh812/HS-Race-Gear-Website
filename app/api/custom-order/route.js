@@ -13,6 +13,7 @@ import {
 import stripe from "@/lib/stripe";
 import { getSiteUrl } from "@/lib/siteUrl";
 import { CUSTOM_PACKAGE_PRICES, SHIPPING_COUNTRIES } from "@/lib/customPackagePrices";
+import { customShippingCents } from "@/lib/customShipping";
 
 /**
  * Custom order API — LEAD CAPTURE (no payment).
@@ -199,7 +200,7 @@ export async function POST(request) {
         },
       ],
       subtotal: subtotalCents,
-      shippingCost: 0,
+      shippingCost: Math.round(pricing.shipping * 100),
       total: totalCents,
       currency: "USD",
       payment: {
@@ -548,7 +549,7 @@ function renderAdminNotification({
                   <strong style="color:${BRAND.ink};">Order Date:</strong> ${escapeHtml(orderPlacedAt)}
                 </td>
                 <td align="right" style="font-family:Arial,Helvetica,sans-serif; font-size:13px; color:${BRAND.inkSoft};">
-                  <strong style="color:${BRAND.ink};">Total:</strong> <span style="color:${BRAND.red}; font-size:16px; font-weight:bold;">${escapeHtml(pricing.totalText)}</span>
+                  <strong style="color:${BRAND.ink};">Shipping:</strong> ${escapeHtml(pricing.shippingText || "—")} &nbsp;·&nbsp; <strong style="color:${BRAND.ink};">Total:</strong> <span style="color:${BRAND.red}; font-size:16px; font-weight:bold;">${escapeHtml(pricing.totalText)}</span>
                 </td>
               </tr>
             </table>
@@ -794,6 +795,7 @@ function renderAdminNotificationText({
   L.push("=".repeat(40), "");
   L.push(`Order:    ${orderId}`);
   L.push(`Date:     ${orderPlacedAt}`);
+  L.push(`Shipping: ${pricing.shippingText || "—"}`);
   L.push(`Total:    ${pricing.totalText}`, "");
   L.push(`Package:  ${pkg.name}`);
   L.push(`Product:  ${productLabel}`);
@@ -863,7 +865,8 @@ function renderAdminNotificationText({
  * pricing before production.
  *
  * No tax is calculated. Shown price is exactly the package price the
- * customer selected on the site (times quantity), plus free shipping.
+ * customer selected on the site (times quantity), plus shipping from
+ * lib/customShipping.js (free on suit + gloves deals).
  * Previously this added a Massachusetts sales-tax estimate, but sales tax
  * isn't something this business collects at order time, so it's removed —
  * showing an unrequested tax line implied a charge that doesn't exist.
@@ -881,8 +884,9 @@ function computePricing({ pkg, quantity }) {
   const qty = Math.max(1, parseInt(quantity, 10) || 1);
   const subtotal = unitPrice * qty;
 
-  // Free shipping on custom orders.
-  const shipping = 0;
+  // Shipping per lib/customShipping.js: $45/$55 suit only, $35 karting suit
+  // only, $45 gloves or shoes only; free on suit + gloves (+ shoes) deals.
+  const shipping = quoteOnly ? 0 : (customShippingCents(pkg?.id) / 100) * qty;
 
   const total = Math.round((subtotal + shipping) * 100) / 100;
 
@@ -897,6 +901,7 @@ function computePricing({ pkg, quantity }) {
     currency: "USD",
     // Pre-formatted display strings so both email templates agree.
     subtotalText: quoteOnly ? "Quote on request" : money(subtotal),
+    shippingText: quoteOnly ? "—" : shipping === 0 ? "Free (deal)" : money(shipping),
     totalText: quoteOnly ? "Quote on request" : `${money(total)} USD`,
   };
 }
@@ -1032,6 +1037,7 @@ async function createOrderCheckout({
 }) {
   const origin = getSiteUrl(request);
   const qty = Math.max(1, parseInt(quantity, 10) || 1);
+  const shipCents = customShippingCents(packageId) * qty;
   const cancelPath = productType === "custom-race-suit" || !productType
     ? "/custom-race-suit/order"
     : `/${productType}/order`;
@@ -1047,12 +1053,23 @@ async function createOrderCheckout({
           currency: "usd",
           product_data: {
             name: packageName || productLabel,
-            description: `${productLabel} — order ${orderNumber}. Free mockup before production, free shipping.`,
+            description: `${productLabel} — order ${orderNumber}. Free mockup before production.`,
           },
           unit_amount: Math.round(serverPrice * 100),
         },
         quantity: qty,
       },
+      // Shipping as its own line so the customer sees it on Stripe's page.
+      ...(shipCents > 0
+        ? [{
+            price_data: {
+              currency: "usd",
+              product_data: { name: "Shipping", description: "Tracked shipping. Free on suit + gloves deals." },
+              unit_amount: shipCents,
+            },
+            quantity: 1,
+          }]
+        : []),
     ],
     // Address was collected on our form; shown on the receipt via metadata.
     metadata: {
@@ -1064,6 +1081,7 @@ async function createOrderCheckout({
       packageName: packageName || "",
       packagePrice: String(serverPrice),
       quantity: String(qty),
+      shippingCents: String(shipCents),
       customerName: customer.name || "",
       customerEmail: customer.email || "",
       customerPhone: customer.phone || "",

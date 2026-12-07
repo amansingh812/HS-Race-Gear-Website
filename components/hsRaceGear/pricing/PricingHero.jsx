@@ -49,7 +49,7 @@ export default function PricingHero() {
                                         <i className="icon-truck"></i>
                                     </span>
                                     <div className="highlight-text">
-                                        <strong>Free Shipping</strong>
+                                        <strong>Free Shipping on Deals</strong>
                                         <span>Orders Over $300</span>
                                     </div>
                                 </div>

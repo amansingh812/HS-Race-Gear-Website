@@ -12,7 +12,7 @@ const heroSlides = [
   {
     heading: "Custom Racing Suits — SFI Certified",
     subtitle:
-      "Handcrafted custom racing suits built to your exact measurements. SFI 3.2A/1 and 3.2A/5 certified. Unlimited colors, logos, and designs. Free shipping on custom suits.",
+      "Handcrafted custom racing suits built to your exact measurements. SFI 3.2A/1 and 3.2A/5 certified. Unlimited colors, logos, and designs. Free shipping on deals (suit + gloves).",
     cta: "Design Your Suit",
     link: "/custom-race-suit",
     isH1: true,

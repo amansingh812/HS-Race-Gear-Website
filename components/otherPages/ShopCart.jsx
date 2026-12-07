@@ -43,34 +43,17 @@ export default function ShopCart() {
     return `/product-detail/${product.id || product._id || product.productId}`;
   };
 
-  const freeShippingThreshold = 100;
-  const amountLeft = Math.max(0, freeShippingThreshold - totalPrice);
-  const progressPercent = Math.min(100, (totalPrice / freeShippingThreshold) * 100);
 
   return (
     <div className="flat-spacing-2 pt-0">
       <div className="container">
-        {/* Free shipping progress */}
+        {/* Was a "Spend $X more for Free Shipping" bar that contradicted checkout. */}
         <div className="row justify-content-center mb-4">
-          <div className="col-xl-4 col-sm-8">
-            <div className="tf-cart-head text-center">
-              <p className="text-xl-3 title text-dark-4">
-                {amountLeft > 0 ? (
-                  <>Spend <span className="fw-medium">${amountLeft.toFixed(2)}</span> more to get <span className="fw-medium">Free Shipping</span></>
-                ) : (
-                  <span className="fw-medium" style={{ color: "#c8102e" }}>🎉 You&apos;ve unlocked Free Shipping!</span>
-                )}
-              </p>
-              <div className="progress-sold tf-progress-ship">
-                <div
-                  className="value"
-                  style={{ width: `${progressPercent}%` }}
-                  data-progress={Math.round(progressPercent)}
-                >
-                  <i className="icon icon-car" />
-                </div>
-              </div>
-            </div>
+          <div className="col-xl-6 col-sm-10">
+            <p className="text-center text-dark-4" style={{ marginBottom: 0 }}>
+              Shop shipping is $45 per race suit and $35 per hoodie or shirt, shown before you pay.
+              Free shipping applies to custom suit + gloves deals.
+            </p>
           </div>
         </div>
         <div className="row">

@@ -4,6 +4,7 @@ import Link from "next/link";
 import MockupSelectionStep from "@/components/hsRaceGear/customGear/MockupSelectionStep";
 import LogoUpload from "@/components/hsRaceGear/customGear/LogoUpload";
 import { getAttribution } from "@/lib/attribution";
+import { customShippingDollars } from "@/lib/customShipping";
 import * as gtag from "@/lib/gtag";
 import { makeSubmissionId } from "@/lib/submissionId";
 import "@/public/css/custom-order.css";
@@ -302,9 +303,13 @@ function CustomerInfoForm({ info, onChange, errors, isSubmitting, currentStep, t
                             }
                         </span>
                     </div>
+                    <div className="order-summary-item">
+                      <span className="order-summary-label">Shipping</span>
+                      <span className="order-summary-value">{customShippingDollars("custom-shoes") === 0 ? "Free (deal)" : `$${customShippingDollars("custom-shoes")} USD`}</span>
+                    </div>
                     <div className="order-summary-total">
-                        <span className="order-summary-total-label">Total</span>
-                        <span className="order-summary-total-price">${PRICE} USD</span>
+                      <span className="order-summary-total-label">Total</span>
+                      <span className="order-summary-total-price">${Number(PRICE || 0) + customShippingDollars("custom-shoes")} USD</span>
                     </div>
                 </div>
             </div>

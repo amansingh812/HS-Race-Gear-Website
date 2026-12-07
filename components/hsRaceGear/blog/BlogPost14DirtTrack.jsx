@@ -310,7 +310,7 @@ export default function BlogPost14DirtTrack() {
                   HS Race Gear has been building SFI-certified custom fire suits in the USA for over ten years, and dirt oval racers are a large part of who we build for. Every suit is cut to your measurements rather than pulled from a size run, built from Nomex-blend fire-resistant fabric, and carries a current SFI label that will pass tech at IMCA, WISSOTA, USAC, DIRTcar and World of Outlaws events.
                 </p>
                 <p className="blog-body-text">
-                  Single layer SFI 3.2A/1 for a weekly street stock, or a full SFI 3.2A/5 package with matching SFI 3.3 gloves and shoes for a sprint car — either way you get a digital mockup before production, unlimited revisions, your colours and sponsor logos, and free shipping. Custom suits start at $329.
+                  Single layer SFI 3.2A/1 for a weekly street stock, or a full SFI 3.2A/5 package with matching SFI 3.3 gloves and shoes for a sprint car — either way you get a digital mockup before production, unlimited revisions, your colours and sponsor logos, and free shipping on suit + gloves deals. Custom suits start at $329.
                 </p>
                 <div style={{ marginTop: "20px", display: "flex", gap: "16px", flexWrap: "wrap" }}>
                   <Link

@@ -334,7 +334,7 @@ export default function BlogPost7DragRacing() {
             {/* HIGHLIGHT — CTA */}
             <div className="blog-highlight-box" style={{ margin: "32px 0" }}>
               <p style={{ fontSize: "1rem", fontWeight: 700, marginBottom: "8px" }}>Ready to order your drag racing fire suit?</p>
-              <p style={{ marginBottom: "16px" }}>HS Race Gear builds custom SFI 3.2A/1 and SFI 3.2A/5 drag racing suits to your exact measurements — with unlimited color combinations, name embroidery, and sponsor logos. Made in the USA, ships free.</p>
+              <p style={{ marginBottom: "16px" }}>HS Race Gear builds custom SFI 3.2A/1 and SFI 3.2A/5 drag racing suits to your exact measurements — with unlimited color combinations, name embroidery, and sponsor logos. Made in the USA. Free shipping on suit + gloves deals.</p>
               <Link
                 href="/custom-race-suit"
                 style={{
@@ -438,7 +438,7 @@ export default function BlogPost7DragRacing() {
                   <li>You submit 14 body measurements using our measurement guide</li>
                   <li>We send a digital mockup with your chosen colors and logos within a few days</li>
                   <li>You approve or request revisions — unlimited changes, no charge</li>
-                  <li>Production takes 3–4 weeks; the suit ships free to anywhere in the USA</li>
+                  <li>Production takes 3–4 weeks; shipping is free when you order the suit with gloves</li>
                 </ul>
                 <p className="blog-body-text">
                   Custom SFI 3.2A/1 suits start at <strong>$329</strong>. Custom SFI 3.2A/5 suits start at <strong>$499</strong>. Both are built from Nomex-blend fire-resistant fabrics and carry a valid SFI certification label.

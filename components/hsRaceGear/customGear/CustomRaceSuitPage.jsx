@@ -172,7 +172,7 @@ export default function CustomRaceSuitPage() {
                             Custom made race suits cut to your exact measurements from Nomex® meta-aramid fabric. SFI 3.2A/1 and SFI 3.2A/5 certified, with your colors, sponsor logos, name and flag embroidered free.
                         </p>
                         <p style={{ color: "#fff", fontWeight: 700, fontSize: "1.05rem", margin: "-16px auto 32px", letterSpacing: "0.5px" }}>
-                            From <span style={{ color: "#f87171" }}>$549</span> · Free mockup in 24 hrs · Free shipping
+                            From <span style={{ color: "#f87171" }}>$549</span> · Free mockup in 24 hrs · Free shipping on deals
                         </p>
 
                         {/* CTA Buttons */}

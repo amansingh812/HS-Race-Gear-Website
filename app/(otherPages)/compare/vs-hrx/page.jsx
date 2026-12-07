@@ -16,13 +16,13 @@ export const metadata = {
   alternates: { canonical: "/compare/vs-hrx" },
   title: "HRX Race Suits Alternative — Custom SFI Suits Made in USA From $329",
   description:
-    "Comparing HRX racing suits? See HS Race Gear vs HRX — custom SFI 3.2A/1 and 3.2A/5 certified race suits made in the USA, measured to your body, 2–3 week production, unlimited design revisions. From $329 with free shipping.",
+    "Comparing HRX racing suits? See HS Race Gear vs HRX — custom SFI 3.2A/1 and 3.2A/5 certified race suits made in the USA, measured to your body, 2–3 week production, unlimited design revisions. From $329, with free shipping on suit + gloves deals.",
   keywords:
     "hrx race suits, hrx racing suit, hrx suits, hrx suit, HRX alternative, custom SFI race suit, made in USA racing suit, custom racing suit, SFI 3.2A/5 suit",
   openGraph: {
     title: "HRX Race Suits Alternative — Custom SFI Suits Made in USA",
     description:
-      "Custom SFI-certified race suits made in the USA, measured to your body. 2–3 week production, unlimited design revisions, from $329 with free shipping.",
+      "Custom SFI-certified race suits made in the USA, measured to your body. 2–3 week production, unlimited design revisions, from $329 (free shipping on suit + gloves deals).",
     url: "https://www.hsracegear.com/compare/vs-hrx",
     siteName: "HS Race Gear",
     type: "website",
@@ -56,7 +56,7 @@ const faqSchema = {
       "name": "How much does a custom SFI-certified race suit cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "HS Race Gear custom SFI-certified race suits start at $329 with free shipping. That price includes custom measurement, your choice of colors and layout, sponsor logos, driver name, country flag, and unlimited design revisions before production begins."
+        "text": "HS Race Gear custom SFI-certified race suits start at $329, with free shipping on suit + gloves deals. That price includes custom measurement, your choice of colors and layout, sponsor logos, driver name, country flag, and unlimited design revisions before production begins."
       }
     },
     {

@@ -63,7 +63,7 @@ const faqSchema = {
       "name": "How much does a custom race suit cost?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "HS Race Gear custom SFI-certified race suits start at $329 with free shipping. That price includes custom measurement, unlimited colour and layout choices, sponsor logos, driver name embroidery, and unlimited design revisions before production begins. When comparing quotes elsewhere, check whether design fees, logo setup and expedited shipping are extra — those add-ons often move a headline price significantly."
+        "text": "HS Race Gear custom SFI-certified race suits start at $329, with free shipping on suit + gloves deals. That price includes custom measurement, unlimited colour and layout choices, sponsor logos, driver name embroidery, and unlimited design revisions before production begins. When comparing quotes elsewhere, check whether design fees, logo setup and expedited shipping are extra — those add-ons often move a headline price significantly."
       }
     },
     {

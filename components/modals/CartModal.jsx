@@ -17,6 +17,7 @@ export default function CartModal() {
     updateQuantity,
     removeFromCart,
     cartLoading,
+    shippingCost,
   } = useContextElement();
 
   // Get product image - handle both API and local format
@@ -44,10 +45,6 @@ export default function CartModal() {
     return `/product-detail/${product.id || product._id || product.productId}`;
   };
 
-  // Calculate free shipping threshold
-  const freeShippingThreshold = 100;
-  const amountToFreeShipping = Math.max(0, freeShippingThreshold - totalPrice);
-  const freeShippingProgress = Math.min(100, (totalPrice / freeShippingThreshold) * 100);
 
   return (
     <div
@@ -63,21 +60,13 @@ export default function CartModal() {
           />
         </div>
         <div className="wrap">
+          {/* Was a "Spend $X more for Free Shipping" bar. The shop always charges
+              shipping ($45 per suit, $35 per hoodie/shirt), so the bar contradicted
+              checkout. Free shipping applies only to custom suit + gloves deals. */}
           <div className="tf-mini-cart-threshold">
-            {amountToFreeShipping > 0 ? (
-              <div className="text">
-                Spend <span className="fw-medium">${amountToFreeShipping.toFixed(2)}</span> more to get
-                <span className="fw-medium"> Free Shipping</span>
-              </div>
-            ) : (
-              <div className="text">
-                🎉 You've unlocked <span className="fw-medium">Free Shipping!</span>
-              </div>
-            )}
-            <div className="tf-progress-bar tf-progress-ship">
-              <ProgressBarComponent max={freeShippingProgress}>
-                <i className="icon icon-car" />
-              </ProgressBarComponent>
+            <div className="text">
+              Shipping: <span className="fw-medium">${(shippingCost || 0).toFixed(2)}</span>
+              {" "}($45 per suit, $35 per hoodie or shirt). Free shipping applies to custom suit + gloves deals.
             </div>
           </div>
           <div className="tf-mini-cart-wrap">

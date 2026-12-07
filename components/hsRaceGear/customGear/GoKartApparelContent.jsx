@@ -69,7 +69,7 @@ export default function GoKartApparelContent() {
                   <li><Link href="/custom-shifter-kart-suit" style={{ color: '#e21b1b', textDecoration: 'underline' }}>Shifter kart suits</Link> — KZ, IAME X30 Shifter, Stock Honda, with a reinforced right shoulder.</li>
                 </ul>
                 <p className="hs-doc-card-text">
-                  Every suit includes a digital mockup before production, unlimited revisions, driver name, country flag, and sponsor logos. From <strong style={{ color: '#e21b1b' }}>$329</strong> with free shipping.
+                  Every suit includes a digital mockup before production, unlimited revisions, driver name, country flag, and sponsor logos. From <strong style={{ color: '#e21b1b' }}>$329</strong> (free shipping on suit + gloves deals).
                 </p>
                 {/* Mid-page order CTA — added 2026-09-19. This collection page
                     previously had exactly one order-page link, at the very
@@ -158,7 +158,7 @@ export default function GoKartApparelContent() {
                     Ask About Team Pricing
                   </Link>
                 </div>
-                <p className="hs-doc-card-text" style={{ marginTop: '12px', marginBottom: 0 }}>Custom-measured, made in the USA, free shipping.</p>
+                <p className="hs-doc-card-text" style={{ marginTop: '12px', marginBottom: 0 }}>Custom-measured, made in the USA, free shipping on suit + gloves deals.</p>
               </div>
             </div>
 

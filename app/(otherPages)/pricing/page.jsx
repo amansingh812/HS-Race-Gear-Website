@@ -23,7 +23,7 @@ export const metadata = {
   alternates: { canonical: "/pricing" },
     title: "Racing Gear Pricing – SFI Certified Suits, Gloves & Safety Gear",
     description:
-        "Explore competitive pricing for professional SFI-certified racing suits, gloves, shoes, and safety gear. Custom-fit racing suits starting at $329 with free shipping on orders over $300.",
+        "Explore competitive pricing for professional SFI-certified racing suits, gloves, shoes, and safety gear. Custom-fit racing suits starting at $329 with free shipping on suit + gloves deals.",
     keywords:
         "racing suit price, SFI certified suits, racing gloves, racing shoes, motorsport gear pricing, custom racing suits, fire suits, Nomex suits",
     openGraph: {

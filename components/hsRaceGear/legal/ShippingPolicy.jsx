@@ -27,6 +27,26 @@ export default function ShippingPolicy() {
         <div className="container">
           <div className="hs-doc-content">
 
+            {/* Shipping costs — added Dec 2026 so the site states one clear policy:
+                free shipping on deals only, flat rates everywhere else. */}
+            <div className="hs-doc-block">
+              <h2 className="hs-doc-heading">Shipping Costs</h2>
+              <div className="hs-doc-card">
+                <p className="hs-doc-card-text">
+                  <strong>Free shipping on deals:</strong> any custom suit ordered with gloves, or with gloves and shoes,
+                  ships free. That covers custom race suits, power boat suits and karting suits. Every other order has a
+                  flat shipping charge, shown before you pay:
+                </p>
+                <ul className="hs-doc-list">
+                  <li>Custom race suit or power boat suit on its own: $45 (single or double layer), $55 (triple layer)</li>
+                  <li>Custom karting suit on its own: $35</li>
+                  <li>Custom gloves only or custom shoes only: $45</li>
+                  <li>Off-the-rack race suits from the shop: $45 per suit</li>
+                  <li>Crew shirts and hoodies from the shop: $35 per piece</li>
+                </ul>
+              </div>
+            </div>
+
             <div className="hs-doc-block">
               <h2 className="hs-doc-heading">Order Processing</h2>
               <div className="hs-doc-card">

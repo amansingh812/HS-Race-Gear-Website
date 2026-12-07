@@ -97,7 +97,7 @@ export default function DisciplineLandingPage({ data }) {
                   <li>Designer produces a digital mockup within 24–72 hours</li>
                   <li>Unlimited revisions until you approve the design</li>
                   <li>Production: 4–6 weeks from approved mockup</li>
-                  <li>QC check, ship to your door — free shipping on custom suits</li>
+                  <li>QC check, ship to your door — free shipping on deals (suit + gloves)</li>
                 </ul>
                 {/* Mid-page order CTA — added 2026-09-19. Previously the only
                     order-page links on this page were the hero button and the

@@ -699,7 +699,7 @@ export default function RacegearDeals() {
             flexWrap: "wrap",
           }}
         >
-          {["SFI Certified", "Free Shipping", "Custom Fit", "Unlimited Colors"].map(
+          {["SFI Certified", "Free Shipping on Deals", "Custom Fit", "Unlimited Colors"].map(
             (badge) => (
               <div
                 key={badge}

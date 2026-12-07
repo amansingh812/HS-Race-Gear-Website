@@ -12,7 +12,7 @@ export const metadata = {
   alternates: { canonical: "https://www.hsracegear.com/custom-karting-suit" },
   title: "Custom Kart Racing Suits & Go Kart Suits | Made to Measure",
   description:
-    "Design your custom go kart racing suit. Junior, senior, and shifter kart racing suits built to your exact measurements. Free shipping.",
+    "Design your custom go kart racing suit. Junior, senior, and shifter kart racing suits built to your exact measurements. Free shipping on suit + gloves deals.",
   keywords:
     // Updated 2026-08-11 — "suit karting" is 5,000/mo in the Keyword Planner
     // export (same bucket as "kart racing suit") and was matching only the

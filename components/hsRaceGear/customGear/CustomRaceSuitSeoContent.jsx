@@ -24,7 +24,7 @@ export const RACE_SUIT_PACKAGES = [
 export const RACE_SUIT_FAQS = [
   {
     q: "How much does a custom race suit cost?",
-    a: "An HS Race Gear custom race suit costs $549 for a single-layer SFI 3.2A/1 suit, $649 for a double-layer SFI 3.2A/5 suit and $749 for a triple-layer SFI 3.2A/5 suit. Unlimited embroidery, unlimited colors, mockup revisions and worldwide shipping are included in that price.",
+    a: "An HS Race Gear custom race suit costs $549 for a single-layer SFI 3.2A/1 suit, $649 for a double-layer SFI 3.2A/5 suit and $749 for a triple-layer SFI 3.2A/5 suit. Unlimited embroidery, unlimited colors and mockup revisions are included in that price. Shipping is $45 for a single or double layer suit and $55 for triple layer, and free when you order the suit with gloves (or gloves and shoes).",
   },
   {
     q: "What is the difference between a single layer and double layer race suit?",
@@ -60,8 +60,8 @@ export const RACE_SUIT_FAQS = [
 ];
 
 const COMPETITORS = [
-  { brand: "HS Race Gear", product: "Custom double-layer Nomex", rating: "SFI 3.2A/5", price: "$649", note: "Embroidery, colors, design and shipping included", hs: true },
-  { brand: "HS Race Gear", product: "Custom single-layer Nomex", rating: "SFI 3.2A/1", price: "$549", note: "Embroidery, colors, design and shipping included", hs: true },
+  { brand: "HS Race Gear", product: "Custom double-layer Nomex", rating: "SFI 3.2A/5", price: "$649", note: "Embroidery, colors and design included; shipping $45 (free with gloves)", hs: true },
+  { brand: "HS Race Gear", product: "Custom single-layer Nomex", rating: "SFI 3.2A/1", price: "$549", note: "Embroidery, colors and design included; shipping $45 (free with gloves)", hs: true },
   { brand: "K1 RaceGear", product: "Custom SFI-5 Nomex, 2-layer", rating: "SFI 3.2A/5", price: "$1,599.95", note: "Published base price" },
   { brand: "K1 RaceGear", product: "Custom SFI-1 Proban (FR cotton)", rating: "SFI 3.2A/1", price: "$599.95", note: "+$100 design fee" },
   { brand: "Zamp", product: "Custom ZR-40", rating: "SFI 3.2A/5", price: "$659.95–$739.95", note: "Published price range" },
@@ -83,7 +83,7 @@ export default function CustomRaceSuitSeoContent() {
             A custom race suit is an SFI-certified fire suit cut to your own body measurements instead of a
             standard size, in your colors with your sponsor logos. HS Race Gear custom racing suits are made
             from Nomex® meta-aramid fabric, certified to SFI 3.2A/1 (single layer) or SFI 3.2A/5 (double or
-            triple layer), and start at <strong>$549</strong> with embroidery, unlimited colors and shipping included.
+            triple layer), and start at <strong>$549</strong> with embroidery and unlimited colors included. Shipping is $45 ($55 triple layer), free when you add gloves.
           </p>
           <ul className="hs-doc-list--checkmarks" style={{ color: "#d1d5db", lineHeight: 1.9, paddingLeft: 0, listStyle: "none" }}>
             <li><strong>Price:</strong> $549 single layer · $649 double layer · $749 triple layer</li>
@@ -134,7 +134,7 @@ export default function CustomRaceSuitSeoContent() {
           </div>
           <p className="blog-body-text" style={{ fontSize: 14, marginTop: 12 }}>
             Every suit includes: unlimited embroidery, unlimited colors (including white), boot cuff, lower-back
-            comfort panel, stretch panels, Nomex inner lining and free worldwide shipping. Add gloves and shoes as a
+            comfort panel, stretch panels, Nomex inner lining. Shipping is $45 for a suit on its own and free when you add gloves (or gloves and shoes) as a
             package on the <Link href="/StandardPricing" style={{ color: "#f87171" }}>pricing page</Link>.
           </p>
         </div>
@@ -187,7 +187,7 @@ export default function CustomRaceSuitSeoContent() {
             <li><strong style={{ color: "#fff" }}>Pick a design and colors</strong> — start from one of 50 layouts or send your own idea and logos.</li>
             <li><strong style={{ color: "#fff" }}>Get your mockup</strong> — a digital mockup within about 24 hours; revise it as many times as you need.</li>
             <li><strong style={{ color: "#fff" }}>Send measurements</strong> — 15 points using our <Link href="/custom-fit" style={{ color: "#f87171" }}>measuring guide</Link>; we check them before cutting.</li>
-            <li><strong style={{ color: "#fff" }}>Production and shipping</strong> — about 4–5 weeks, quality checked, shipped free with tracking.</li>
+            <li><strong style={{ color: "#fff" }}>Production and shipping</strong> — about 4–5 weeks, quality checked, shipped with tracking ($45–$55 for a suit alone, free on suit + gloves deals).</li>
           </ol>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 16 }}>
             <Link href="/custom-race-suit/order" className="tf-btn animate-btn" style={{ background: "#dc2626", color: "#fff", padding: "14px 28px", borderRadius: 6, fontWeight: 700 }}>

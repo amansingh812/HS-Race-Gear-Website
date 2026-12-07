@@ -7,7 +7,7 @@ import React from "react";
 const trustItems = [
   {
     icon: "icon-shipping",
-    title: "Free Shipping",
+    title: "Free Shipping on Deals",
   },
   {
     icon: "icon-return",

@@ -45,7 +45,7 @@ export const DISCIPLINE_DATA = {
       { href: "/blog/tpp-rating-explained", title: "TPP Rating Explained", note: "Why two SFI 3.2A/5 suits can have different protection" },
     ],
     ctaTitle: "Ready to Design Your Custom Drag Racing Suit?",
-    ctaSubtitle: "SFI 3.2A/1 single-layer to SFI 3.2A/20 multi-layer — built from genuine Nomex® meta-aramid. Custom-fit to your measurements. Starting at $329 with free shipping.",
+    ctaSubtitle: "SFI 3.2A/1 single-layer to SFI 3.2A/20 multi-layer — built from genuine Nomex® meta-aramid. Custom-fit to your measurements. Starting at $329, free shipping on suit + gloves deals.",
   },
 
   "sprint-car": {
@@ -131,7 +131,7 @@ export const DISCIPLINE_DATA = {
       { href: "/blog/aftermarket-racing-suits", title: "When to Upgrade From Stock Gear", note: "Especially relevant for dirt — abrasion ages suits fast" },
     ],
     ctaTitle: "Custom Dirt Late Model Racing Suits — Built for the Saturday Night Grind",
-    ctaSubtitle: "SFI 3.2A/5 multi-layer construction, dust-seal collar, reinforced abrasion panels at shoulders and seat. Lucas Oil, World of Outlaws, weekly track compliant. Starting at $329 with free shipping.",
+    ctaSubtitle: "SFI 3.2A/5 multi-layer construction, dust-seal collar, reinforced abrasion panels at shoulders and seat. Lucas Oil, World of Outlaws, weekly track compliant. Starting at $329, free shipping on suit + gloves deals.",
   },
 
   "road-racing": {

@@ -566,7 +566,7 @@ export default function Faqs() {
                     >
                       <div className="accordion-body">
                         <p>
-                          All orders are securely packaged and shipped with tracking. Custom orders ship once production and quality inspection are complete.
+                          All orders are securely packaged and shipped with tracking. Custom orders ship once production and quality inspection are complete. Shipping is free on deals (a custom suit ordered with gloves, or gloves and shoes). Otherwise it is $45 for a custom race or power boat suit ($55 triple layer), $35 for a karting suit, $45 for gloves or shoes on their own, $45 per off-the-rack suit and $35 per shirt or hoodie.
                         </p>
                       </div>
                     </div>

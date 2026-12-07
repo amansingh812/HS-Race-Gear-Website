@@ -65,7 +65,7 @@ export default function CustomFitHero() {
                   </li>
                   <li className="list-item">
                     <i className="icon-check"></i>
-                    <span className="text">Price match guarantee and free shipping in the USA</span>
+                    <span className="text">Price match guarantee and free shipping on suit + gloves deals</span>
                   </li>
                 </ul>
               </div>

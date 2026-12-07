@@ -7,7 +7,7 @@ import Link from 'next/link';
 
 export const metadata = {
   title: 'Shop SFI Racing Suits, Gloves & Shoes',
-  description: 'Browse 33+ off-the-rack SFI-certified racing suits from $329 (regularly $599 — 45% off), plus crew shirts and sublimated hoodies. Genuine Nomex® construction. Made in USA. Free shipping on custom suits.',
+  description: 'Browse 33+ off-the-rack SFI-certified racing suits from $329 (regularly $599 — 45% off), plus crew shirts and sublimated hoodies. Genuine Nomex® construction. Made in USA. Shipping $45 per suit, $35 per hoodie or shirt.',
   keywords: 'racing suits, off the rack racing suits, SFI racing suits, Nomex racing suit, custom race suit, crew shirts, sublimated hoodies, racing accessories, made in USA racing gear',
   alternates: {
     canonical: 'https://www.hsracegear.com/shop',

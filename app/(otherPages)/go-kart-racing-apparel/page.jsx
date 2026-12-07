@@ -22,7 +22,7 @@ export const metadata = {
   alternates: { canonical: "https://www.hsracegear.com/go-kart-racing-apparel" },
   title: "Go Kart Racing Apparel & Outfits — Suits, Gloves, Shoes",
   description:
-    "Complete go kart racing apparel — custom kart suits and overalls, gloves, shoes and crew kit. Built to your measurements in the USA with your colors and logos. Suits from $329, free shipping.",
+    "Complete go kart racing apparel — custom kart suits and overalls, gloves, shoes and crew kit. Built to your measurements in the USA with your colors and logos. Suits from $329, free shipping on suit + gloves deals.",
   keywords:
     "go kart racing apparel, go kart racing outfit, gokart outfit, go kart racing jackets, go kart driving suit, kart overalls, go karting overalls, go kart racing overalls, karting apparel, karting outfit, kart racing gear, karting kit, go kart suit",
   openGraph: {

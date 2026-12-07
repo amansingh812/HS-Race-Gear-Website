@@ -281,8 +281,9 @@ async function processShopOrder(session) {
     billingAddress: shippingAddress,
     sameAsBilling: true,
     subtotal,
-    shippingCost: 0,
-    shippingMethod: { name: "Free Shipping" },
+    // Shipping is charged as its own Stripe line item: total minus goods.
+    shippingCost: Math.max(0, (total || 0) - (subtotal || 0)),
+    shippingMethod: { name: "Standard shipping" },
     tax: 0,
     total,
     payment: {
@@ -412,8 +413,8 @@ async function processCustomOrder(session) {
     billingAddress: shippingAddress,
     sameAsBilling: true,
     subtotal: unitPriceCents * qty,
-    shippingCost: 0,
-    shippingMethod: { name: "Free Shipping" },
+    shippingCost: Math.max(0, (total || 0) - unitPriceCents * qty),
+    shippingMethod: { name: (total || 0) - unitPriceCents * qty > 0 ? "Standard shipping" : "Free shipping (deal)" },
     tax: 0,
     total,
     payment: {
@@ -500,6 +501,9 @@ async function finalizeSavedCustomOrder(session) {
   order.payment.brand = cardDetails.brand;
   order.payment.paidAt = new Date();
   order.total = session.amount_total || order.total; // cents, what Stripe actually charged
+  const paidShip = parseInt(session.metadata?.shippingCents || "0", 10) || 0;
+  order.shippingCost = paidShip;
+  order.shippingMethod = { name: paidShip > 0 ? "Standard shipping" : "Free shipping (deal)" };
   order.status = "confirmed"; // the Order pre-save hook records this in statusHistory
   // Fallback only: the form collects the address, but keep Stripe's if ours is missing.
   if (!order.shippingAddress?.address1) {
@@ -1027,7 +1031,7 @@ function renderPaidCustomCustomerEmail({ orderId, orderPlacedAt, firstName, cust
           <div style="font-family:Arial,Helvetica,sans-serif; font-size:12px; color:${BRAND.inkSoft}; margin-top:4px;">${escapeHtml(productLabel)} × ${quantity}</div>
           ${customLogoUrl ? `<div style="font-family:Arial,Helvetica,sans-serif; font-size:12px; color:${BRAND.inkSoft}; margin-top:4px;"><a href="${escapeHtml(customLogoUrl)}" style="color:${BRAND.red};">View Uploaded Logo</a></div>` : ""}
           <div style="font-family:Arial,Helvetica,sans-serif; font-size:17px; font-weight:bold; color:${BRAND.redDeep}; margin-top:10px;">${money(total / 100)} USD</div>
-          <div style="font-family:Arial,Helvetica,sans-serif; font-size:11px; color:${BRAND.inkSoft}; margin-top:4px;">Free shipping included</div>
+          <div style="font-family:Arial,Helvetica,sans-serif; font-size:11px; color:${BRAND.inkSoft}; margin-top:4px;">Shipping included in the total above</div>
         </td></tr>
       </table>
     </td></tr>

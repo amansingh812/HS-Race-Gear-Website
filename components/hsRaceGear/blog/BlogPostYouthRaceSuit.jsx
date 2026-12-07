@@ -274,7 +274,7 @@ export default function BlogPostYouthRaceSuit() {
               <h2 className="blog-body-heading">Order a Custom Youth Nomex Race Suit</h2>
               <div className="blog-body-card">
                 <p className="blog-body-text">
-                  From <strong style={{ color: '#e21b1b' }}>$329</strong> with free shipping, made in Watertown, Massachusetts. 2&ndash;3 week production time from approved mockup. Order early in the off-season &mdash; don&rsquo;t wait until the week before the first race.
+                  From <strong style={{ color: '#e21b1b' }}>$329</strong> (free shipping on suit + gloves deals), made in Watertown, Massachusetts. 2&ndash;3 week production time from approved mockup. Order early in the off-season &mdash; don&rsquo;t wait until the week before the first race.
                 </p>
               </div>
               <div className="blog-body-card" style={{ textAlign: 'center', paddingTop: '32px', paddingBottom: '32px' }}>

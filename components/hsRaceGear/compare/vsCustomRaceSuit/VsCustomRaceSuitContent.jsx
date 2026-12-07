@@ -97,7 +97,7 @@ export default function VsCustomRaceSuitContent() {
               <div className="hs-doc-card">
                 <p className="hs-doc-card-text">
                   HS Race Gear custom SFI-certified suits start at{" "}
-                  <strong style={{ color: '#e21b1b' }}>$329</strong>, with free shipping on custom orders.
+                  <strong style={{ color: '#e21b1b' }}>$329</strong>, with free shipping on suit + gloves deals.
                 </p>
                 <p className="hs-doc-card-text">
                   Included at that price, not billed separately:
@@ -183,7 +183,7 @@ export default function VsCustomRaceSuitContent() {
               <div className="hs-doc-card">
                 <h3 className="hs-doc-card-title">How much does a custom race suit cost?</h3>
                 <p className="hs-doc-card-text">
-                  Ours start at $329 with free shipping, including measurement, design, embroidery, and unlimited revisions. Industry-wide, custom SFI suits range widely depending on layer count and how much of the design work is billed separately.
+                  Ours start at $329, with free shipping on suit + gloves deals, including measurement, design, embroidery, and unlimited revisions. Industry-wide, custom SFI suits range widely depending on layer count and how much of the design work is billed separately.
                 </p>
 
                 <h3 className="hs-doc-card-title">How long does a custom suit take?</h3>
@@ -227,7 +227,7 @@ export default function VsCustomRaceSuitContent() {
                   Design Your Custom Race Suit
                 </Link>
                 <p className="hs-doc-card-text" style={{ marginTop: '12px', marginBottom: 0 }}>
-                  SFI-certified. Made in the USA. From $329 with free shipping.
+                  SFI-certified. Made in the USA. From $329, with free shipping on suit + gloves deals.
                 </p>
               </div>
             </div>

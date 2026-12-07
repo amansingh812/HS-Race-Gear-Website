@@ -34,7 +34,7 @@ export const metadata = {
   // trimmed to ~155 chars so it isn't truncated.
   title: "Custom Nomex Racing Suits — SFI Fire Suits From $549",
   description:
-    "Custom made race suits and fire suits cut to your measurements. SFI 3.2A/1 from $549, SFI 3.2A/5 double layer $649. Unlimited logos & colors, free mockup, free shipping.",
+    "Custom made race suits and fire suits cut to your measurements. SFI 3.2A/1 from $549, SFI 3.2A/5 double layer $649. Unlimited logos & colors, free mockup, free shipping on suit + gloves deals.",
   // Keyword clusters assigned 2026-08-22 from the client keyword list.
   // Coverage audit found 46 of 71 terms had no page at all. Four clusters
   // belong here because they describe this product, not a separate one:
@@ -61,7 +61,7 @@ export const metadata = {
     type: "website",
     title: "Custom Nomex Racing Suits — SFI Fire Suits From $549",
     description:
-      "Custom made SFI race suits cut to your measurements. Single layer $549, double layer SFI 3.2A/5 $649. Unlimited logos and colors, free mockup, free shipping.",
+      "Custom made SFI race suits cut to your measurements. Single layer $549, double layer SFI 3.2A/5 $649. Unlimited logos and colors, free mockup, free shipping on suit + gloves deals.",
     url: "https://www.hsracegear.com/custom-race-suit",
     siteName: "HS Race Gear",
     images: ["https://www.hsracegear.com/images/og-image.jpg"],

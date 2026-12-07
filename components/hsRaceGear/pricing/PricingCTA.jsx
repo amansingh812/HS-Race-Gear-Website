@@ -29,7 +29,7 @@ export default function PricingCTA() {
                                     </div>
                                     <div className="cta-highlight-item">
                                         <i className="icon-check-circle"></i>
-                                        <span>Free Shipping Over $300</span>
+                                        <span>Free Shipping on Deals</span>
                                     </div>
                                 </div>
                             </div>

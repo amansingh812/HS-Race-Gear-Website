@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import MockupSelectionStep from "@/components/hsRaceGear/customGear/MockupSelectionStep";
 import LogoUpload from "@/components/hsRaceGear/customGear/LogoUpload";
 import { getAttribution } from "@/lib/attribution";
+import { customShippingDollars } from "@/lib/customShipping";
 import { makeSubmissionId } from "@/lib/submissionId";
 import * as gtag from "@/lib/gtag";
 import { SHIPPING_COUNTRIES } from "@/lib/customPackagePrices";
@@ -392,11 +393,11 @@ function CustomerInfoForm({ info, onChange, errors, onSubmit, isSubmitting, curr
           </div>
           <div className="order-summary-item">
             <span className="order-summary-label">Shipping</span>
-            <span className="order-summary-value">Free</span>
+            <span className="order-summary-value">{customShippingDollars(orderData.package?.id) === 0 ? "Free (deal)" : `$${customShippingDollars(orderData.package?.id)} USD`}</span>
           </div>
           <div className="order-summary-total">
             <span className="order-summary-total-label">Total</span>
-            <span className="order-summary-total-price">${orderData.package?.price || 0} USD</span>
+            <span className="order-summary-total-price">${Number(orderData.package?.price || 0) + customShippingDollars(orderData.package?.id)} USD</span>
           </div>
           <p style={{ margin: "12px 0 0", fontSize: "0.8rem", color: "rgba(255,255,255,0.55)", lineHeight: 1.5 }}>
             🔒 You&apos;ll pay on Stripe&apos;s secure checkout page. Card details never touch our site.
@@ -669,7 +670,7 @@ export default function CustomOrderPage() {
         } catch { /* storage full or blocked: the redirect still works */ }
         gtag.event("checkout_started", {
           currency: "USD",
-          value: Number(payload.package?.price) || 0,
+          value: (Number(payload.package?.price) || 0) + customShippingDollars(payload.package?.id),
           checkout_type: "custom_order",
           transaction_id: data.orderId || "",
         });
@@ -849,7 +850,7 @@ export default function CustomOrderPage() {
               </>
             ) : currentStepId === "info" ? (
               <>
-                Pay Securely — ${selectedPackage?.price || 0} <ArrowRight />
+                Pay Securely — ${Number(selectedPackage?.price || 0) + customShippingDollars(selectedPackage?.id)} <ArrowRight />
               </>
             ) : (
               <>

@@ -96,7 +96,7 @@ export default function VsHrxContent() {
               <div className="hs-doc-card">
                 <p className="hs-doc-card-text">
                   HS Race Gear custom SFI-certified suits start at{" "}
-                  <strong style={{ color: '#e21b1b' }}>$329</strong>, with free shipping on custom orders.
+                  <strong style={{ color: '#e21b1b' }}>$329</strong>, with free shipping on suit + gloves deals.
                 </p>
                 <p className="hs-doc-card-text">
                   That price includes custom measurement, your choice of colors and layout, sponsor logos, driver name, country flag, and unlimited design revisions before production starts. There&apos;s no separate charge for design work or embroidery.
@@ -167,7 +167,7 @@ export default function VsHrxContent() {
                   Design Your Custom Race Suit
                 </Link>
                 <p className="hs-doc-card-text" style={{ marginTop: '12px', marginBottom: 0 }}>
-                  SFI-certified. Made in the USA. From $329 with free shipping.
+                  SFI-certified. Made in the USA. From $329, with free shipping on suit + gloves deals.
                 </p>
               </div>
             </div>

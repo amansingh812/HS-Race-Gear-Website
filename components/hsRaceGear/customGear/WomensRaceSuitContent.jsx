@@ -31,7 +31,7 @@ export default function WomensRaceSuitContent() {
             Custom Female<br /><span>Race Suits — SFI Approved</span>
           </h1>
           <p className="contact-hero-subtitle">
-            Custom female race suit, SFI approved and cut from a female-specific pattern — not a men&rsquo;s suit in a smaller size. SFI 3.2A/1 and 3.2A/5 certified Nomex, made to your exact measurements in the USA, in any color and layout you want. From $329 with free shipping.
+            Custom female race suit, SFI approved and cut from a female-specific pattern — not a men&rsquo;s suit in a smaller size. SFI 3.2A/1 and 3.2A/5 certified Nomex, made to your exact measurements in the USA, in any color and layout you want. From $329, with free shipping on suit + gloves deals.
           </p>
           <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginTop: '28px' }}>
             <span style={{
@@ -165,7 +165,7 @@ export default function WomensRaceSuitContent() {
               <h2 className="hs-doc-heading">Order Your Women&rsquo;s Race Suit</h2>
               <div className="hs-doc-card">
                 <p className="hs-doc-card-text">
-                  From <strong style={{ color: '#e21b1b' }}>$329</strong> with free shipping, made in Watertown, Massachusetts, with a 2&ndash;3 week production time. Order ahead of your season rather than the week before a race weekend.
+                  From <strong style={{ color: '#e21b1b' }}>$329</strong> (free shipping on suit + gloves deals), made in Watertown, Massachusetts, with a 2&ndash;3 week production time. Order ahead of your season rather than the week before a race weekend.
                 </p>
               </div>
               <div className="hs-doc-card" style={{ textAlign: 'center', paddingTop: '32px', paddingBottom: '32px' }}>

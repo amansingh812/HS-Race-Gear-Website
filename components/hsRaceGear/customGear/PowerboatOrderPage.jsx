@@ -5,6 +5,7 @@ import MockupSelectionStep from "@/components/hsRaceGear/customGear/MockupSelect
 import PackageConfigurator from "@/components/hsRaceGear/customGear/PackageConfigurator";
 import LogoUpload from "@/components/hsRaceGear/customGear/LogoUpload";
 import { getAttribution } from "@/lib/attribution";
+import { customShippingDollars } from "@/lib/customShipping";
 import * as gtag from "@/lib/gtag";
 import { makeSubmissionId } from "@/lib/submissionId";
 import "@/public/css/custom-order.css";
@@ -254,9 +255,13 @@ function CustomerInfoForm({ info, onChange, errors, isSubmitting, currentStep, t
               {orderData.colors?.accent && <span style={{ width: 18, height: 18, borderRadius: 4, background: orderData.colors.accent.hex, display: "inline-block", border: "1px solid rgba(255,255,255,0.2)" }} />}
             </span>
           </div>
+          <div className="order-summary-item">
+            <span className="order-summary-label">Shipping</span>
+            <span className="order-summary-value">{customShippingDollars(orderData.package?.id) === 0 ? "Free (deal)" : `$${customShippingDollars(orderData.package?.id)} USD`}</span>
+          </div>
           <div className="order-summary-total">
             <span className="order-summary-total-label">Total</span>
-            <span className="order-summary-total-price">${orderData.package?.price || 0} USD</span>
+            <span className="order-summary-total-price">${Number(orderData.package?.price || 0) + customShippingDollars(orderData.package?.id)} USD</span>
           </div>
         </div>
       </div>
