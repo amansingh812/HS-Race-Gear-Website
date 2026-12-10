@@ -10,7 +10,7 @@ const data = DISCIPLINE_DATA["drag-racing"];
 
 export const metadata = {
   alternates: { canonical: "/custom-drag-racing-suit" },
-  title: "Custom SFI 15 & SFI 20 Drag Racing Suits — NHRA Compliant",
+  title: "Custom SFI 15 & SFI 20 Drag Racing Suits",
   description: "Custom SFI 15 and SFI 20 drag racing suits built to your measurements. SFI 3.2A/1, 3.2A/5, 3.2A/15, and 3.2A/20 ratings for every NHRA and IHRA class. Made in USA from $329.",
   keywords: "custom sfi 20 drag racing suit, custom sfi 15 race suit, drag racing fire suits, custom drag racing suits, SFI 3.2A/20 drag racing suit, SFI 3.2A/15 drag suit, 2 piece drag racing suits, buy custom female drag racing suit, custom drag racing suit, NHRA fire suit, IHRA fire suit, bracket racing suit, sportsman drag suit, Pro Stock racing suit, Top Sportsman suit, Top Fuel fire suit, Funny Car fire suit",
   openGraph: {

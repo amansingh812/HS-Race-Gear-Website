@@ -7,7 +7,7 @@ import "@/public/css/custom-order.css";
 import React from "react";
 
 export const metadata = {
-    title: "Start Custom Gloves Order — SFI Certified Racing Gloves",
+    title: "Custom SFI Racing Gloves Order Form",
     description: "Build your custom racing gloves order. Select your design, choose your size and colors, and get a professional mockup within 24 hours.",
     keywords: "custom racing gloves order, SFI certified gloves, custom motorsport gloves, racing gloves",
 };
@@ -17,6 +17,7 @@ export default function page() {
         <>
             <Topbar1 />
             <Header3 />
+            <h1 className="visually-hidden">Custom SFI Racing Gloves Order Form</h1>
             <GlovesOrderPage />
             <Footer3 />
         </>

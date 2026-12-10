@@ -15,7 +15,7 @@ import React from "react";
 // and lead the description with a question that matches search intent.
 export const metadata = {
   alternates: { canonical: "/compare/vs-rush" },
-  title: "Rush Race Gear vs HS Race Gear: Price, SFI & Custom Fit",
+  title: { absolute: "Rush Race Gear vs HS Race Gear: Price, SFI & Custom Fit" },
   description:
     "Rush Race Gear vs HS Race Gear compared: price, SFI 3.2A/1 and 3.2A/5 ratings, custom fit and lead time. Custom-measured suits with free logos and a free design mockup.",
   keywords:

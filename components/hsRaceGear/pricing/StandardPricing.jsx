@@ -720,14 +720,16 @@ export default function StandardPricing() {
           marginBottom: "32px",
         }}>
           <TagIcon />
-          <span style={{
+          <h1 style={{
+            margin: 0,
+            lineHeight: "inherit",
             color: "#e21b1b",
             fontSize: "14px",
             fontWeight: "700",
             letterSpacing: "3px",
             textTransform: "uppercase",
             fontFamily: "'Poppins', sans-serif",
-          }}>Standard Pricing</span>
+          }}>Standard Racing Gear Pricing</h1>
         </div>
 
         {/* <h1 style={{

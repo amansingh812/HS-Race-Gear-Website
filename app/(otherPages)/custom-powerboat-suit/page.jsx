@@ -9,7 +9,7 @@ import React from "react";
 export const metadata = {
   alternates: { canonical: "/custom-powerboat-suit" },
   title:
-    "Custom Power Boat Racing Suits | HS Race Gear - SFI 3.2A/1 & 3.2A/5 Certified",
+    "Custom Powerboat Racing Suits — SFI Rated",
   description:
     "Custom Nomex® power boat racing suits with SFI 3.2A/1 and 3.2A/5 certification. Engineered for offshore racing with ergonomic stretch panels, fire protection, and full team customization.",
   keywords:

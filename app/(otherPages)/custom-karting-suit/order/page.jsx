@@ -7,7 +7,7 @@ import "@/public/css/custom-order.css";
 import React from "react";
 
 export const metadata = {
-  title: "Start Custom Karting Order — Sublimated Karting Suits",
+  title: "Custom Karting Suit Order Form",
   description: "Build your custom karting suit order. Choose your package, select your design, pick your colors, and get a professional mockup within 24 hours.",
   keywords: "custom karting suit order, custom karting gear, sublimated karting suits, custom gloves, custom racing shoes",
 };
@@ -17,6 +17,7 @@ export default function page() {
     <>
       <Topbar1 />
       <Header3 />
+      <h1 className="visually-hidden">Custom Karting Suit Order Form</h1>
       <KartingOrderPage />
       <Footer3 />
     </>

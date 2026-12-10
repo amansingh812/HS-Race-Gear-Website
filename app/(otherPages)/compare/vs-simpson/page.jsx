@@ -12,7 +12,7 @@ import React from "react";
 // in the title — the price contrast is what earns the click off a brand query.
 export const metadata = {
   alternates: { canonical: "/compare/vs-simpson" },
-  title: "Simpson Racing Suits Alternative — Custom SFI Suits From $329",
+  title: { absolute: "Simpson Racing Suits vs HS Race Gear: Price & SFI" },
   description:
     "Comparing Simpson racing suits? HS Race Gear builds custom SFI-certified fire suits from $329 (vs $1,049+ for Simpson) — faster production, full design control, premium Nomex® construction. NHRA, IHRA, sprint, drag, and oval compliant.",
   keywords:

@@ -10,7 +10,7 @@ const data = DISCIPLINE_DATA["shifter-kart"];
 
 export const metadata = {
   alternates: { canonical: "/custom-shifter-kart-suit" },
-  title: "Custom Shifter Kart Suits — KZ, IAME X30 Shifter, Stock Honda",
+  title: "Custom Shifter Kart Suits — KZ & X30 Shifter",
   description: "Custom shifter kart suits with reinforced right-shoulder, moisture-wicking liner, paddle-shift inner elbow stretch. Built for KZ, IAME X30 and Honda shifter classes. From $329.",
   keywords: "custom shifter kart suit, KZ karting suit, IAME X30 Shifter suit, SKUSA Pro Shifter, Stock Honda Moto Shifter",
   openGraph: {

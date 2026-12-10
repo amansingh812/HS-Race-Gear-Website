@@ -122,6 +122,7 @@ export default async function ShopPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
+      <h1 className="visually-hidden">Shop SFI-Certified Racing Suits, Gloves, Shoes &amp; Crew Apparel</h1>
       <Suspense fallback={
         <div className="d-flex justify-content-center align-items-center" style={{ minHeight: '60vh' }}>
           <div className="spinner-border" role="status">

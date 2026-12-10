@@ -9,7 +9,7 @@ import React from "react";
 
 export const metadata = {
   alternates: { canonical: "https://www.hsracegear.com/blog/dirt-track-racing-suit-requirements" },
-  title: "Dirt Track Racing Suit Requirements — IMCA, WISSOTA, USAC & World of Outlaws Rules (2026)",
+  title: "Dirt Track Racing Suit Rules: IMCA to WoO",
   description:
     "Which SFI rating do you need for dirt track racing? Street stock starts at SFI 3.2A/1; World of Outlaws and ASCS sprint cars require SFI 3.2A/5 plus SFI 3.3 gloves and shoes. Full breakdown by class and sanctioning body.",
   keywords:

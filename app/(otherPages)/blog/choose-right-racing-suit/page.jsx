@@ -11,7 +11,7 @@ export const metadata = {
   alternates: { canonical: "/blog/choose-right-racing-suit" },
   // Title updated 2026-07-16 — added "Custom Racing Suit" phrase (GSC 25
   // imp/28d, 0 clicks) + 2026 year signal for freshness.
-  title: "How to Choose a Custom Racing Suit by Discipline (2026 Buyer's Guide)",
+  title: "How to Choose a Racing Suit by Discipline",
   description:
     "2026 buyer's guide to SFI-certified custom racing suits by discipline — drag, sprint car, dirt, road racing, karting, endurance. What rating, what construction, what fit for each.",
   keywords:

@@ -9,14 +9,14 @@ import React from "react";
 
 export const metadata = {
   alternates: { canonical: "https://www.hsracegear.com/blog/custom-youth-nomex-race-suit" },
-  title: "Custom Youth Nomex Race Suit — SFI Fire Suits for Junior Drivers (2026)",
+  title: "Custom Youth Nomex Race Suits for Juniors",
   description:
     "Custom youth Nomex race suit guide for junior drivers ages 5–17. SFI 3.2A/1 and 3.2A/5 certified fire suits for Junior Dragster, Quarter Midget, Bandolero, and Legend Car racing. Why custom fit matters for growing drivers.",
   keywords:
     "custom youth nomex race suit, youth racing suit, junior racing fire suit, youth fire suit, junior dragster suit, quarter midget racing suit, bandolero racing suit, legend car racing suit, youth SFI race suit, kids racing suit, youth nomex suit, custom youth fire suit, junior driver racing suit, youth SFI 3.2A/1 suit, youth racing suit custom fit",
   openGraph: {
     type: "article",
-    title: "Custom Youth Nomex Race Suit — SFI Fire Suits for Junior Drivers",
+    title: "Custom Youth Nomex Race Suits for Juniors",
     description:
       "Custom youth Nomex race suit guide. SFI 3.2A/1 and 3.2A/5 certified for Junior Dragster, Quarter Midget, Bandolero, and Legend Car. Why custom fit matters for growing drivers.",
     url: "https://www.hsracegear.com/blog/custom-youth-nomex-race-suit",

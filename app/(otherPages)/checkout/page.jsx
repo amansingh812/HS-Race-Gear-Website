@@ -16,6 +16,7 @@ export default function page() {
     <div className="page-light-bg">
       <Topbar1 />
       <Header3 />
+      <h1 className="visually-hidden">Checkout</h1>
       <Checkout />
       <Footer3 topBg="#ffffff" />
     </div>

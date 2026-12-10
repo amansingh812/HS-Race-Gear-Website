@@ -17,6 +17,7 @@ export default function page() {
     <>
       <Topbar1 />
       <Header3 />
+      <h1 className="visually-hidden">Custom Powerboat Racing Suit Order Form</h1>
       <PowerboatOrderPage />
       <Footer3 />
     </>

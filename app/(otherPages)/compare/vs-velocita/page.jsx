@@ -12,7 +12,7 @@ import React from "react";
 // title is the single strongest CTR lever on a competitor-alternative page).
 export const metadata = {
     alternates: { canonical: "/compare/vs-velocita" },
-    title: "Velocita Race Suits vs HS Race Gear: Price & SFI Compared",
+    title: { absolute: "Velocita Race Suits vs HS Race Gear: Price & SFI Compared" },
     description:
         "Comparing Velocita race suits? HS Race Gear builds custom SFI-certified suits from $329 — made to your exact measurements in the USA, with transparent pricing, faster production, and real design freedom for drag, sprint, dirt, and road racing.",
     keywords:

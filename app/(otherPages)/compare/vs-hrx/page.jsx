@@ -14,13 +14,13 @@ import React from "react";
 // to rank. Same structure as the five existing /compare/vs-* pages.
 export const metadata = {
   alternates: { canonical: "/compare/vs-hrx" },
-  title: "HRX Race Suits Alternative — Custom SFI Suits Made in USA From $329",
+  title: { absolute: "HRX Race Suits vs HS Race Gear: Price & SFI" },
   description:
     "Comparing HRX racing suits? See HS Race Gear vs HRX — custom SFI 3.2A/1 and 3.2A/5 certified race suits made in the USA, measured to your body, 2–3 week production, unlimited design revisions. From $329, with free shipping on suit + gloves deals.",
   keywords:
     "hrx race suits, hrx racing suit, hrx suits, hrx suit, HRX alternative, custom SFI race suit, made in USA racing suit, custom racing suit, SFI 3.2A/5 suit",
   openGraph: {
-    title: "HRX Race Suits Alternative — Custom SFI Suits Made in USA",
+    title: "HRX Race Suits vs HS Race Gear: Price & SFI",
     description:
       "Custom SFI-certified race suits made in the USA, measured to your body. 2–3 week production, unlimited design revisions, from $329 (free shipping on suit + gloves deals).",
     url: "https://www.hsracegear.com/compare/vs-hrx",

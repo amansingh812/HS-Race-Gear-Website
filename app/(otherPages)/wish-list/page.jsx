@@ -52,6 +52,7 @@ export default function page() {
         {/* /Title Page */}
       </>
 
+      <h1 className="visually-hidden">Your Wish List</h1>
       <Wishlist />
       <Footer3 topBg="#ffffff" />
     </div>

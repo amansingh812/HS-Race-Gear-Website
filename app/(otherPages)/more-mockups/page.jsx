@@ -8,7 +8,7 @@ import React from "react";
 
 export const metadata = {
   alternates: { canonical: "/more-mockups" },
-    title: "More Mockups — Download Racing Suit Design Templates",
+    title: "Racing Suit Design Templates & Mockups",
     description:
         "Download additional racing suit mockup templates from HS Race Gear. Visualize your custom design before ordering with our detailed design templates.",
 };

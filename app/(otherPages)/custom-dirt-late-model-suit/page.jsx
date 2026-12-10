@@ -10,12 +10,12 @@ const data = DISCIPLINE_DATA["dirt-late-model"];
 
 export const metadata = {
   alternates: { canonical: "/custom-dirt-late-model-suit" },
-  title: "Custom Dirt Late Model Suits — Lucas Oil & WoO Compliant",
+  title: "Custom Dirt Late Model Racing Suits",
   description: "Custom dirt late model suits with abrasion panels, dust-seal collar, SFI 3.2A/5 Nomex®. Lucas Oil, World of Outlaws, weekly track compliant. From $329.",
   keywords: "custom dirt late model suit, Lucas Oil suit, World of Outlaws Late Models suit, dirt track racing suit, late model racing suit, DIRTcar suit",
   openGraph: {
     type: "website",
-    title: "Custom Dirt Late Model Suits — Lucas Oil & World of Outlaws Compliant",
+    title: "Custom Dirt Late Model Racing Suits",
     description: "Dust seal, reinforced abrasion panels, SFI 3.2A/5 multi-layer Nomex®. Built for the Saturday-night grind. From $329.",
     url: "https://www.hsracegear.com/custom-dirt-late-model-suit",
     images: ["https://www.hsracegear.com/images/og-image.jpg"],

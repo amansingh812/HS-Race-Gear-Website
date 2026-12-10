@@ -18,7 +18,7 @@ export default function page() {
       <Topbar1 />
       <Header3 />
       <>
-        <Breadcumb pageName="Cart" pageTitle="Shopping Cart" />
+        <Breadcumb pageName="Cart" pageTitle="Shopping Cart" headingTag="h1" />
       </>
       <ShopCart />
 

@@ -22,7 +22,7 @@ import React from "react";
 // change with it.
 export const metadata = {
   alternates: { canonical: "https://www.hsracegear.com/womens-racing-suit" },
-  title: "Women's Racing Suits — Custom SFI Fire Suits From $329",
+  title: "Women's Racing Suits — Custom SFI Fire Suits",
   description:
     "Custom female race suit, SFI approved and cut from a female-specific pattern — not a men's suit in a smaller size. SFI 3.2A/1 and 3.2A/5 certified Nomex, made to your exact measurements in the USA. Unlimited colors and logos, from $329 (free shipping on suit + gloves deals).",
   keywords:

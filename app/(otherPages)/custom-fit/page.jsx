@@ -19,11 +19,11 @@ import React from "react";
 // /custom-race-suit.
 export const metadata = {
   alternates: { canonical: "https://www.hsracegear.com/custom-fit" },
-  title: "Tailored Custom Fit Racing Suit — Measurements & Sizing Guide",
+  title: "Custom Fit Racing Suit — Measuring & Sizing",
   description: "Tailored custom fit racing suit measurements: chest, waist, inseam, sleeve and torso rise, with the seated-in-car adjustments most size charts miss. Submit your numbers and we build a tailored race suit to your exact fit. Free shipping on suit + gloves deals.",
   keywords: "tailored custom fit racing suit, race suit measurements, race suit sizing, racing suit sizes, how to measure for a racing suit, custom race suit measurements, measurement form, made to measure racing suit, racing suit size chart, tailored racing suit, bespoke race suit",
   openGraph: {
-    title: "Tailored Custom Fit Racing Suit — Measurements & Sizing Guide",
+    title: "Custom Fit Racing Suit — Measuring & Sizing",
     description: "Tailored custom fit racing suit guide. Chest, waist, inseam, sleeve and torso rise — plus the seated-in-car adjustments most size charts miss.",
     url: "https://www.hsracegear.com/custom-fit",
     siteName: "HS Race Gear",
@@ -36,7 +36,7 @@ export default function page() {
     <>
       <Topbar1 />
       <Header3 />
-      {/* <Breadcumb pageName="Custom Gear" pageTitle="Custom Gear Racing Suits" /> */}
+      {/* <Breadcumb pageName="Custom Gear" pageTitle="Custom Gear Racing Suits" headingTag="h1" /> */}
       <CustomFitFormPage />
       <Footer3 />
     </>

@@ -32,6 +32,7 @@ export default function page() {
       <Topbar1 />
       <Header3 />
       <Suspense fallback={null}>
+        <h1 className="visually-hidden">Racing Gear Deals — Off-the-Rack SFI Suits on Sale</h1>
         <RacegearDeals />
       </Suspense>
       <Footer3 />

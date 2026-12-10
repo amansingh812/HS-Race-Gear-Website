@@ -4,12 +4,14 @@ import React from "react";
 export default function Breadcumb({
   pageName = "Addresses",
   pageTitle = "My Orders",
+  headingTag = "h4", // pass "h1" on pages with no other H1
 }) {
+  const Heading = headingTag;
   return (
     <section className="tf-page-title">
       <div className="container">
         <div className="box-title text-center">
-          <h4 className="title">{pageTitle}</h4>
+          <Heading className="title">{pageTitle}</Heading>
           <div className="breadcrumb-list">
             <Link className="breadcrumb-item" href={`/`}>
               Home
