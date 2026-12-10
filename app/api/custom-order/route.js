@@ -110,6 +110,11 @@ export async function POST(request) {
       if (!SHIPPING_COUNTRIES.some(([code]) => code === customer.country)) {
         return NextResponse.json({ error: "We can't ship to that country online yet. Please contact us." }, { status: 400 });
       }
+      // Colour choice is required (Dec 2026): orders were arriving with
+      // "No colours selected" and the team had to chase every customer.
+      if (!hasColour(colors)) {
+        return NextResponse.json({ error: "Please choose at least one colour for your design." }, { status: 400 });
+      }
     }
 
     // ---- Idempotency ----
@@ -1038,9 +1043,7 @@ async function createOrderCheckout({
   const origin = getSiteUrl(request);
   const qty = Math.max(1, parseInt(quantity, 10) || 1);
   const shipCents = customShippingCents(packageId) * qty;
-  const cancelPath = productType === "custom-race-suit" || !productType
-    ? "/custom-race-suit/order"
-    : `/${productType}/order`;
+  const cancelPath = ORDER_PAGE_PATHS[productType] || "/custom-race-suit/order";
 
   const session = await stripe.checkout.sessions.create({
     mode: "payment",
@@ -1109,4 +1112,19 @@ async function createOrderCheckout({
   }
 
   return session.url;
+}
+
+/** Where each product's order form lives (Stripe cancel_url). */
+const ORDER_PAGE_PATHS = {
+  "custom-race-suit": "/custom-race-suit/order",
+  "karting-suit": "/custom-karting-suit/order",
+  "powerboat-suit": "/custom-powerboat-suit/order",
+  "custom-gloves": "/custom-gloves/order",
+  "custom-shoes": "/custom-shoes/order",
+};
+
+/** At least one colour chosen, whatever shape the form sends. */
+function hasColour(colors) {
+  if (!colors || typeof colors !== "object") return false;
+  return Object.values(colors).some((v) => (Array.isArray(v) ? v.length > 0 : !!v));
 }

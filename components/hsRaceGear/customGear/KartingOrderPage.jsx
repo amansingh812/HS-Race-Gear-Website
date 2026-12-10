@@ -9,6 +9,7 @@ import { getAttribution } from "@/lib/attribution";
 import { customShippingDollars } from "@/lib/customShipping";
 import * as gtag from "@/lib/gtag";
 import { makeSubmissionId } from "@/lib/submissionId";
+import { EMPTY_ADDRESS, validateAddress, ShippingAddressFields, SecurePaymentNote, PaymentNotice, saveDraft, readCancelledReturn } from "@/components/hsRaceGear/customGear/payNow";
 import "@/public/css/custom-order.css";
 import "@/public/css/mockup-lightbox.css";
 
@@ -138,7 +139,7 @@ function ColorSelection({ selections, onChange, currentStep, totalSteps }) {
       <div className="step-header">
         <div className="step-badge">Step {currentStep} of {totalSteps}</div>
         <h2 className="step-title">Choose Your Colors</h2>
-        <p className="step-subtitle">Select up to 3 colors for your custom karting gear. Our designer will create a mockup based on your choices.</p>
+        <p className="step-subtitle">Select up to 3 colors for your custom karting gear. Our designer will create a mockup based on your choices. <strong>Pick at least a primary colour to continue.</strong></p>
       </div>
       <div className="color-selection-area">
         <div
@@ -237,6 +238,9 @@ function CustomerInfoForm({ info, onChange, errors, isSubmitting, currentStep, t
         </div>
 
 
+        <ShippingAddressFields info={info} onChange={onChange} errors={errors} />
+
+
         <LogoUpload 
           onUploadSuccess={info.onLogoUpload} 
           description={info.logoNotes} 
@@ -267,6 +271,14 @@ function CustomerInfoForm({ info, onChange, errors, isSubmitting, currentStep, t
             </div>
           )}
           <div className="order-summary-item">
+            <span className="order-summary-label">Colors</span>
+            <span className="order-summary-value" style={{ display: "flex", gap: 6, alignItems: "center" }}>
+              {["primary", "secondary", "accent"].map((k) => orderData.colors?.[k] && (
+                <span key={k} title={orderData.colors[k].name} style={{ width: 18, height: 18, borderRadius: 4, background: orderData.colors[k].hex, display: "inline-block", border: "1px solid rgba(255,255,255,0.2)" }} />
+              ))}
+            </span>
+          </div>
+          <div className="order-summary-item">
             <span className="order-summary-label">Shipping</span>
             <span className="order-summary-value">{customShippingDollars(orderData.package?.id) === 0 ? "Free (deal)" : `$${customShippingDollars(orderData.package?.id)} USD`}</span>
           </div>
@@ -274,6 +286,7 @@ function CustomerInfoForm({ info, onChange, errors, isSubmitting, currentStep, t
             <span className="order-summary-total-label">Total</span>
             <span className="order-summary-total-price">${Number(orderData.package?.price || 0) + customShippingDollars(orderData.package?.id)} USD</span>
           </div>
+          <SecurePaymentNote />
         </div>
       </div>
     </div>
@@ -325,7 +338,8 @@ export default function KartingOrderPage() {
   const [colors, setColors] = useState({ primary: null, secondary: null, accent: null });
   const [customLogoUrls, setCustomLogoUrls] = useState([]);
   const [customLogoNotes, setCustomLogoNotes] = useState("");
-  const [customerInfo, setCustomerInfo] = useState({ name: "", email: "", phone: "" });
+  const [customerInfo, setCustomerInfo] = useState({ name: "", email: "", phone: "", ...EMPTY_ADDRESS });
+  const [paymentNotice, setPaymentNotice] = useState(null);
   const [formErrors, setFormErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -333,6 +347,25 @@ export default function KartingOrderPage() {
   // resubmission returns the original order instead of creating a second.
   const submissionIdRef = useRef(null);
   const [isSuccess, setIsSuccess] = useState(false);
+
+  // Back from Stripe without paying: refill the form and reuse the same order.
+  useEffect(() => {
+    const r = readCancelledReturn("hs_karting_order_draft", new URLSearchParams(window.location.search));
+    if (!r) return;
+    setPaymentNotice(r.notice);
+    const d = r.draft;
+    if (!d) return;
+    if (d.selectedPackage !== undefined) setSelectedPackage(d.selectedPackage);
+    if (d.suitMockup !== undefined) setSuitMockup(d.suitMockup);
+    if (d.glovesMockup !== undefined) setGlovesMockup(d.glovesMockup);
+    if (d.shoesMockup !== undefined) setShoesMockup(d.shoesMockup);
+    if (d.colors !== undefined) setColors(d.colors);
+    if (d.customLogoUrls !== undefined) setCustomLogoUrls(d.customLogoUrls);
+    if (d.customLogoNotes !== undefined) setCustomLogoNotes(d.customLogoNotes);
+    if (d.customerInfo) setCustomerInfo((prev) => ({ ...prev, ...d.customerInfo }));
+    submissionIdRef.current = d.submissionId || null;
+    setTimeout(() => setCurrentStep(99), 0); // clamped to the last step below
+  }, []);
 
   // Pre-select package from URL param (e.g. ?package=karting-suit-gloves)
   // and jump straight to suit design selection (Step 2)
@@ -358,11 +391,16 @@ export default function KartingOrderPage() {
     if (selectedPackage?.includes?.includes("shoes")) {
       s.push({ id: "shoes", label: "Shoes" });
     }
+    // Colour step (Dec 2026): the picker existed but was never in the flow,
+    // so every karting order arrived with "No colours selected".
+    s.push({ id: "colors", label: "Colors" });
     s.push({ id: "info", label: "Your Info" });
     return s;
   }, [selectedPackage]);
 
   const totalSteps = steps.length;
+
+  useEffect(() => { if (currentStep > totalSteps - 1) setCurrentStep(totalSteps - 1); }, [currentStep, totalSteps]);
   const currentStepId = steps[currentStep]?.id;
 
   const handleColorChange = useCallback((area, color) => {
@@ -380,6 +418,7 @@ export default function KartingOrderPage() {
     if (!customerInfo.email.trim()) errors.email = "Please enter your email";
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerInfo.email)) errors.email = "Please enter a valid email";
     if (!customerInfo.phone.trim()) errors.phone = "Please enter your phone number";
+    Object.assign(errors, validateAddress(customerInfo));
     setFormErrors(errors);
     return Object.keys(errors).length === 0;
   };
@@ -390,6 +429,7 @@ export default function KartingOrderPage() {
       case "suit": return !!suitMockup;
       case "gloves": return !!glovesMockup;
       case "shoes": return !!shoesMockup;
+      case "colors": return !!colors.primary; // primary colour required
       case "info": return true;
       default: return false;
     }
@@ -427,12 +467,13 @@ export default function KartingOrderPage() {
           includes: selectedPackage.includes,
         },
         productType: "karting-suit",
+        checkout: "stripe", // save the order, then pay on Stripe Checkout
         attribution: getAttribution(),
         submissionId: submissionIdRef.current,
         suitMockup,
         glovesMockup: selectedPackage?.includes?.includes("gloves") ? glovesMockup : null,
         shoesMockup: selectedPackage?.includes?.includes("shoes") ? shoesMockup : null,
-        colors: {},
+        colors,
         customLogoUrl: customLogoUrls[0] || null,
         customLogoUrls,
         customLogoNotes,
@@ -446,7 +487,7 @@ export default function KartingOrderPage() {
       });
 
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Failed to submit order");
+      if (!res.ok) { const e = new Error(data.error || "Failed to submit order"); e.userMessage = data.error; throw e; }
 
       // GA4: generate_lead + quote_submitted (+ Google Ads lead conversion)
       gtag.quoteSubmitted({
@@ -456,12 +497,20 @@ export default function KartingOrderPage() {
         referenceId: data.orderId || data.orderNumber || "",
       });
 
+      if (data.checkoutUrl) {
+        // Keep the form (same submissionId) in case they cancel on Stripe, then pay.
+        saveDraft("hs_karting_order_draft", { selectedPackage, suitMockup, glovesMockup, shoesMockup, colors, customLogoUrls, customLogoNotes, customerInfo, submissionId: submissionIdRef.current });
+        gtag.event("checkout_started", { currency: "USD", value: Number(payload.package?.price) || 0, checkout_type: "custom_order", transaction_id: data.orderId || "" });
+        window.location.assign(data.checkoutUrl);
+        return; // keep the spinner until the browser leaves
+      }
+
       submissionIdRef.current = null;
 
       setIsSuccess(true);
     } catch (err) {
       console.error("Order submission error:", err);
-      alert("There was an error submitting your order. Please try again.");
+      alert(err.userMessage || "There was an error submitting your order. Please try again.");
       setIsSubmitting(false);
     }
   };
@@ -490,7 +539,8 @@ export default function KartingOrderPage() {
 
   return (
     <div className="custom-order-page">
-      {/* Progress Bar */}
+      <PaymentNotice text={paymentNotice} />
+            {/* Progress Bar */}
       <div className="order-progress-bar">
         <div className="progress-steps">
           {steps.map((step, index) => (
@@ -586,6 +636,15 @@ export default function KartingOrderPage() {
           />
         )}
 
+        {currentStepId === "colors" && (
+          <ColorSelection
+            selections={colors}
+            onChange={handleColorChange}
+            currentStep={currentStep + 1}
+            totalSteps={totalSteps}
+          />
+        )}
+
         {currentStepId === "info" && (
           <CustomerInfoForm
             info={{ ...customerInfo, onLogoUpload: setCustomLogoUrls, logoNotes: customLogoNotes, onLogoNotesChange: setCustomLogoNotes }}
@@ -615,11 +674,11 @@ export default function KartingOrderPage() {
           >
             {isSubmitting ? (
               <>
-                <div className="spinner" /> Submitting...
+                <div className="spinner" /> Opening secure payment...
               </>
             ) : currentStepId === "info" ? (
               <>
-                Submit Order <ArrowRight />
+                Pay Securely <ArrowRight />
               </>
             ) : (
               <>

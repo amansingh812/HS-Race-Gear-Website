@@ -1,5 +1,5 @@
 "use client";
-import React, { useRef, useState, useCallback, useMemo } from "react";
+import React, { useRef, useState, useCallback, useMemo, useEffect } from "react";
 import Link from "next/link";
 import MockupSelectionStep from "@/components/hsRaceGear/customGear/MockupSelectionStep";
 import LogoUpload from "@/components/hsRaceGear/customGear/LogoUpload";
@@ -7,6 +7,7 @@ import { getAttribution } from "@/lib/attribution";
 import { customShippingDollars } from "@/lib/customShipping";
 import * as gtag from "@/lib/gtag";
 import { makeSubmissionId } from "@/lib/submissionId";
+import { EMPTY_ADDRESS, validateAddress, ShippingAddressFields, SecurePaymentNote, PaymentNotice, saveDraft, readCancelledReturn } from "@/components/hsRaceGear/customGear/payNow";
 import "@/public/css/custom-order.css";
 import "@/public/css/mockup-lightbox.css";
 
@@ -127,7 +128,7 @@ function ColorSelection({ selections, onChange, currentStep, totalSteps }) {
             <div className="step-header">
                 <div className="step-badge">Step {currentStep} of {totalSteps}</div>
                 <h2 className="step-title">Choose Your Colours</h2>
-                <p className="step-subtitle">Select colours for your custom shoes. Our designer will create a mockup based on your choices.</p>
+                <p className="step-subtitle">Select colours for your custom shoes. Our designer will create a mockup based on your choices. <strong>Pick at least a primary colour to continue.</strong></p>
             </div>
             <div className="color-selection-area">
                 <div
@@ -265,6 +266,8 @@ function CustomerInfoForm({ info, onChange, errors, isSubmitting, currentStep, t
                     {errors.size && <div className="form-error">{errors.size}</div>}
                 </div>
 
+                <ShippingAddressFields info={info} onChange={onChange} errors={errors} />
+
                 <LogoUpload 
                   onUploadSuccess={info.onLogoUpload} 
                   description={info.logoNotes} 
@@ -311,6 +314,7 @@ function CustomerInfoForm({ info, onChange, errors, isSubmitting, currentStep, t
                       <span className="order-summary-total-label">Total</span>
                       <span className="order-summary-total-price">${Number(PRICE || 0) + customShippingDollars("custom-shoes")} USD</span>
                     </div>
+                    <SecurePaymentNote />
                 </div>
             </div>
         </div>
@@ -346,7 +350,8 @@ export default function ShoesOrderPage() {
     const [colors, setColors] = useState({ primary: null, secondary: [] });
     const [customLogoUrls, setCustomLogoUrls] = useState([]);
     const [customLogoNotes, setCustomLogoNotes] = useState("");
-    const [customerInfo, setCustomerInfo] = useState({ name: "", email: "", phone: "", size: "" });
+    const [customerInfo, setCustomerInfo] = useState({ name: "", email: "", phone: "", size: "", ...EMPTY_ADDRESS });
+    const [paymentNotice, setPaymentNotice] = useState(null);
     const [formErrors, setFormErrors] = useState({});
     const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -355,6 +360,22 @@ export default function ShoesOrderPage() {
     const submissionIdRef = useRef(null);
     const [isSuccess, setIsSuccess] = useState(false);
 
+    // Back from Stripe without paying: refill the form and reuse the same order.
+    useEffect(() => {
+      const r = readCancelledReturn("hs_shoes_order_draft", new URLSearchParams(window.location.search));
+      if (!r) return;
+      setPaymentNotice(r.notice);
+      const d = r.draft;
+      if (!d) return;
+      if (d.selectedMockup !== undefined) setSelectedMockup(d.selectedMockup);
+      if (d.colors !== undefined) setColors(d.colors);
+      if (d.customLogoUrls !== undefined) setCustomLogoUrls(d.customLogoUrls);
+      if (d.customLogoNotes !== undefined) setCustomLogoNotes(d.customLogoNotes);
+      if (d.customerInfo) setCustomerInfo((prev) => ({ ...prev, ...d.customerInfo }));
+      submissionIdRef.current = d.submissionId || null;
+      setTimeout(() => setCurrentStep(99), 0); // clamped to the last step below
+    }, []);
+
     const steps = useMemo(() => [
         { id: "design", label: "Shoes Design" },
         { id: "colors", label: "Colours" },
@@ -362,6 +383,8 @@ export default function ShoesOrderPage() {
     ], []);
 
     const totalSteps = steps.length;
+
+    useEffect(() => { if (currentStep > totalSteps - 1) setCurrentStep(totalSteps - 1); }, [currentStep, totalSteps]);
     const currentStepId = steps[currentStep]?.id;
 
     const handleColorChange = useCallback((area, color) => {
@@ -380,6 +403,7 @@ export default function ShoesOrderPage() {
         else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerInfo.email)) errors.email = "Please enter a valid email";
         if (!customerInfo.phone.trim()) errors.phone = "Please enter your phone number";
         if (!customerInfo.size) errors.size = "Please select a shoe size";
+        Object.assign(errors, validateAddress(customerInfo));
         setFormErrors(errors);
         return Object.keys(errors).length === 0;
     };
@@ -418,6 +442,7 @@ export default function ShoesOrderPage() {
         try {
             const orderData = {
                 productType: "custom-shoes",
+                checkout: "stripe", // save the order, then pay on Stripe Checkout
                 attribution: getAttribution(),
                 submissionId: submissionIdRef.current,
                 shoesMockup: selectedMockup,
@@ -442,7 +467,7 @@ export default function ShoesOrderPage() {
             });
 
             const data = await res.json();
-            if (!res.ok) throw new Error(data.error || "Failed to submit order");
+            if (!res.ok) { const e = new Error(data.error || "Failed to submit order"); e.userMessage = data.error; throw e; }
 
             // GA4: generate_lead + quote_submitted (+ Google Ads lead conversion)
             gtag.quoteSubmitted({
@@ -452,12 +477,20 @@ export default function ShoesOrderPage() {
               referenceId: data.orderId || data.orderNumber || "",
             });
 
+            if (data.checkoutUrl) {
+              // Keep the form (same submissionId) in case they cancel on Stripe, then pay.
+              saveDraft("hs_shoes_order_draft", { selectedMockup, colors, customLogoUrls, customLogoNotes, customerInfo, submissionId: submissionIdRef.current });
+              gtag.event("checkout_started", { currency: "USD", value: Number(orderData.package?.price) || 0, checkout_type: "custom_order", transaction_id: data.orderId || "" });
+              window.location.assign(data.checkoutUrl);
+              return; // keep the spinner until the browser leaves
+            }
+
             submissionIdRef.current = null;
 
             setIsSuccess(true);
         } catch (err) {
             console.error("Order submission error:", err);
-            alert("There was an error submitting your order. Please try again.");
+            alert(err.userMessage || "There was an error submitting your order. Please try again.");
             setIsSubmitting(false);
         }
     };
@@ -470,7 +503,8 @@ export default function ShoesOrderPage() {
 
     return (
         <div className="custom-order-page">
-            {/* Progress Bar */}
+      <PaymentNotice text={paymentNotice} />
+                  {/* Progress Bar */}
             <div className="order-progress-bar">
                 <div className="progress-steps">
                     {steps.map((step, index) => (
@@ -517,7 +551,7 @@ export default function ShoesOrderPage() {
                         <button className="btn-back" onClick={handleBack}><ArrowLeft /> Back</button>
                     ) : <div />}
                     <button className={`btn-next ${currentStepId === "info" ? "btn-submit" : ""}`} onClick={handleNext} disabled={!canProceed() || isSubmitting}>
-                        {isSubmitting ? (<><div className="spinner" /> Submitting...</>) : currentStepId === "info" ? (<>Submit Order <ArrowRight /></>) : (<>Continue <ArrowRight /></>)}
+                        {isSubmitting ? (<><div className="spinner" /> Opening secure payment...</>) : currentStepId === "info" ? (<>Pay Securely <ArrowRight /></>) : (<>Continue <ArrowRight /></>)}
                     </button>
                 </div>}
             </div>
