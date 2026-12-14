@@ -535,6 +535,7 @@ async function finalizeSavedCustomOrder(session) {
       shoeSize: notes.shoeSize ? { label: notes.shoeSize } : null,
       colors: notes.colors || {},
       customLogoUrl: order.customLogoUrl,
+      customLogoUrls: order.customLogoUrls || [],
       customLogoNotes: order.customLogoNotes,
     });
   } catch (mailErr) {
@@ -673,7 +674,7 @@ async function sendCustomConfirmationEmails(order, details) {
     to: businessEmail,
     replyTo: customer.email,
     subject: `[${orderId}] PAID ${details.productLabel} — ${customer.name} — ${money(order.total / 100)} USD`,
-    text: `PAID CUSTOM ORDER — ${orderId}\n\nCustomer: ${customer.name}\nEmail: ${customer.email}\nPhone: ${customer.phone}\nProduct: ${details.productLabel}\nPackage: ${details.packageName}\nQuantity: ${details.qty}\nTotal: ${money(order.total / 100)}\nPayment: ${order.payment.brand || "Card"} ending ${order.payment.last4 || "****"}\nStripe: ${order.payment.transactionId}\n\nSuit mockup: ${details.suitMockup?.name || "—"}\nGloves mockup: ${details.glovesMockup?.name || "—"}\nShoes mockup: ${details.shoesMockup?.name || "—"}\nShoe size: ${details.shoeSize?.label || "—"}\nColors: ${JSON.stringify(details.colors)}\nLogo: ${details.customLogoUrl || "—"}\nLogo Notes: ${details.customLogoNotes || "—"}\n\nShip to: ${order.shippingAddress ? `${order.shippingAddress.firstName} ${order.shippingAddress.lastName}, ${order.shippingAddress.address1}, ${order.shippingAddress.city}, ${order.shippingAddress.state} ${order.shippingAddress.zipCode}` : "No address"}\n\n⚠ PAYMENT CAPTURED — proceed to mockup design.`,
+    text: `PAID CUSTOM ORDER — ${orderId}\n\nCustomer: ${customer.name}\nEmail: ${customer.email}\nPhone: ${customer.phone}\nProduct: ${details.productLabel}\nPackage: ${details.packageName}\nQuantity: ${details.qty}\nTotal: ${money(order.total / 100)}\nPayment: ${order.payment.brand || "Card"} ending ${order.payment.last4 || "****"}\nStripe: ${order.payment.transactionId}\n\nSuit mockup: ${details.suitMockup?.name || "—"}\nGloves mockup: ${details.glovesMockup?.name || "—"}\nShoes mockup: ${details.shoesMockup?.name || "—"}\nShoe size: ${details.shoeSize?.label || "—"}\nColors: ${colourNames(details.colors) || "—"}\nLogo: ${(details.customLogoUrls?.length ? details.customLogoUrls.join(", ") : details.customLogoUrl) || "—"}\nLogo Notes: ${details.customLogoNotes || "—"}\n\nShip to: ${order.shippingAddress ? `${order.shippingAddress.firstName} ${order.shippingAddress.lastName}, ${order.shippingAddress.address1}, ${order.shippingAddress.city}, ${order.shippingAddress.state} ${order.shippingAddress.zipCode}` : "No address"}\n\n⚠ PAYMENT CAPTURED — proceed to mockup design.`,
     html: renderPaidCustomAdminEmail({
       orderId,
       orderPlacedAt,
@@ -692,7 +693,9 @@ async function sendCustomConfirmationEmails(order, details) {
       shoeSize: details.shoeSize,
       colors: details.colors,
       customLogoUrl: details.customLogoUrl,
+      customLogoUrls: details.customLogoUrls,
       customLogoNotes: details.customLogoNotes,
+      productType: details.productType,
     }),
   });
 }
@@ -1055,8 +1058,60 @@ function renderPaidCustomCustomerEmail({ orderId, orderPlacedAt, firstName, cust
   `);
 }
 
-function renderPaidCustomAdminEmail({ orderId, orderPlacedAt, customer, productLabel, packageName, quantity, total, paymentLast4, paymentBrand, transactionId, shippingAddress, suitMockup, glovesMockup, shoesMockup, shoeSize, colors, customLogoUrl, customLogoNotes }) {
-  const design = suitMockup?.name || glovesMockup?.name || shoesMockup?.name || "—";
+/* Design pictures, colours and logos for the paid admin email.
+ * The order only stores mockup names ("Design 33"), so the picture URL is
+ * rebuilt from the same folders the order forms use. */
+const SITE_ORIGIN = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.hsracegear.com").replace(/\/$/, "");
+const SUIT_FOLDERS = {
+  "custom-race-suit": "suit_mock/CUSTOM RACE SUITS",
+  "karting-suit": "suit_mock/KARTING SUITS",
+  "powerboat-suit": "suit_mock/POWER BOATING SUITS",
+};
+function mockupImageUrl(kind, name, productType) {
+  const num = String(name || "").match(/(\d+)\s*$/)?.[1];
+  if (!num) return null;
+  const folder = kind === "gloves" ? "Custom Gloves" : kind === "shoes" ? "shoes-1" : SUIT_FOLDERS[productType] || SUIT_FOLDERS["custom-race-suit"];
+  return encodeURI(`${SITE_ORIGIN}/images/${folder}/${num}.webp`);
+}
+function colourEntries(colors) {
+  const out = [];
+  for (const [slot, v] of Object.entries(colors || {})) {
+    const list = Array.isArray(v) ? v : v ? [v] : [];
+    for (const c of list) if (c && (c.name || c.hex)) out.push({ slot, name: c.name || c.hex, hex: c.hex || "" });
+  }
+  return out;
+}
+function colourNames(colors) {
+  return colourEntries(colors).map((c) => (c.slot === "primary" ? c.name : `${c.name} (${c.slot})`)).join(", ");
+}
+function renderPaidDesignSection({ suitMockup, glovesMockup, shoesMockup, productType, colors, customLogoUrl, customLogoUrls = [], customLogoNotes }) {
+  const label = (t) => `<div style="font-family:Arial,Helvetica,sans-serif; font-size:11px; font-weight:bold; text-transform:uppercase; letter-spacing:1.5px; color:${BRAND.inkSoft}; margin-bottom:10px;">${t}</div>`;
+  const designs = [
+    suitMockup && { title: suitMockup.name, img: mockupImageUrl("suit", suitMockup.name, productType) },
+    glovesMockup && { title: glovesMockup.name, img: mockupImageUrl("gloves", glovesMockup.name, productType) },
+    shoesMockup && { title: shoesMockup.name, img: mockupImageUrl("shoes", shoesMockup.name, productType) },
+  ].filter(Boolean);
+  const designHtml = designs.map((d) => `
+      <div style="margin-bottom:14px;">
+        <div style="font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:bold; color:${BRAND.ink}; margin-bottom:6px;">${escapeHtml(d.title)}</div>
+        ${d.img ? `<a href="${escapeHtml(d.img)}"><img src="${escapeHtml(d.img)}" width="500" alt="${escapeHtml(d.title)}" style="display:block; width:100%; max-width:500px; height:auto; border:1px solid #e5e5e5; border-radius:6px;"></a>` : ""}
+      </div>`).join("");
+  const cols = colourEntries(colors);
+  const colourHtml = cols.length
+    ? cols.map((c) => `<tr><td style="padding:3px 10px 3px 0;"><span style="display:inline-block; width:18px; height:18px; border-radius:9px; background:${escapeHtml(c.hex || "#ccc")}; border:1px solid #bbb;"></span></td><td style="padding:3px 0; font-family:Arial,Helvetica,sans-serif; font-size:13px; color:${BRAND.ink};">${escapeHtml(c.name)}${c.slot !== "primary" ? ` <span style="color:${BRAND.inkSoft};">(${escapeHtml(c.slot)})</span>` : ""}</td></tr>`).join("")
+    : `<tr><td style="font-family:Arial,Helvetica,sans-serif; font-size:13px; color:${BRAND.red}; font-weight:bold;">⚠ No colours selected</td></tr>`;
+  const logos = customLogoUrls.length ? customLogoUrls : customLogoUrl ? [customLogoUrl] : [];
+  const logoHtml = logos.length
+    ? logos.map((u, i) => `<div style="margin-bottom:8px;"><a href="${escapeHtml(u)}" style="color:${BRAND.red}; font-family:Arial,Helvetica,sans-serif; font-size:13px;">Logo ${logos.length > 1 ? i + 1 : ""} — open file</a><br><img src="${escapeHtml(u)}" alt="Customer logo" style="max-width:220px; max-height:120px; margin-top:6px; border:1px solid #eee;"></div>`).join("")
+    : `<div style="font-family:Arial,Helvetica,sans-serif; font-size:13px; color:${BRAND.inkSoft};">No logo uploaded</div>`;
+  return `
+    <tr><td style="padding:0 34px 20px;">${label("Selected Designs")}${designHtml || `<div style="font-family:Arial,Helvetica,sans-serif; font-size:13px;">—</div>`}</td></tr>
+    <tr><td style="padding:0 34px 20px;">${label("Colours")}<table role="presentation" cellpadding="0" cellspacing="0" border="0">${colourHtml}</table></td></tr>
+    <tr><td style="padding:0 34px 20px;">${label("Logo")}${logoHtml}${customLogoNotes ? `<div style="font-family:Arial,Helvetica,sans-serif; font-size:13px; color:${BRAND.ink}; margin-top:6px;"><strong>Notes:</strong> ${escapeHtml(customLogoNotes)}</div>` : ""}</td></tr>`;
+}
+
+function renderPaidCustomAdminEmail({ orderId, orderPlacedAt, customer, productLabel, packageName, quantity, total, paymentLast4, paymentBrand, transactionId, shippingAddress, suitMockup, glovesMockup, shoesMockup, shoeSize, colors, customLogoUrl, customLogoUrls, customLogoNotes, productType }) {
+  const design = [suitMockup?.name, glovesMockup?.name, shoesMockup?.name].filter(Boolean).join(" · ") || "—";
   const addressStr = shippingAddress
     ? `${shippingAddress.firstName} ${shippingAddress.lastName}<br>${escapeHtml(shippingAddress.address1)}<br>${escapeHtml(shippingAddress.city)}, ${escapeHtml(shippingAddress.state)} ${escapeHtml(shippingAddress.zipCode)}<br>${escapeHtml(shippingAddress.country)}`
     : "<strong style='color:" + BRAND.red + ";'>⚠ No address</strong>";
@@ -1088,6 +1143,7 @@ function renderPaidCustomAdminEmail({ orderId, orderPlacedAt, customer, productL
       </table>
       <div style="font-family:Arial,Helvetica,sans-serif; font-size:17px; font-weight:bold; color:${BRAND.redDeep}; margin-top:12px;">${money(total / 100)} USD</div>
     </td></tr>
+    ${renderPaidDesignSection({ suitMockup, glovesMockup, shoesMockup, productType, colors, customLogoUrl, customLogoUrls, customLogoNotes })}
     <tr><td style="padding:0 34px 20px;">
       <div style="font-family:Arial,Helvetica,sans-serif; font-size:11px; font-weight:bold; text-transform:uppercase; letter-spacing:1.5px; color:${BRAND.inkSoft}; margin-bottom:10px;">Ship To</div>
       <div style="font-family:Arial,Helvetica,sans-serif; font-size:13px; color:${BRAND.ink}; line-height:1.7;">${addressStr}</div>
