@@ -14,7 +14,7 @@ export const metadata = {
     alternates: { canonical: "/compare/vs-velocita" },
     title: { absolute: "Velocita Race Suits vs HS Race Gear: Price & SFI Compared" },
     description:
-        "Comparing Velocita race suits? HS Race Gear builds custom SFI-certified suits from $329 — made to your exact measurements in the USA, with transparent pricing, faster production, and real design freedom for drag, sprint, dirt, and road racing.",
+        "Velocita race suits vs HS Race Gear: side-by-side prices, SFI 3.2A/1 and 3.2A/5 ratings, custom fit and lead times. Off-the-rack HS suits from $329, custom-measured from $549.",
     keywords:
         "velocita custom racing suits, velocita racing suit, velocita racing suits, velocita race suit, velocita racing gear, velocita-usa, velocita alternative, HS Racegear vs Velocita, custom SFI race suits, dirt track suit, sprint car suit, drag racing suit",
 };

@@ -26,7 +26,7 @@ export const metadata = {
   // Deliberately does NOT use the word "ratings" in the title.
   title: "What Is SFI? What SFI Certified Means on a Racing Suit",
   description:
-    "SFI certification explained — what SFI stands for, what \"SFI approved\" actually means on a race suit tag, who the SFI Foundation is, how suits are tested and re-certified, and how to check a tag is genuine before tech inspection.",
+    "SFI stands for the SFI Foundation, the US body that sets racing safety specs. SFI certified means the suit passed its fire test and carries a dated tag. Here's how to read it."SFI approved\" actually means on a race suit tag, who the SFI Foundation is, how suits are tested and re-certified, and how to check a tag is genuine before tech inspection.",
   keywords:
     "what does SFI certified mean, what is SFI approved, SFI approved fire apparel, sfi approved racing apparel, SFI certified, SFI approved, SFI certification racing, what is SFI, what does SFI stand for, SFI Foundation, SFI certification guide, SFI tag, SFI recertification, racing suit certification",
 };

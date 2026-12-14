@@ -24,14 +24,14 @@ export const metadata = {
   alternates: { canonical: "/custom-shoes" },
   title: "SFI Racing Shoes — Custom Nomex Race Boots, SFI 3.3/5",
   description:
-    "Custom SFI racing shoes, SFI 3.3/5 certified — Nomex® upper, premium cowhide leather, thin high-grip outsole for pedal feel, and your team colors. Built to your foot measurements and made in the USA.",
+    "Custom SFI 3.3/5 racing shoes with a Nomex® upper, cowhide leather and a thin high-grip sole for pedal feel. Built to your foot measurements in your team colors.",
   keywords:
     "sfi racing shoes, racing shoes sfi, sfi shoes, sfi rated shoes, sfi driving shoes, sfi race boots, sfi boots, custom racing shoes, nomex racing shoes, racing boots, custom motorsport shoes, fire retardant racing footwear, pedal shoes, karting shoes",
   openGraph: {
     type: "website",
     title: "SFI Racing Shoes — Custom Nomex Race Boots, SFI 3.3/5",
     description:
-      "Nomex® upper, premium cowhide leather, thin high-grip outsole for pedal feel. Custom colors, built to your measurements in the USA.",
+      "Custom SFI 3.3/5 racing shoes: Nomex® upper, cowhide leather, thin high-grip sole, your team colors, built to your foot measurements.",
     url: "https://www.hsracegear.com/custom-shoes",
     siteName: "HS Race Gear",
     images: ["https://www.hsracegear.com/images/og-image.jpg"],

@@ -17,13 +17,13 @@ export const metadata = {
   alternates: { canonical: "/compare/vs-rush" },
   title: { absolute: "Rush Race Gear vs HS Race Gear: Price, SFI & Custom Fit" },
   description:
-    "Rush Race Gear vs HS Race Gear compared: price, SFI 3.2A/1 and 3.2A/5 ratings, custom fit and lead time. Custom-measured suits with free logos and a free design mockup.",
+    "Looking at Rush Race Gear suits? Compare prices, SFI 3.2A/1 and 3.2A/5 ratings, sizing and lead times with HS Race Gear's custom-measured suits, free logos and free mockup.",
   keywords:
     "rush race gear, rush race suits, rush racing suits, rush racegear, HS Racegear vs RUSH Racegear, RUSH Racegear alternative, custom SFI race suits, stock car racing suit, dirt track suit, sprint car suit",
   openGraph: {
     title: "Rush Race Gear vs HS Race Gear: Price, SFI & Custom Fit",
     description:
-      "Rush Race Gear vs HS Race Gear compared: price, SFI 3.2A/1 and 3.2A/5 ratings, custom fit and lead time. Custom-measured suits with free logos and a free design mockup.",
+      "Looking at Rush Race Gear suits? Compare prices, SFI 3.2A/1 and 3.2A/5 ratings, sizing and lead times with HS Race Gear's custom-measured suits, free logos and free mockup.",
     url: "https://www.hsracegear.com/compare/vs-rush",
     siteName: "HS Race Gear",
     type: "website",
