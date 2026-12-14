@@ -2,7 +2,7 @@
 import React, { useRef, useState, useCallback, useMemo, useEffect } from "react";
 import Link from "next/link";
 import MockupSelectionStep from "@/components/hsRaceGear/customGear/MockupSelectionStep";
-import PackageConfigurator from "@/components/hsRaceGear/customGear/PackageConfigurator";
+import PackageList from "@/components/hsRaceGear/customGear/PackageList";
 import LogoUpload from "@/components/hsRaceGear/customGear/LogoUpload";
 import { getAttribution } from "@/lib/attribution";
 import { customShippingDollars } from "@/lib/customShipping";
@@ -132,7 +132,7 @@ const ArrowLeft = () => (
    STEP COMPONENTS
    ============================================ */
 
-/* PackageSelection replaced by shared PackageConfigurator */
+/* Package step: shared PackageList (same list layout as the race suit form) */
 /* Uses shared MockupSelectionStep component with sticky bar */
 
 function ColorSelection({ selections, onChange, currentStep, totalSteps }) {
@@ -501,16 +501,7 @@ export default function PowerboatOrderPage() {
 
       <div className="custom-order-container">
         {currentStepId === "package" && (
-          <PackageConfigurator
-            layers={SUIT_LAYERS}
-            addons={SUIT_ADDONS}
-            packages={ALL_PACKAGES}
-            selected={selectedPackage}
-            onSelect={handlePackageSelect}
-            currentStep={currentStep + 1}
-            totalSteps={totalSteps}
-            onContinue={handleNext}
-          />
+          <PackageList packages={PACKAGES} selected={selectedPackage} onSelect={handlePackageSelect} subtitle="Pick your suit layer and package. Gloves and shoes are optional add-ons." currentStep={currentStep + 1} totalSteps={totalSteps} />
         )}
         {currentStepId === "suit" && (
           <MockupSelectionStep
@@ -569,7 +560,7 @@ export default function PowerboatOrderPage() {
         )}
 
         {/* Navigation Buttons — hidden on design steps (sticky bar handles it) */}
-        {!["suit", "gloves", "shoes", "package"].includes(currentStepId) && <div className="step-navigation">
+        {!["suit", "gloves", "shoes"].includes(currentStepId) && <div className="step-navigation">
           {currentStep > 0 ? <button className="btn-back" onClick={handleBack}><ArrowLeft /> Back</button> : <div />}
           <button className={`btn-next ${currentStepId === "info" ? "btn-submit" : ""}`} onClick={handleNext} disabled={!canProceed() || isSubmitting}>
             {isSubmitting ? (<><div className="spinner" /> Opening secure payment...</>) : currentStepId === "info" ? (<>Pay Securely <ArrowRight /></>) : (<>Continue <ArrowRight /></>)}

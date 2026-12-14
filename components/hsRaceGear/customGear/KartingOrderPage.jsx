@@ -3,7 +3,7 @@ import React, { useRef, useState, useCallback, useMemo, useEffect } from "react"
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import MockupSelectionStep from "@/components/hsRaceGear/customGear/MockupSelectionStep";
-import PackageConfigurator from "@/components/hsRaceGear/customGear/PackageConfigurator";
+import PackageList from "@/components/hsRaceGear/customGear/PackageList";
 import LogoUpload from "@/components/hsRaceGear/customGear/LogoUpload";
 import { getAttribution } from "@/lib/attribution";
 import { customShippingDollars } from "@/lib/customShipping";
@@ -124,7 +124,7 @@ const ArrowLeft = () => (
    STEP COMPONENTS
    ============================================ */
 
-/* PackageSelection replaced by shared PackageConfigurator */
+/* Package step: shared PackageList (same list layout as the race suit form) */
 /* Uses shared MockupSelectionStep component with sticky bar */
 
 function ColorSelection({ selections, onChange, currentStep, totalSteps }) {
@@ -578,16 +578,7 @@ export default function KartingOrderPage() {
       {/* Step Content */}
       <div className="custom-order-container">
         {currentStepId === "package" && (
-          <PackageConfigurator
-            layers={KARTING_LAYERS}
-            addons={KARTING_ADDONS}
-            packages={ALL_PACKAGES}
-            selected={selectedPackage}
-            onSelect={handlePackageSelect}
-            currentStep={currentStep + 1}
-            totalSteps={totalSteps}
-            onContinue={handleNext}
-          />
+          <PackageList packages={PACKAGES} selected={selectedPackage} onSelect={handlePackageSelect} subtitle="Pick your karting suit package. Gloves and shoes are optional add-ons." currentStep={currentStep + 1} totalSteps={totalSteps} />
         )}
 
         {currentStepId === "suit" && (
@@ -658,7 +649,7 @@ export default function KartingOrderPage() {
         )}
 
         {/* Navigation Buttons — hidden on design steps (sticky bar handles it) */}
-        {!["suit", "gloves", "shoes", "package"].includes(currentStepId) && <div className="step-navigation">
+        {!["suit", "gloves", "shoes"].includes(currentStepId) && <div className="step-navigation">
           {currentStep > 0 ? (
             <button className="btn-back" onClick={handleBack}>
               <ArrowLeft /> Back

@@ -13,6 +13,7 @@ import { SHIPPING_COUNTRIES } from "@/lib/customPackagePrices";
 // Form state saved just before the browser leaves for Stripe, so a customer
 // who presses "back" on the payment page returns to a filled-in form.
 const DRAFT_KEY = "hs_race_suit_order_draft";
+import PackageList from "@/components/hsRaceGear/customGear/PackageList";
 import "@/public/css/custom-order.css";
 import "@/public/css/mockup-lightbox.css";
 
@@ -133,51 +134,6 @@ const ArrowLeft = () => (
 // by the layer-cards + accessory-checkboxes PackageConfigurator; that change
 // is left in place for the karting and powerboat order pages, which weren't
 // part of this request.
-function PackageSelection({ selected, onSelect }) {
-  return (
-    <div className="step-content">
-      <div className="step-header">
-        <div className="step-badge">Step 1 of 4</div>
-        <h2 className="step-title">Choose Your Package</h2>
-        <p className="step-subtitle">Select your custom racing gear combination. All suits are SFI certified and crafted from premium Nomex fabric.</p>
-      </div>
-      <div className="package-categories">
-        {PACKAGES.map((cat) => (
-          <div key={cat.category}>
-            <div className="package-category-title">{cat.category}</div>
-            <div className="package-cards">
-              {cat.items.map((pkg) => (
-                <div
-                  key={pkg.id}
-                  className={`package-card ${selected?.id === pkg.id ? "selected" : ""}`}
-                  onClick={() => onSelect(pkg)}
-                  role="button"
-                  tabIndex={0}
-                  onKeyDown={(e) => e.key === "Enter" && onSelect(pkg)}
-                >
-                  <div className="package-card-info">
-                    <div className="package-radio">
-                      <div className="package-radio-dot" />
-                    </div>
-                    <div className="package-card-name" dangerouslySetInnerHTML={{
-                      __html: pkg.name
-                        .replace(/(Single|Double|Triple)/g, "<strong>$1</strong>")
-                        .replace(/(Gloves|Shoes)/g, "<strong>$1</strong>")
-                    }} />
-                  </div>
-                  <div className="package-card-price">
-                    ${pkg.price}<span>USD</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 /* ---- Step 2: Mockup Selection (Suit / Gloves / Shoes) ---- */
 /* Uses shared MockupSelectionStep component with sticky bar */
 
@@ -755,7 +711,7 @@ export default function CustomOrderPage() {
       {/* Step Content */}
       <div className="custom-order-container">
         {currentStepId === "package" && (
-          <PackageSelection selected={selectedPackage} onSelect={handlePackageSelect} />
+          <PackageList packages={PACKAGES} selected={selectedPackage} onSelect={handlePackageSelect} subtitle="Select your custom racing gear combination. All suits are SFI certified and crafted from premium Nomex fabric." />
         )}
 
         {currentStepId === "suit" && (
