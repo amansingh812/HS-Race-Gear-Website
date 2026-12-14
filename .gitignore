@@ -87,3 +87,6 @@ temp/
 # Keyword research & analytics data
 hs_race_keywords/
 
+
+# Local test run ledger
+scripts/test/.test-orders.json
