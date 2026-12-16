@@ -106,12 +106,13 @@ const localBusinessSchema = {
             "itemOffered": {
               "@type": "Product",
               "name": "Custom SFI Racing Suit",
+              "image": "https://www.hsracegear.com/images/og-image.jpg",
               "description":
                 "Custom-fit SFI 3.2A/1 and SFI 3.2A/5 certified racing suits with unlimited color and logo options",
               "offers": {
                 "@type": "Offer",
                 "priceCurrency": "USD",
-                "price": "329",
+                "price": "549",
                 "priceValidUntil": "2027-12-31",
                 "availability": "https://schema.org/InStock",
                 "url": "https://www.hsracegear.com/custom-race-suit",
@@ -129,15 +130,16 @@ const localBusinessSchema = {
             "itemOffered": {
               "@type": "Product",
               "name": "Custom Racing Gloves",
+              "image": "https://www.hsracegear.com/images/og-image.jpg",
               "description":
                 "SFI 3.3/5 certified racing gloves with Nomex construction",
               "offers": {
                 "@type": "Offer",
                 "priceCurrency": "USD",
-                "price": "49",
+                "price": "115",
                 "priceValidUntil": "2027-12-31",
                 "availability": "https://schema.org/InStock",
-                "url": "https://www.hsracegear.com/shop",
+                "url": "https://www.hsracegear.com/custom-gloves",
               },
             },
           },
@@ -146,15 +148,16 @@ const localBusinessSchema = {
             "itemOffered": {
               "@type": "Product",
               "name": "Custom Racing Shoes",
+              "image": "https://www.hsracegear.com/images/og-image.jpg",
               "description":
                 "SFI 3.3/5 certified racing shoes with premium cowhide leather",
               "offers": {
                 "@type": "Offer",
                 "priceCurrency": "USD",
-                "price": "149",
+                "price": "285",
                 "priceValidUntil": "2027-12-31",
                 "availability": "https://schema.org/InStock",
-                "url": "https://www.hsracegear.com/shop",
+                "url": "https://www.hsracegear.com/custom-shoes",
               },
             },
           },

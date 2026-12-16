@@ -26,16 +26,16 @@ import React from "react";
 // number on a product page is a trust and compliance problem, not just SEO.
 export const metadata = {
   alternates: { canonical: "/custom-gloves" },
-  title: "Custom Nomex Racing Gloves — SFI 3.3/5 Certified",
+  title: "Custom Racing Gloves | SFI 3.3/5 Nomex",
   description:
-    "Custom Nomex® racing gloves, SFI 3.3/5 certified — silicone grip palm, two-layer fire protection, external seams for feel, and your team colors and logos. Built to your hand measurements and made in the USA.",
+    "Shop SFI 3.3/5 custom racing gloves made from two-layer fire-resistant Nomex®. Silicone grip palms, snug cuffs, external seams for feel, and your team logos.",
   keywords:
     "nomex racing gloves, nomex driving gloves, custom racing gloves, racing gloves, sfi 3.3 gloves, sfi racing gloves, SFI certified racing gloves, fire retardant racing gloves, custom motorsport gloves, silicone grip racing gloves, personalised racing gloves, karting gloves, custom karting gloves",
   openGraph: {
     type: "website",
-    title: "Custom Nomex Racing Gloves — SFI 3.3/5 Certified",
+    title: "Custom Racing Gloves | SFI 3.3/5 Nomex",
     description:
-      "Silicone grip palm, two-layer Nomex® fire protection, external seams. Custom colors and logos, built to your measurements in the USA.",
+      "Shop SFI 3.3/5 custom racing gloves made from two-layer fire-resistant Nomex®. Silicone grip palms, snug cuffs, external seams for feel, and your team logos.",
     url: "https://www.hsracegear.com/custom-gloves",
     siteName: "HS Race Gear",
     images: ["https://www.hsracegear.com/images/og-image.jpg"],
@@ -68,6 +68,9 @@ const productSchema = {
   "offers": {
     "@type": "AggregateOffer",
     "priceCurrency": "USD",
+    "lowPrice": "115",
+    "highPrice": "115",
+    "offerCount": 1,
     "availability": "https://schema.org/InStock",
     "seller": { "@type": "Organization", "name": "HS Race Gear", "url": "https://www.hsracegear.com" },
   },

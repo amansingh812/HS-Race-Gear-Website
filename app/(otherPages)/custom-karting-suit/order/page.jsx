@@ -4,7 +4,7 @@ import Topbar1 from "@/components/headers/Topbar1";
 import KartingOrderPage from "@/components/hsRaceGear/customGear/KartingOrderPage";
 import "@/public/css/custom-order.css";
 
-import React from "react";
+import React, { Suspense } from "react";
 
 export const metadata = {
   title: "Custom Karting Suit Order Form",
@@ -18,7 +18,9 @@ export default function page() {
       <Topbar1 />
       <Header3 />
       <h1 className="visually-hidden">Custom Karting Suit Order Form</h1>
-      <KartingOrderPage />
+      <Suspense fallback={null}>
+        <KartingOrderPage />
+      </Suspense>
       <Footer3 />
     </>
   );

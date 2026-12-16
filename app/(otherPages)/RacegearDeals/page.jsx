@@ -11,15 +11,15 @@ import Breadcumb from "@/components/common/Breadcumb";
 
 export const metadata = {
   alternates: { canonical: "https://www.hsracegear.com/RacegearDeals" },
-  title: "Want 45% Off SFI Racing Suits? Pre-Built Suits From $329",
+  title: "Racing Suit Deals & Bundle Offers — 45% Off SFI Suits",
   description:
-    "Looking for the best racing suit deals? Save 45% on SFI-certified Nomex suits ready to ship in days, or order custom-measured suits from $329 (free shipping on suit + gloves deals).",
+    "Save 45% on ready-to-ship SFI-certified Nomex® racing suits from $329, or bundle a custom-measured suit (from $549) with gloves for free shipping.",
   keywords:
     "racing suit sale, race suit discount, cheap racing suits, SFI suit deals, affordable race suits, racing gear sale",
   openGraph: {
-    title: "Want 45% Off SFI Racing Suits? Pre-Built Suits From $329",
+    title: "Racing Suit Deals & Bundle Offers — 45% Off SFI Suits",
     description:
-      "Looking for the best racing suit deals? Save 45% on SFI-certified Nomex suits ready to ship in days, or order custom-measured suits from $329 (free shipping on suit + gloves deals).",
+      "Save 45% on ready-to-ship SFI-certified Nomex® racing suits from $329, or bundle a custom-measured suit (from $549) with gloves for free shipping.",
     url: "https://www.hsracegear.com/RacegearDeals",
     siteName: "HS Race Gear",
     type: "website",

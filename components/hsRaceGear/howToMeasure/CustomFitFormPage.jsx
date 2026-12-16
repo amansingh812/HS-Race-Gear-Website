@@ -135,9 +135,9 @@ export default function CustomFitFormPage() {
                     <div className="tf-grid-layout md-col-2 gap-30 align-items-center">
                         <div className="tf-content-left">
                             <div className="heading">
-                                <h2 className="heading-title mb_20">
+                                <h1 className="heading-title mb_20">
                                     Tailored Custom Fit Racing Suit — Measured to You
-                                </h2>
+                                </h1>
                                 <p className="text_black-2 mb_20">
                                     A tailored custom fit racing suit is designed and built to your <strong>exact body measurements</strong> — not based on generic size charts or standard patterns. This is critical for professional motorsports including Sprint Car, Drag Racing, Circle Track, and any discipline requiring SFI compliance.
                                 </p>

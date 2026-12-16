@@ -7,9 +7,9 @@ import React from "react";
 
 export const metadata = {
   alternates: { canonical: "/faq" },
-  title: "FAQs — Custom Racing Suits & Gear",
+  title: "FAQs on Single & Multi-Layer Racing Suits",
   description:
-    "Answers to your most common questions about custom racing suits, sizing, SFI certifications, lead times, shipping, and returns. Get the info you need before ordering.",
+    "Answers on single-layer vs multi-layer racing suits, SFI 3.2A ratings, Nomex® safety, custom sizing, lead times and worldwide delivery.",
 };
 
 // FAQPage schema → Google shows FAQ rich results in search
