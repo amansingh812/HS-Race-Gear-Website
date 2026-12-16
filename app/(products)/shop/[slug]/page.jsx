@@ -17,10 +17,12 @@ export async function generateMetadata({ params }) {
 
   try {
     await connectDB();
-    const product = await Product.findOne({ slug }).lean();
+    const product = await Product.findOne({ slug, status: 'active' }).lean();
 
     if (!product) {
-      return { title: 'Product Not Found' };
+      // Throwing here (before the page streams) makes Next send a real 404 status
+      // instead of a 200 "soft 404" for deleted/archived products.
+      notFound();
     }
 
     // Many products share the same shortDescription (one per product type),
@@ -43,6 +45,8 @@ export async function generateMetadata({ params }) {
       },
     };
   } catch (error) {
+    // let notFound() through so the response gets a 404 status
+    if (String(error?.digest || '').startsWith('NEXT_HTTP_ERROR_FALLBACK')) throw error;
     return { title: 'Product' };
   }
 }
