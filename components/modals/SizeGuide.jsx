@@ -97,7 +97,7 @@ export default function SizeGuide() {
                 <Image
                   className="sizechart lazyload"
                   data-src="/images/section/size-guide.png"
-                  alt=""
+                  alt="Racing suit size guide chart"
                   src="/images/section/size-guide.png"
                   width={258}
                   height={297}

@@ -14,7 +14,7 @@ export const metadata = {
   // + arm-restraint, USAC, World of Outlaws, ASCS, methanol angles.
   title: "Best Sprint Car Racing Suit: USAC & WoO Rules",
   description:
-    "Best sprint car racing suit by sanctioning body — USAC, World of Outlaws, ASCS. SFI rating, arm-restraint compatibility, dirt vs asphalt fit, methanol-specific protection, and Knoxville Nationals prep.",
+    "Best sprint car racing suit for USAC, World of Outlaws and ASCS: SFI rating, arm-restraint fit, dirt vs asphalt and methanol-fire protection explained.",
   keywords:
     "best sprint car racing suit, sprint car racing suit, sprint car suit, dirt sprint car suit, USAC racing suit, World of Outlaws racing suit, ASCS racing suit, sprint car fire suit, methanol fire suit, arm restraint racing suit, custom sprint car suit, Knoxville Nationals",
 };

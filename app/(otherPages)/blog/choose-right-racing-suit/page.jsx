@@ -13,7 +13,7 @@ export const metadata = {
   // imp/28d, 0 clicks) + 2026 year signal for freshness.
   title: "How to Choose a Racing Suit by Discipline",
   description:
-    "2026 buyer's guide to SFI-certified custom racing suits by discipline — drag, sprint car, dirt, road racing, karting, endurance. What rating, what construction, what fit for each.",
+    "How to choose an SFI-certified racing suit by discipline: drag, sprint car, dirt, road racing, karting and endurance. Rating, construction and fit for each.",
   keywords:
     "how to choose racing suit, custom racing suit, SFI racing suit guide, racing suit for drag racing, stock car racing suit, sprint car suit buyer guide, made in USA racing suit",
 };

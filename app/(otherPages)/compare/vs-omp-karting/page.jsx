@@ -19,13 +19,13 @@ export const metadata = {
   alternates: { canonical: "https://www.hsracegear.com/compare/vs-omp-karting" },
   title: "OMP Kart Suits Alternative — Custom From $329",
   description:
-    "Comparing OMP kart suits? HS Race Gear builds karting suits to your exact measurements from $329 — unlimited design options, made in the USA with a 2–3 week turnaround.",
+    "Comparing OMP kart suits? HS Race Gear builds karting suits to your exact measurements from $289, with unlimited design options and a 2–3 week turnaround.",
   keywords: data.keywords,
   openGraph: {
     type: "website",
     title: "OMP Kart Suits Alternative — Custom From $329",
     description:
-      "Comparing OMP kart suits? HS Race Gear builds karting suits to your exact measurements from $329 — unlimited design options, made in the USA with a 2–3 week turnaround.",
+      "Comparing OMP kart suits? HS Race Gear builds karting suits to your exact measurements from $289, with unlimited design options and a 2–3 week turnaround.",
     url: "https://www.hsracegear.com/compare/vs-omp-karting",
     siteName: "HS Race Gear",
     images: ["https://www.hsracegear.com/images/og-image.jpg"],

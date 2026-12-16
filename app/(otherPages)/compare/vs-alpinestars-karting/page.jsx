@@ -17,15 +17,15 @@ const data = KART_COMPARE["alpinestars"];
 
 export const metadata = {
   alternates: { canonical: "https://www.hsracegear.com/compare/vs-alpinestars-karting" },
-  title: "Alpinestars Go Kart Suit Alternative — Custom From $329",
+  title: "Alpinestars Kart Suit Alternative — From $289",
   description:
-    "Comparing Alpinestars go kart suits? HS Race Gear builds karting suits to your exact measurements from $329 — your colors, your sponsors, made in the USA with a 2–3 week turnaround.",
+    "Comparing Alpinestars go kart suits? HS Race Gear builds karting suits to your exact measurements from $289, in your colors and sponsor logos, in 2–3 weeks.",
   keywords: data.keywords,
   openGraph: {
     type: "website",
-    title: "Alpinestars Go Kart Suit Alternative — Custom From $329",
+    title: "Alpinestars Kart Suit Alternative — From $289",
     description:
-      "Comparing Alpinestars go kart suits? HS Race Gear builds karting suits to your exact measurements from $329 — your colors, your sponsors, made in the USA with a 2–3 week turnaround.",
+      "Comparing Alpinestars go kart suits? HS Race Gear builds karting suits to your exact measurements from $289, in your colors and sponsor logos, in 2–3 weeks.",
     url: "https://www.hsracegear.com/compare/vs-alpinestars-karting",
     siteName: "HS Race Gear",
     images: ["https://www.hsracegear.com/images/og-image.jpg"],

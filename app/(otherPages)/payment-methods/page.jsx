@@ -10,7 +10,7 @@ export const metadata = {
   alternates: { canonical: "/payment-methods" },
   title: "Ordering & Payment",
   description:
-    "How ordering works at HS Race Gear: place your order online with no card details, get an emailed confirmation, then our team contacts you to confirm sizing and arrange payment by card, PayPal or bank transfer.",
+    "How ordering works: place your order online with no card details, get a confirmation email, then we confirm sizing and arrange card, PayPal or bank payment.",
 };
 
 export default function PaymentMethodsPage() {

@@ -11,7 +11,7 @@ export const metadata = {
   alternates: { canonical: "https://www.hsracegear.com/blog/dirt-track-racing-suit-requirements" },
   title: "Dirt Track Racing Suit Rules: IMCA to WoO",
   description:
-    "Which SFI rating do you need for dirt track racing? Street stock starts at SFI 3.2A/1; World of Outlaws and ASCS sprint cars require SFI 3.2A/5 plus SFI 3.3 gloves and shoes. Full breakdown by class and sanctioning body.",
+    "Which SFI rating do you need for dirt track? Street stock starts at 3.2A/1; World of Outlaws and ASCS sprint cars need 3.2A/5 plus SFI gloves and shoes.",
   keywords:
     "dirt track racing suit requirements, dirt track fire suit, IMCA fire suit requirements, WISSOTA fire suit rules, USAC sprint car suit requirements, World of Outlaws fire suit, sprint car fire suit SFI 3.2A/5, dirt late model fire suit, street stock fire suit rating, what fire suit do I need for dirt track",
 };

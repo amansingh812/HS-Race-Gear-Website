@@ -31,14 +31,14 @@ import React from "react";
 // for one page would be noise. Revisit only if a full AU section is built.
 export const metadata = {
   alternates: { canonical: "https://www.hsracegear.com/race-suits-australia" },
-  title: "Race Suits Australia — Custom SFI Speedway Suits Shipped",
+  title: "Race Suits Australia — Custom SFI Speedway",
   description:
-    "Custom SFI-certified race suits shipped to Australia for speedway — sprintcars, late models, wingless, speedcars and sedans. SFI 3.2A/1 and 3.2A/5, built to your measurements in the USA. Note: SFI is accepted at Australian speedway, not Motorsport Australia circuit racing.",
+    "Custom SFI race suits shipped to Australia for speedway sprintcars, late models, wingless and sedans. SFI is accepted at speedway, not on circuits.",
   keywords:
     "race suits australia, racing suits australia, speedway suits australia, sprintcar suit australia, custom race suits australia, race suit australia, speedway race suit, australian speedway suit, sfi race suit australia, late model suit australia, wingless sprint suit, formula 500 suit, speedcar suit, custom racing suits australia, race gear australia, new zealand race suits",
   openGraph: {
     type: "website",
-    title: "Race Suits Australia — Custom SFI Speedway Suits Shipped",
+    title: "Race Suits Australia — Custom SFI Speedway",
     description:
       "Custom SFI-certified speedway suits shipped to Australia. Sprintcars, late models, wingless, speedcars. Built to your measurements in the USA from USD $329.",
     url: "https://www.hsracegear.com/race-suits-australia",

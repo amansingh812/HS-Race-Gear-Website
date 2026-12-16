@@ -19,12 +19,12 @@ const data = DISCIPLINE_DATA["junior-karting"];
 // Cadet/micro/mini stay in keywords + body as valid long-tail.
 export const metadata = {
   alternates: { canonical: "/custom-junior-karting-suit" },
-  title: "Youth & Kids Karting Suits — Custom Fit, Made in USA",
-  description: "Custom youth karting suits for kids and junior drivers ages 8–15. Built to your child's measurements with growth room, Velcro cuffs and sublimated graphics. From $329.",
+  title: "Youth & Kids Karting Suits — Custom Fit",
+  description: "Custom youth karting suits for junior drivers ages 8–15, built to your child's measurements with growth room, Velcro cuffs and sublimated graphics. From $289.",
   keywords: "youth karting suits, youth kart racing suit, childrens karting suits, kids karting suit, youth go kart suit, go kart racing suit youth, youth karting gear, custom junior karting suit, cadet karting suit, mini karting suit, micro karting suit, junior karting suits, WKA junior suit, SKUSA mini suit, Rotax junior suit",
   openGraph: {
     type: "website",
-    title: "Youth & Kids Karting Suits — Custom Fit, Made in USA",
+    title: "Youth & Kids Karting Suits — Custom Fit",
     description: "Built to your child's measurements with growth room, Velcro cuffs and sublimated graphics. From $329.",
     url: "https://www.hsracegear.com/custom-junior-karting-suit",
     images: ["https://www.hsracegear.com/images/og-image.jpg"],

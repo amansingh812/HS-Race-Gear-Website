@@ -20,14 +20,14 @@ import React from "react";
 // which the site was entirely invisible for.
 export const metadata = {
   alternates: { canonical: "https://www.hsracegear.com/go-kart-racing-apparel" },
-  title: "Go Kart Racing Apparel & Outfits — Suits, Gloves, Shoes",
+  title: "Go Kart Racing Apparel: Suits, Gloves, Shoes",
   description:
-    "Complete go kart racing apparel — custom kart suits and overalls, gloves, shoes and crew kit. Built to your measurements in the USA with your colors and logos. Suits from $329, free shipping on suit + gloves deals.",
+    "Go kart racing apparel: custom kart suits, gloves, shoes and crew kit, built to your measurements in your colors and logos. Kart suits from $289.",
   keywords:
     "go kart racing apparel, go kart racing outfit, gokart outfit, go kart racing jackets, go kart driving suit, kart overalls, go karting overalls, go kart racing overalls, karting apparel, karting outfit, kart racing gear, karting kit, go kart suit",
   openGraph: {
     type: "website",
-    title: "Go Kart Racing Apparel & Outfits — Suits, Gloves, Shoes",
+    title: "Go Kart Racing Apparel: Suits, Gloves, Shoes",
     description:
       "Everything you wear on the grid — custom kart suits, gloves and shoes. Made to your measurements in the USA. From $329.",
     url: "https://www.hsracegear.com/go-kart-racing-apparel",

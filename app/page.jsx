@@ -28,9 +28,9 @@ import "@/public/css/homepage.css";
 // multi-layer buyers see we cover their tier.
 export const metadata = {
   alternates: { canonical: "https://www.hsracegear.com/" },
-  title: "Racewear USA — Custom SFI Racing Suits from $329 | HS Race Gear",
+  title: "Racewear USA — Custom SFI Racing Suits | HS Race Gear",
   description:
-    "HS Race Gear (HS Racing) — custom SFI-certified racing suits built to your exact measurements. SFI 3.2A/1 & 3.2A/5 from $329. Drag, dirt track, karting, road. Made in Watertown, MA. Free shipping on deals.",
+    "Custom SFI-certified racing suits built to your measurements, from Watertown, MA. Off-the-rack SFI suits from $329, custom from $549. Drag, dirt, karting, road.",
   keywords:
     "racewear usa, custom racing suit, custom race suit, SFI certified racing suit, HSracegear, HS Race Gear, racing gear, aftermarket auto racing suits, custom fit racing suit, racing gloves, racing shoes, Nomex racing suit, karting suit, custom karting suit, made in USA racing gear",
 };

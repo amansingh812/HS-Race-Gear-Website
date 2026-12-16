@@ -14,7 +14,7 @@ export const metadata = {
   // position 1 for CTR boost at same ranking.
   title: "Racing Suit Fit: 5 Measurement Tips",
   description:
-    "Custom racing suit fit guide — 5 essential body measurement tips for a perfect SFI-certified custom fit. Accurate chest, waist, hip, sleeve, and driving-posture measurements.",
+    "5 measurement tips for a perfect custom racing suit fit: chest, waist, hip, sleeve and seated driving-posture measurements explained.",
   keywords:
     "custom racing suit, custom racing suit fit, racing suit measurements, SFI racing suit, custom fit racing suit tips, how to measure for racing suit, made in USA racing suit",
 };

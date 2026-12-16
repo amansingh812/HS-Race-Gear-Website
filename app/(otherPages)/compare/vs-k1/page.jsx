@@ -12,9 +12,9 @@ import React from "react";
 // intent. Title leads with the exact-match phrase searchers type.
 export const metadata = {
   alternates: { canonical: "/compare/vs-k1" },
-  title: "K1 Race Gear Alternative — Custom SFI Race Suits From $329",
+  title: "K1 Race Gear Alternative — Custom SFI Suits",
   description:
-    "Searching for K1 racing suits? Compare HS Racegear vs K1 RaceGear — custom SFI-certified race suits from $329, 2–3 week production, deeper customization, premium Nomex® for drag, sprint, dirt, and circle track.",
+    "Comparing K1 RaceGear suits? See HS Race Gear's custom SFI suits from $549: 2–3 week production, deeper customization and Nomex® for drag, sprint and dirt.",
   keywords:
     // Updated 2026-08-11 — "k1 race gear" and "k 1 race gear" are 5,000/mo
     // each (joint-highest in the Keyword Planner export) and were matching

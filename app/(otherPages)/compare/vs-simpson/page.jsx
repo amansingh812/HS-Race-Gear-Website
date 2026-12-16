@@ -14,7 +14,7 @@ export const metadata = {
   alternates: { canonical: "/compare/vs-simpson" },
   title: { absolute: "Simpson Racing Suits vs HS Race Gear: Price & SFI" },
   description:
-    "Comparing Simpson racing suits? HS Race Gear builds custom SFI-certified fire suits from $329 (vs $1,049+ for Simpson) — faster production, full design control, premium Nomex® construction. NHRA, IHRA, sprint, drag, and oval compliant.",
+    "Comparing Simpson racing suits? HS Race Gear builds custom SFI fire suits from $549 (vs $1,049+ for Simpson), with faster production and full design control.",
   keywords:
     "simpson custom fire suit, simpson custom race suit, simpson racing suit, simpson racing suits, simpson race suit, simpson fire suit, simpson racing alternative, HS Racegear vs Simpson, Simpson Racing alternative, custom SFI race suits, drag racing suit, affordable SFI fire suit, sprint car suit",
 };

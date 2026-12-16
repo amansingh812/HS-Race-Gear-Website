@@ -33,14 +33,14 @@ import React from "react";
 // Old title was 68 chars and truncating in the SERP.
 export const metadata = {
   alternates: { canonical: "https://www.hsracegear.com/about-us" },
-  title: "Racewear Made in the USA — Custom SFI Suits Since 2014",
+  title: "About Us — Custom SFI Race Suits Since 2014",
   description:
-    "American-made racewear from a Massachusetts workshop. HS Race Gear has built custom SFI-certified race suits, gloves and shoes to riders' exact measurements since 2014 — no size runs, no overseas production, 2–3 week turnaround.",
+    "HS Race Gear in Watertown, MA has built custom SFI-certified race suits, gloves and shoes to drivers' exact measurements since 2014, with a 2–3 week turnaround.",
   keywords:
     "racewear usa, racewear made in usa, made in usa racing suits, american made race suits, usa racewear, custom racewear, SFI certified racing suits, custom racegear, fire-resistant racing gear, motorsports apparel, SFI 3.2A/1, racing safety equipment, HS Race Gear",
   openGraph: {
     type: "website",
-    title: "Racewear Made in the USA — Custom SFI Suits Since 2014",
+    title: "About Us — Custom SFI Race Suits Since 2014",
     description:
       "American-made racewear from a Massachusetts workshop. Custom SFI-certified suits, gloves and shoes built to your exact measurements since 2014.",
     url: "https://www.hsracegear.com/about-us",

@@ -14,7 +14,7 @@ export const metadata = {
   // this post funnels informational karting search into the lander.
   title: "Karting Suit Sizing Guide: Junior to Shifter",
   description:
-    "Karting suit guide — CIK Level 1 vs Level 2, junior and cadet fit, senior and shifter spec, WKA/SKUSA/Rotax Max requirements, and how to measure for a custom karting suit that lasts a full season.",
+    "Karting suit sizing from junior to shifter: CIK Level 1 vs Level 2, WKA, SKUSA and Rotax rules, and how to measure for a custom kart suit that lasts a season.",
   keywords:
     "karting suit, custom karting suit, junior karting suit, cadet karting suit, senior karting suit, shifter kart suit, CIK Level 2, WKA karting suit, SKUSA karting suit, Rotax Max karting suit, IAME karting suit, karting suit sizing, kart racing suit, custom kart suit",
 };

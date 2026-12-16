@@ -25,9 +25,9 @@ export const metadata = {
   alternates: { canonical: "/compare/vs-customracesuit" },
   // Title kept under ~60 chars and description under ~155 so neither is
   // truncated in the SERP — the whole point of this page is earning the click.
-  title: "Custom Race Suits Compared — SFI-Certified, Made in USA",
+  title: "Custom Race Suits Compared: SFI, Fit & Price",
   description:
-    "Compare custom race suits on what matters: SFI rating, fit process, all-in price, lead time. Custom-measured SFI suits made in USA, 2–3 weeks, from $329.",
+    "Compare custom race suits on SFI rating, fit process, all-in price and lead time. Custom-measured SFI suits from $549, built in 2–3 weeks.",
   keywords:
     "customracesuit, custom race suit, custom race suits, custom racing suit, custom racing suits, custom made racing suits, custom racewear, custom race gear, custom nomex racing suit, custom SFI race suit, custom race car suits",
   openGraph: {

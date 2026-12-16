@@ -12,7 +12,7 @@ export const metadata = {
   alternates: { canonical: "/compare" },
   title: { absolute: "HS Race Gear vs K1, Rush, Velocita & Simpson" },
   description:
-    "Side-by-side comparisons of HS Race Gear against the 5 biggest custom racing suit brands. See where we win on price, customization, and lead time — and where we don't.",
+    "Side-by-side comparisons of HS Race Gear and the biggest racing suit brands: where we win on price, customization and lead time, and where we don't.",
   keywords:
     "compare racing suits, HS Race Gear vs K1, HS Race Gear vs Rush, HS Race Gear vs Simpson, HS Race Gear vs Pyrotect, racing suit comparison",
 };

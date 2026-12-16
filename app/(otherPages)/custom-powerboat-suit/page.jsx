@@ -11,7 +11,7 @@ export const metadata = {
   title:
     "Custom Power Boat Racing Suits | SFI Nomex",
   description:
-    "Custom powerboat racing suits in SFI 3.2A/1 and 3.2A/5 certified Nomex®, built to your measurements for offshore and inshore racing, in your team colors and logos.",
+    "Custom powerboat racing suits in SFI 3.2A/1 and 3.2A/5 Nomex®, built to your measurements for offshore and inshore racing, in your team colors.",
   keywords:
     "custom power boat racing suits, SFI certified boat racing suits, Nomex power boat suits, offshore racing suits, marine racing gear, powerboat racing suit, custom boat racing apparel",
 };

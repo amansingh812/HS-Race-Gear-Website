@@ -11,7 +11,7 @@ const data = DISCIPLINE_DATA["sprint-car"];
 export const metadata = {
   alternates: { canonical: "/custom-sprint-car-suit" },
   title: "Custom Sprint Car Suits — USAC & WoO Rules",
-  description: "Custom sprint car racing suits with arm-restraint-compatible shoulders, dust-seal collar, methanol-spec SFI 3.2A/5 multi-layer Nomex®. USAC, WoO, ASCS, POWRi compliant. Made in USA. From $329.",
+  description: "Custom sprint car suits with arm-restraint-ready shoulders, a dust-seal collar and SFI 3.2A/5 multi-layer Nomex® for USAC, WoO, ASCS and POWRi. From $649.",
   keywords: "sprint car fire suits, sprint car fire suit, custom sprint car suit, USAC racing suit, World of Outlaws sprint suit, ASCS sprint suit, POWRi racing suit, winged sprint car suit, methanol fire suit, Knoxville Nationals",
   openGraph: {
     type: "website",

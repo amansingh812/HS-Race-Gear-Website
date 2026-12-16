@@ -14,9 +14,9 @@ export const metadata = {
   // requirements; naming the actual sanctioning bodies in the title makes the
   // intent unambiguous to Google and separates it from /certifications, which
   // owns the generic rating-tier queries.
-  title: "SFI Rating by Race Class: NHRA, SCCA, Dirt & Circle Track",
+  title: "SFI Suit Rating by Race Class: NHRA to SCCA",
   description:
-    "SFI rated racing suit guide by discipline (2026 rulebook). Which SFI 3.2A rating for sprint car, drag racing, dirt late model, karting, road racing, powerboat — from a US custom suit maker.",
+    "Which SFI 3.2A rating each class needs: sprint car, drag racing, dirt late model, karting, road racing and powerboat, from the 2026 rulebooks.",
   keywords:
     "SFI rated racing suit, SFI rating by class, SFI requirements, SFI requirements racing suit, what SFI rating do I need, SFI 3.2A/1 vs 3.2A/5, SFI 3.2A/15, sprint car SFI rating, drag racing SFI rating, dirt late model SFI, karting SFI rating, road racing SFI, powerboat SFI",
 };
@@ -25,7 +25,7 @@ export const metadata = {
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "SFI Rating by Race Class: NHRA, SCCA, Dirt & Circle Track",
+  "headline": "SFI Suit Rating by Race Class: NHRA to SCCA",
   "description":
     "Discipline-by-discipline guide to picking the right SFI 3.2A rating: sprint car, dirt late model, drag racing, karting, road racing, powerboat, and how class ETs drive the rating you need.",
   "image": "https://www.hsracegear.com/images/blog/sfi-rated-racing-suit-by-class.webp",

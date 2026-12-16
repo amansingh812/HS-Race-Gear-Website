@@ -14,7 +14,7 @@ export const metadata = {
   // Racing League, 25 Hours of Thunderhill, Daytona supporting series.
   title: "Endurance Racing Suits: What You Need",
   description:
-    "What makes Le Mans drivers' endurance racing suits different — FIA 8856-2018 vs SFI 3.2A/5, multi-driver fit, heat management at hour 14, and a custom-suit spec checklist for amateur endurance racers.",
+    "What makes endurance racing suits different: FIA 8856-2018 vs SFI 3.2A/5, multi-driver fit, heat management and a spec checklist for amateur endurance racers.",
   keywords:
     "endurance racing suit, Le Mans racing suit, FIA 8856-2018, SFI 3.2A/5, multi-driver racing suit, 24 hour racing suit, NASA endurance suit, 24 hours of Lemons suit, ChumpCar suit, 25 hours of Thunderhill, World Racing League suit, custom endurance racing suit",
 };

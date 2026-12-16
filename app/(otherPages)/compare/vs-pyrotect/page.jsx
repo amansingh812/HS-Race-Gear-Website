@@ -13,7 +13,7 @@ export const metadata = {
   alternates: { canonical: "/compare/vs-pyrotect" },
   title: { absolute: "Pyrotect Racing Suits vs HS Race Gear: Price & SFI" },
   description:
-    "Searching for Pyrotect racing suits? HS Racegear builds custom SFI-certified race suits from $329 (vs ~$995 for Pyrotect) with NHRA, IHRA, IMCA, and USAC compliance. Faster production, full design control, premium Nomex®.",
+    "Comparing Pyrotect racing suits? HS Race Gear builds custom SFI race suits from $549 (vs ~$995 for Pyrotect) for NHRA, IHRA, IMCA and USAC classes.",
   keywords:
     "pyrotect racing suit, pyrotect racing suits, pyrotect race suit, pyrotect fire suit, pyrotect alternative, HS Racegear vs Pyrotect, custom SFI race suits, NHRA drag racing suit, affordable SFI fire suit",
 };

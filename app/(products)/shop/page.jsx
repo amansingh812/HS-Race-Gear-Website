@@ -7,7 +7,7 @@ import Link from 'next/link';
 
 export const metadata = {
   title: 'Shop SFI Racing Suits, Gloves & Shoes',
-  description: 'Browse 33+ off-the-rack SFI-certified racing suits from $329 (regularly $599 — 45% off), plus crew shirts and sublimated hoodies. Genuine Nomex® construction. Made in USA. Shipping $45 per suit, $35 per hoodie or shirt.',
+  description: 'Shop 33+ off-the-rack SFI-certified Nomex® racing suits from $329 (regularly $599), plus sublimated crew shirts and hoodies for your race team.',
   keywords: 'racing suits, off the rack racing suits, SFI racing suits, Nomex racing suit, custom race suit, crew shirts, sublimated hoodies, racing accessories, made in USA racing gear',
   alternates: {
     canonical: 'https://www.hsracegear.com/shop',
@@ -15,7 +15,7 @@ export const metadata = {
   openGraph: {
     type: 'website',
     title: 'Shop SFI-Certified Racing Gear — Off-the-Rack Suits From $329',
-    description: '33+ off-the-rack SFI-certified racing suits, custom suits, gloves, and shoes. Made in USA.',
+    description: '33+ off-the-rack SFI-certified racing suits, custom suits, gloves, shoes and crew apparel.',
     url: 'https://www.hsracegear.com/shop',
     images: ['https://www.hsracegear.com/images/og-image.jpg'],
   },

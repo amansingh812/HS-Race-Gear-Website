@@ -17,15 +17,15 @@ const data = KART_COMPARE["sparco"];
 
 export const metadata = {
   alternates: { canonical: "https://www.hsracegear.com/compare/vs-sparco-karting" },
-  title: "Sparco Karting Suits Alternative — Custom From $329",
+  title: "Sparco Kart Suit Alternative — From $289",
   description:
-    "Comparing Sparco karting suits? HS Race Gear builds kart suits to your exact measurements from $329 — unlimited colors, sponsor logos and driver name included, made in the USA with a 2–3 week turnaround.",
+    "Comparing Sparco karting suits? HS Race Gear builds kart suits to your measurements from $289, with unlimited colors, sponsor logos and driver name included.",
   keywords: data.keywords,
   openGraph: {
     type: "website",
-    title: "Sparco Karting Suits Alternative — Custom From $329",
+    title: "Sparco Kart Suit Alternative — From $289",
     description:
-      "Comparing Sparco karting suits? HS Race Gear builds kart suits to your exact measurements from $329 — unlimited colors, sponsor logos and driver name included, made in the USA with a 2–3 week turnaround.",
+      "Comparing Sparco karting suits? HS Race Gear builds kart suits to your measurements from $289, with unlimited colors, sponsor logos and driver name included.",
     url: "https://www.hsracegear.com/compare/vs-sparco-karting",
     siteName: "HS Race Gear",
     images: ["https://www.hsracegear.com/images/og-image.jpg"],

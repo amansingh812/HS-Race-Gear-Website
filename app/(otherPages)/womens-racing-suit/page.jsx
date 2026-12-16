@@ -24,7 +24,7 @@ export const metadata = {
   alternates: { canonical: "https://www.hsracegear.com/womens-racing-suit" },
   title: "Women's Racing Suits — Custom SFI Fire Suits",
   description:
-    "Custom female race suit, SFI approved and cut from a female-specific pattern — not a men's suit in a smaller size. SFI 3.2A/1 and 3.2A/5 certified Nomex, made to your exact measurements in the USA. Unlimited colors and logos, from $329 (free shipping on suit + gloves deals).",
+    "Custom women's racing suits cut from a female-specific pattern, not a smaller men's suit. SFI 3.2A/1 and 3.2A/5 Nomex®, built to your measurements. From $549.",
   keywords:
     "custom female race suit sfi approved, womens racing suit, women's racing suit, custom womens racing fire suits, female racing fire suits, made to measure womens sfi race suit, custom sfi 3.2a/5 racing suit women, bespoke women's motorsport fire suit, custom tailored female race suits, women's custom auto racing fire suits, buy custom female drag racing suit, custom fit women's fireproof race gear, ladies racing suit, womens fire suit, womens drag racing suit, womens nomex race suit",
   openGraph: {

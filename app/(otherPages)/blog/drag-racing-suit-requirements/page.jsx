@@ -10,9 +10,9 @@ import React from "react";
 export const metadata = {
   alternates: { canonical: "https://www.hsracegear.com/blog/drag-racing-suit-requirements" },
   // Title test 2026-11-17 (client plan). Previous: "Drag Racing Suit Requirements — NHRA, IHRA & Street Strip Fire Suit Rules (2026)"
-  title: "NHRA Fire Suit Requirements: SFI Ratings Guide",
+  title: "NHRA Fire Suit Requirements by SFI Rating",
   description:
-    "Which SFI rating do you need for drag racing? NHRA requires SFI 3.2A/1 for 10.00–11.99 ET and SFI 3.2A/5 for 9.99 and quicker. Full breakdown by class, ET, and sanctioning body.",
+    "Which SFI rating do you need for drag racing? NHRA requires 3.2A/1 for 10.00–11.99 ET and 3.2A/5 for 9.99 and quicker. Full breakdown by class and ET.",
   keywords:
     "drag racing suit requirements, NHRA fire suit requirement, drag racing fire suit, SFI 3.2A/1 drag racing, SFI 3.2A/5 NHRA, NHRA suit requirements, IHRA fire suit, drag racing safety gear, what fire suit do I need for drag racing",
 };

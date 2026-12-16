@@ -21,14 +21,14 @@ import React from "react";
 // comparison. Keep the keyword sets separate on both pages.
 export const metadata = {
   alternates: { canonical: "https://www.hsracegear.com/rush-sr-race-suit" },
-  title: "Rush SR Race Suits — Custom SFI Gear for GRIDLIFE RUSH",
+  title: "Rush SR Race Suits for GRIDLIFE RUSH",
   description:
-    "Custom SFI-certified race suits and driver gear for the Rush SR and GRIDLIFE RUSH Series. Cut for an open-cockpit spec car and built to your measurements in the USA. GRIDLIFE, SCCA, NASA and ProAutoSports. From $329.",
+    "Custom SFI race suits and driver gear for the Rush SR and GRIDLIFE RUSH Series, cut for an open-cockpit spec car and built to your measurements. From $549.",
   keywords:
     "rush sr race suit, custom sfi race suits for rush sr, made to measure fireproof suit rush sr, rush sr custom driver gear, buy custom racing suit rush spec series, rush spec series suit, custom fireproof race suits gridlife, gridlife race suit, gridlife rush series suit, custom bespoke race suits nasa st2, nasa st2 race suit, nasa racing suit, spec racer fire suit, open cockpit race suit, sports racer driver suit",
   openGraph: {
     type: "website",
-    title: "Rush SR Race Suits — Custom SFI Gear for GRIDLIFE RUSH",
+    title: "Rush SR Race Suits for GRIDLIFE RUSH",
     description:
       "Custom SFI-certified driver gear for the Rush SR spec sports racer. Cut for an open cockpit, measured to you, made in the USA.",
     url: "https://www.hsracegear.com/rush-sr-race-suit",

@@ -24,7 +24,7 @@ export const metadata = {
   // "sfi certification racing" 16 imp @ pos 16, "what is sfi approved" 10 @ 13.7,
   // "sfi approved" 23 @ 12.4, "what is sfi" 5 @ 20, "sfi certified" 21 @ 55.7.
   // Deliberately does NOT use the word "ratings" in the title.
-  title: "What Is SFI? What SFI Certified Means on a Racing Suit",
+  title: "What Is SFI? SFI Certified Racing Suits",
   description:
     "SFI stands for the SFI Foundation, the US body that sets racing safety specs. SFI certified means the suit passed its fire test and carries a dated tag. Here's how to read it.",
   keywords:
@@ -35,7 +35,7 @@ export const metadata = {
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
-  "headline": "What Is SFI? What SFI Certified Means on a Racing Suit",
+  "headline": "What Is SFI? SFI Certified Racing Suits",
   "description":
     "SFI 3.2A/1, 3.2A/5, 3.2A/15 demystified. What SFI ratings mean, what TPP measures, and which SFI suit rating you need for drag, sprint car, dirt, karting, and road racing.",
   "image": "https://www.hsracegear.com/images/blog/understanding-sfi-certifications.webp",

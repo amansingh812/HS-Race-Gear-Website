@@ -16,7 +16,7 @@ export const metadata = {
   alternates: { canonical: "/compare/vs-hrx" },
   title: { absolute: "HRX Race Suits vs HS Race Gear: Price & SFI" },
   description:
-    "Comparing HRX racing suits? See HS Race Gear vs HRX — custom SFI 3.2A/1 and 3.2A/5 certified race suits made in the USA, measured to your body, 2–3 week production, unlimited design revisions. From $329, with free shipping on suit + gloves deals.",
+    "Comparing HRX racing suits? See HS Race Gear's custom SFI 3.2A/1 and 3.2A/5 suits from $549, measured to your body, 2–3 week production, unlimited revisions.",
   keywords:
     "hrx race suits, hrx racing suit, hrx suits, hrx suit, HRX alternative, custom SFI race suit, made in USA racing suit, custom racing suit, SFI 3.2A/5 suit",
   openGraph: {
